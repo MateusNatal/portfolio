@@ -235,6 +235,8 @@ h6 {
 }
 
 .sidebar-foot {
+  display: grid;
+  gap: 8px;
   margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid var(--side-border);
@@ -409,6 +411,37 @@ h6 {
     font-weight: 600;
     color: #fff;
     text-decoration: none;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lang-chip {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--side-border-strong);
+    border-radius: 12px;
+    background: transparent;
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+
+  .lang-chip:hover,
+  .lang-chip:focus-visible {
+    border-color: var(--accent);
+    background: var(--side-hover);
   }
 
   .nav-toggle {

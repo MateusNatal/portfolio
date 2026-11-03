@@ -20,6 +20,7 @@ Reunir em um só lugar os meus trabalhos e informações profissionais, facilita
 
 - Barra lateral fixa com o menu no computador; em telas menores, uma barra superior com menu em gaveta (fecha com Escape ou ao tocar fora).
 - A seção atual fica destacada no menu enquanto você rola a página.
+- Português e inglês: o botão de idioma fica na barra lateral (e na barra superior, no celular). A escolha fica salva no navegador.
 - Tema escuro por padrão, com alternância para o tema claro. A escolha fica salva no navegador.
 - Filtros de projetos por categoria, com transição suave.
 - Estudo de caso em janela (modal) com galeria de imagens, navegação por teclado e foco gerenciado. Também acessível em página própria (`portfolio-details.html?p=...`).
@@ -46,6 +47,7 @@ assets/
   css/style.css             Estrutura: barra lateral, menu móvel, seções e rodapé
   css/custom.css            Identidade visual: cores (tokens de tema), componentes e responsividade
   js/main.js                Menu, seção atual, filtros, revelação ao rolar e botão de voltar ao topo
+  js/i18n.js                Idioma: dicionário português → inglês e troca de idioma
   js/site.js                Tema, dados dos projetos (PROJECTS), destaques, modal e página de detalhes
   img/                      Foto de perfil, imagens gerais e favicon
   img/portfolio/            Imagens dos projetos
@@ -73,7 +75,8 @@ Depois acesse `http://localhost:3000` (serve) ou `http://localhost:8000` (Python
 
 1. Otimize a imagem (recomendado: largura de 1200 px, formato JPG ou WebP) e salve em `assets/img/portfolio/`, com um nome descritivo em minúsculas e sem espaços, por exemplo `cliente-logo.jpg`.
 2. Adicione um bloco `<article class="portfolio-item">` em `index.html`, dentro de `#portfolio-grid`. O atributo `data-cat` define as categorias do filtro, separadas por espaço: `identidade`, `web`, `produtos`, `embalagens`, `impressos` ou `placas`. Use `data-featured` para exibir o selo "Destaque". Em logotipos e artes quadradas, marque a miniatura com `data-fit="contain"` (a imagem aparece inteira); fotos e mockups usam o recorte padrão.
-3. Adicione uma entrada no objeto `PROJECTS` em `assets/js/site.js`, com a mesma chave usada no parâmetro `?p=` do link (`data-project`).
+3. Adicione uma entrada no objeto `PROJECTS` em `assets/js/site.js`, com a mesma chave usada no parâmetro `?p=` do link (`data-project`). Inclua também o objeto `en` (título, categoria, descrição e contribuição em inglês).
+4. Traduza os textos novos do card em `assets/js/i18n.js`, adicionando `"texto em português": "english text"` ao dicionário `EN`.
 
 Campos do `PROJECTS`:
 

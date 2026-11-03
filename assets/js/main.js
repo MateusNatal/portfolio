@@ -12,7 +12,17 @@
 
   /* ---------- Hero: especialidades em digitação (Typed.js) ---------- */
   const typedEl = document.querySelector(".typed");
-  if (typedEl) {
+  const i18n = window.I18N || { lang: "pt", t: function (text) { return text; }, onChange: function () {} };
+  let typedInstance = null;
+
+  // As especialidades vêm de data-typed-items, que o módulo de idioma já traduz
+  function startTyped() {
+    if (!typedEl) return;
+    if (typedInstance) {
+      typedInstance.destroy();
+      typedInstance = null;
+    }
+
     const items = (typedEl.getAttribute("data-typed-items") || "")
       .split(",")
       .map(function (item) {
@@ -25,7 +35,7 @@
       typedEl.textContent = items[0] || typedEl.textContent;
     } else {
       typedEl.textContent = "";
-      new window.Typed(typedEl, {
+      typedInstance = new window.Typed(typedEl, {
         strings: items,
         typeSpeed: 100,
         backSpeed: 50,
@@ -34,6 +44,8 @@
       });
     }
   }
+
+  startTyped();
 
   /* ---------- Menu lateral (gaveta em telas menores) ---------- */
   const sidebar = document.getElementById("header");
@@ -48,7 +60,7 @@
     body.classList.toggle("nav-open", open);
     if (toggle) {
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      toggle.setAttribute("aria-label", i18n.t(open ? "Fechar menu" : "Abrir menu"));
       toggle.querySelector("i").className = open ? "bi bi-x-lg" : "bi bi-list";
     }
     // Enquanto a gaveta estiver aberta, o conteúdo principal fica fora do alcance do foco
@@ -86,6 +98,17 @@
       if (e.target.closest("a") && isNavOpen()) setNav(false);
     });
   }
+
+  // Ao trocar o idioma: reinicia o texto digitado e atualiza o rótulo do botão de menu
+  function updateNavLabel() {
+    if (toggle) toggle.setAttribute("aria-label", i18n.t(isNavOpen() ? "Fechar menu" : "Abrir menu"));
+  }
+
+  updateNavLabel();
+  i18n.onChange(function () {
+    startTyped();
+    updateNavLabel();
+  });
 
   desktopQuery.addEventListener("change", function (e) {
     if (e.matches && isNavOpen()) setNav(false);

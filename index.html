@@ -45,9 +45,12 @@
   <!-- ======= Barra superior (somente em telas menores) ======= -->
   <div class="topbar">
     <a href="#hero" class="topbar-brand">Mateus Natal</a>
-    <button type="button" class="nav-toggle" aria-controls="header" aria-expanded="false" aria-label="Abrir menu">
-      <i class="bi bi-list" aria-hidden="true"></i>
-    </button>
+    <div class="topbar-actions">
+      <button type="button" class="lang-chip" data-lang-toggle data-lang-short aria-label="Mudar para inglês (EN)"><span lang="en">EN</span></button>
+      <button type="button" class="nav-toggle" aria-controls="header" aria-expanded="false" aria-label="Abrir menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
   </div>
   <div class="nav-backdrop" data-nav-close></div>
 
@@ -84,6 +87,10 @@
         <button type="button" class="theme-toggle" data-theme-toggle>
           <i class="bi bi-sun" aria-hidden="true"></i>
           <span>Usar tema claro</span>
+        </button>
+        <button type="button" class="theme-toggle" data-lang-toggle>
+          <i class="bi bi-translate" aria-hidden="true"></i>
+          <span lang="en">English</span>
         </button>
       </div>
 
@@ -800,6 +807,7 @@
 
   <!-- Scripts do site -->
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/site.js"></script>
 

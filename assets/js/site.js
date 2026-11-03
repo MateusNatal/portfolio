@@ -10,6 +10,9 @@
 
   const THEME_KEY = "portfolio-theme";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // Módulo de idioma (i18n.js); sem ele o site funciona apenas em português
+  const i18n = window.I18N || { lang: "pt", t: function (text) { return text; }, onChange: function () {} };
+  const t = i18n.t;
 
   /*
    * Dados dos projetos. A chave é o parâmetro ?p= usado nos links.
@@ -40,7 +43,13 @@
         "assets/img/portfolio/gm-sala-de-aula.jpg"
       ],
       description: "Identidade visual da Gabriel Marques Escola de Inglês, com logotipo que combina as iniciais GM e a bandeira dos Estados Unidos, variações de cor e aplicações em site, uniformes, banner de curso e sala de aula.",
-      role: "Criação da identidade visual e do logotipo, das variações de cor e das aplicações em site, uniformes, banner de curso e sala de aula."
+      role: "Criação da identidade visual e do logotipo, das variações de cor e das aplicações em site, uniformes, banner de curso e sala de aula.",
+      en: {
+        title: "Gabriel Marques English School",
+        category: "Visual identity · Web · Products",
+        description: "Visual identity for Gabriel Marques English School, with a logo that combines the initials GM and the United States flag, color variations and applications on the website, uniforms, course banner and classroom.",
+        role: "Creation of the visual identity and logo, color variations and applications on the website, uniforms, course banner and classroom."
+      }
     },
     "mix-economia": {
       title: "Mix Economia",
@@ -57,7 +66,12 @@
         "assets/img/portfolio/mix-economia-sacolas.jpg"
       ],
       description: "Identidade visual da Mix Economia, com logotipo de carrinho de compras e variações de cor, aplicado em fachada, loja, sacolas e uniforme.",
-      role: "Desenvolvimento do logotipo com carrinho de compras, da paleta de cores e das variações, com aplicações em fachada, loja, sacolas e uniforme."
+      role: "Desenvolvimento do logotipo com carrinho de compras, da paleta de cores e das variações, com aplicações em fachada, loja, sacolas e uniforme.",
+      en: {
+        category: "Visual identity",
+        description: "Visual identity for Mix Economia, with a shopping cart logo and color variations, applied to the storefront, store, bags and uniform.",
+        role: "Development of the shopping cart logo, color palette and variations, with applications on the storefront, store, bags and uniform."
+      }
     },
     "analytica": {
       title: "Analytica",
@@ -70,7 +84,12 @@
         "assets/img/portfolio/analytica-painel-2.jpg"
       ],
       description: "Identidade visual, landing page e painéis de dashboard para a plataforma de análise de dados Analytica. A identidade usa logotipo, paleta de cores e tipografia aplicados em papelaria, uniformes e peças digitais.",
-      role: "Identidade visual (logotipo, paleta de cores e tipografia), landing page e painéis de dashboard."
+      role: "Identidade visual (logotipo, paleta de cores e tipografia), landing page e painéis de dashboard.",
+      en: {
+        category: "Visual identity · Web",
+        description: "Visual identity, landing page and dashboards for the data analysis platform Analytica. The identity uses a logo, color palette and typography applied to stationery, uniforms and digital pieces.",
+        role: "Visual identity (logo, color palette and typography), landing page and dashboards."
+      }
     },
     "haras-conceicao": {
       title: "Haras Conceição",
@@ -85,7 +104,12 @@
         "assets/img/portfolio/haras-bolsa-viagem.jpg"
       ],
       description: "Identidade visual e produtos do Haras Conceição: logotipo em placa de entrada, caneca, camisa e bolsa, com ilustração de cavalo e acabamento em tons escuros e dourados.",
-      role: "Logotipo, variações e aplicações em placa de entrada, caneca, camisa e bolsa de viagem."
+      role: "Logotipo, variações e aplicações em placa de entrada, caneca, camisa e bolsa de viagem.",
+      en: {
+        category: "Visual identity · Products",
+        description: "Visual identity and products for Haras Conceição: logo on an entrance sign, mug, shirt and bag, with a horse illustration and a finish in dark and gold tones.",
+        role: "Logo, variations and applications on the entrance sign, mug, shirt and travel bag."
+      }
     },
     "drogaria-areal-placa": {
       title: "Placas de rua personalizadas",
@@ -97,7 +121,13 @@
         "assets/img/portfolio/drogamaxi-placa-arte.jpg"
       ],
       description: "Placas de rua personalizadas com o nome da rua, o logotipo e os contatos do estabelecimento, apresentadas em mockup e na arte final. Exemplos: Drogaria Areal e Drogamaxi.",
-      role: "Arte final e mockup das placas, com nome da rua, logotipo e contatos do estabelecimento."
+      role: "Arte final e mockup das placas, com nome da rua, logotipo e contatos do estabelecimento.",
+      en: {
+        title: "Custom street signs",
+        category: "Signs",
+        description: "Custom street signs with the street name, logo and contact details of the business, shown as mockups and final art. Examples: Drogaria Areal and Drogamaxi.",
+        role: "Final art and mockups of the signs, with street name, logo and business contact details."
+      }
     },
     "placa-obra-floramar": {
       title: "Placa de obra",
@@ -107,7 +137,13 @@
         "assets/img/portfolio/placa-obra-floramar-arte.jpg"
       ],
       description: "Placa de identificação da obra Floramar, com os dados do projeto e do responsável técnico, apresentada em mockup no canteiro e na arte final.",
-      role: "Arte final e mockup da placa, com os dados do projeto e do responsável técnico."
+      role: "Arte final e mockup da placa, com os dados do projeto e do responsável técnico.",
+      en: {
+        title: "Construction site sign",
+        category: "Signs",
+        description: "Identification sign for the Floramar construction site, with the project data and technical manager details, shown as a mockup on site and as final art.",
+        role: "Final art and mockup of the sign, with the project data and technical manager details."
+      }
     },
     "convite-casamento-lilian": {
       title: "Convite de casamento",
@@ -118,7 +154,13 @@
         "assets/img/portfolio/convite-casamento-lilian-cartao.jpg"
       ],
       description: "Convite de casamento com monograma e tipografia em serifa, impresso em papel de tom neutro e acompanhado de cartão complementar.",
-      role: "Arte final do convite, com monograma e tipografia em serifa, e do cartão complementar."
+      role: "Arte final do convite, com monograma e tipografia em serifa, e do cartão complementar.",
+      en: {
+        title: "Wedding invitation",
+        category: "Print",
+        description: "Wedding invitation with a monogram and serif typography, printed on neutral-toned paper and accompanied by a complementary card.",
+        role: "Final art of the invitation, with a monogram and serif typography, and of the complementary card."
+      }
     },
     "cardapios": {
       title: "Cardápios",
@@ -135,7 +177,13 @@
         "assets/img/portfolio/cardapio-09-toro-arte-2.jpg"
       ],
       description: "Cardápios para as marcas Delícias (açaí), Trinity Lounge e Toro, apresentados em mockup em bar e na arte final de cada página.",
-      role: "Arte final das páginas de cardápio das marcas Delícias, Trinity Lounge e Toro, com mockups em bar."
+      role: "Arte final das páginas de cardápio das marcas Delícias, Trinity Lounge e Toro, com mockups em bar.",
+      en: {
+        title: "Menus",
+        category: "Print",
+        description: "Menus for the brands Delícias (açaí), Trinity Lounge and Toro, shown as mockups in a bar and as the final art of each page.",
+        role: "Final art of the menu pages for the brands Delícias, Trinity Lounge and Toro, with mockups in a bar."
+      }
     },
     "amendoka-embalagens": {
       title: "Amendo'Ká",
@@ -147,7 +195,12 @@
         "assets/img/portfolio/amendoka-04-rotulo.jpg"
       ],
       description: "Embalagens da Amendo'Ká, com rótulos para paçoca natural, de café e de chocolate, sem açúcar e sem glúten, apresentados em foto de produto e nos rótulos individuais.",
-      role: "Criação dos rótulos individuais para paçoca natural, de café e de chocolate."
+      role: "Criação dos rótulos individuais para paçoca natural, de café e de chocolate.",
+      en: {
+        category: "Packaging",
+        description: "Packaging for Amendo'Ká, with labels for natural, coffee and chocolate paçoca (peanut candy), sugar-free and gluten-free, shown in a product photo and on the individual labels.",
+        role: "Creation of the individual labels for natural, coffee and chocolate paçoca."
+      }
     },
     "copos": {
       title: "Copos personalizados",
@@ -177,7 +230,13 @@
         "assets/img/portfolio/vigora-copo-arte.jpg"
       ],
       description: "Copos e lanyards personalizados para marcas, eventos e campanhas: Biri Drink, Cruzeiro, Palmeiras, Atlético, Wesley Gonzaga, Uma noite de Fluor, 4Play, Tardezinha e Vigora Telecom. Cada peça aparece em mockup e na arte final.",
-      role: "Criação das artes e dos mockups dos copos e lanyards de cada marca, evento e campanha listados."
+      role: "Criação das artes e dos mockups dos copos e lanyards de cada marca, evento e campanha listados.",
+      en: {
+        title: "Custom cups",
+        category: "Products",
+        description: "Custom cups and lanyards for brands, events and campaigns: Biri Drink, Cruzeiro, Palmeiras, Atlético, Wesley Gonzaga, Uma noite de Fluor, 4Play, Tardezinha and Vigora Telecom. Each piece appears as a mockup and as final art.",
+        role: "Creation of the artwork and mockups of the cups and lanyards for each listed brand, event and campaign."
+      }
     },
     "trifecta-campanha": {
       title: "Trifecta",
@@ -190,7 +249,12 @@
         "assets/img/portfolio/trifecta-variante-c.jpg"
       ],
       description: "Peça de campanha para refeições prontas, com embalagens em destaque, chamada principal em tipografia forte e cores laranja e azul. Cinco variações do mesmo layout.",
-      role: "Criação do layout da campanha e de suas cinco variações de formato e composição."
+      role: "Criação do layout da campanha e de suas cinco variações de formato e composição.",
+      en: {
+        category: "Packaging",
+        description: "Campaign piece for ready-to-eat meals, with packaging in the spotlight, a headline in strong typography and orange and blue colors. Five variations of the same layout.",
+        role: "Creation of the campaign layout and its five format and composition variations."
+      }
     },
     "villa-smart-farm": {
       title: "Villa Smart Farm",
@@ -202,7 +266,12 @@
         "assets/img/portfolio/villa-farm-logo.jpg"
       ],
       description: "Material da Villa Smart Farm, loja de ordenhas inteligentes: logotipo, folheto de produtos, mockup do folheto e instruções de montagem e uso.",
-      role: "Logotipo, folheto de produtos, mockup do folheto e instruções de montagem e uso."
+      role: "Logotipo, folheto de produtos, mockup do folheto e instruções de montagem e uso.",
+      en: {
+        category: "Print",
+        description: "Materials for Villa Smart Farm, a smart milking equipment store: logo, product leaflet, leaflet mockup and assembly and usage instructions.",
+        role: "Logo, product leaflet, leaflet mockup and assembly and usage instructions."
+      }
     }
   };
 
@@ -211,6 +280,12 @@
     return String(text).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+
+  /** Campo do projeto no idioma atual (usa o texto em inglês, quando existir). */
+  function field(project, name) {
+    const en = i18n.lang === "en" && project.en;
+    return en && en[name] !== undefined ? en[name] : project[name];
   }
 
   function getProject(slug) {
@@ -229,7 +304,7 @@
       const icon = btn.querySelector("i");
       const label = btn.querySelector("span");
       if (icon) icon.className = isDark ? "bi bi-sun" : "bi bi-moon-stars";
-      if (label) label.textContent = isDark ? "Usar tema claro" : "Usar tema escuro";
+      if (label) label.textContent = isDark ? t("Usar tema claro") : t("Usar tema escuro");
     });
   }
 
@@ -275,7 +350,8 @@
     // Cada imagem aparece inteira (contain) sobre uma cópia desfocada de si mesma, sem cortes nem vazios
     const slides = project.images.map(function (src, index) {
       const safeSrc = escapeHtml(src);
-      const alt = escapeHtml(project.title) + ": imagem " + (index + 1) + " de " + total;
+      const alt = escapeHtml(field(project, "title")) +
+        (i18n.lang === "en" ? ": image " + (index + 1) + " of " + total : ": imagem " + (index + 1) + " de " + total);
       return (
         '<div class="swiper-slide"><figure class="case-slide">' +
         '<img class="fit-bg" src="' + safeSrc + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
@@ -286,13 +362,13 @@
 
     return (
       '<div class="case-gallery" data-gallery>' +
-      '  <div class="swiper case-swiper" tabindex="0" aria-label="Imagens do projeto. Use as setas para navegar.">' +
+      '  <div class="swiper case-swiper" tabindex="0" aria-label="' + escapeHtml(t("Imagens do projeto. Use as setas para navegar.")) + '">' +
       '    <div class="swiper-wrapper">' + slides + "</div>" +
       "  </div>" +
       '  <div class="case-gallery-bar">' +
-      '    <button type="button" class="case-nav" data-gallery-prev aria-label="Imagem anterior"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>' +
+      '    <button type="button" class="case-nav" data-gallery-prev aria-label="' + escapeHtml(t("Imagem anterior")) + '"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>' +
       '    <span class="case-count" aria-live="polite"><span data-gallery-current>1</span> / ' + total + "</span>" +
-      '    <button type="button" class="case-nav" data-gallery-next aria-label="Próxima imagem"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>' +
+      '    <button type="button" class="case-nav" data-gallery-next aria-label="' + escapeHtml(t("Próxima imagem")) + '"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>' +
       "  </div>" +
       "</div>"
     );
@@ -304,13 +380,13 @@
    */
   function buildCaseHtml(slug, project, mode) {
     const main = [
-      block("Contexto e objetivo", paragraph(project.description)),
-      block("Minha contribuição", paragraph(project.role)),
-      block("Problema e necessidade", paragraph(project.problem)),
-      block("Conceito e solução", paragraph(project.solution)),
-      block("Processo", project.process && project.process.length ? listOf(project.process, true) : ""),
-      block("Resultado", paragraph(project.results)),
-      block("Aprendizados", paragraph(project.learnings))
+      block(t("Contexto e objetivo"), paragraph(field(project, "description"))),
+      block(t("Minha contribuição"), paragraph(field(project, "role"))),
+      block(t("Problema e necessidade"), paragraph(field(project, "problem"))),
+      block(t("Conceito e solução"), paragraph(field(project, "solution"))),
+      block(t("Processo"), field(project, "process") && field(project, "process").length ? listOf(field(project, "process"), true) : ""),
+      block(t("Resultado"), paragraph(field(project, "results"))),
+      block(t("Aprendizados"), paragraph(field(project, "learnings")))
     ].join("");
 
     const links = project.links && project.links.length
@@ -326,23 +402,23 @@
       : "";
 
     const info = block(
-      "Informações",
-      "<dl class=\"case-info\"><dt>Categoria</dt><dd>" + escapeHtml(project.category) + "</dd></dl>" +
-      (project.tools && project.tools.length ? "<h4 class=\"case-subhead\">Ferramentas e tecnologias</h4>" + chips(project.tools) : "")
+      t("Informações"),
+      "<dl class=\"case-info\"><dt>" + t("Categoria") + "</dt><dd>" + escapeHtml(field(project, "category")) + "</dd></dl>" +
+      (project.tools && project.tools.length ? "<h4 class=\"case-subhead\">" + t("Ferramentas e tecnologias") + "</h4>" + chips(project.tools) : "")
     );
 
     const actions = mode === "modal"
-      ? '<a class="btn btn-primary" href="#contact" data-close-case="section">Falar sobre um projeto</a>' +
-        '<a class="btn btn-outline" href="portfolio-details.html?p=' + encodeURIComponent(slug) + '">Página completa</a>'
-      : '<a class="btn btn-primary" href="index.html#contact">Falar sobre um projeto</a>' +
-        '<a class="btn btn-outline" href="index.html#portfolio">Voltar ao portfólio</a>';
+      ? '<a class="btn btn-primary" href="#contact" data-close-case="section">' + t("Falar sobre um projeto") + '</a>' +
+        '<a class="btn btn-outline" href="portfolio-details.html?p=' + encodeURIComponent(slug) + '">' + t("Página completa") + '</a>'
+      : '<a class="btn btn-primary" href="index.html#contact">' + t("Falar sobre um projeto") + '</a>' +
+        '<a class="btn btn-outline" href="index.html#portfolio">' + t("Voltar ao portfólio") + '</a>';
 
     const heading = mode === "page" ? "h1" : "h2";
 
     return (
       '<header class="case-head">' +
-      '  <p class="case-cat">' + escapeHtml(project.category) + "</p>" +
-      "  <" + heading + ' class="case-title" id="case-title">' + escapeHtml(project.title) + "</" + heading + ">" +
+      '  <p class="case-cat">' + escapeHtml(field(project, "category")) + "</p>" +
+      "  <" + heading + ' class="case-title" id="case-title">' + escapeHtml(field(project, "title")) + "</" + heading + ">" +
       "</header>" +
       galleryHtml(project) +
       '<div class="case-columns">' +
@@ -554,9 +630,9 @@
     if (!panel || !project) return;
 
     showcaseProject = slug;
-    panel.querySelector(".showcase-details-cat").textContent = project.category;
-    panel.querySelector(".showcase-details-title").textContent = project.title;
-    panel.querySelector(".showcase-details-text").textContent = project.description;
+    panel.querySelector(".showcase-details-cat").textContent = field(project, "category");
+    panel.querySelector(".showcase-details-title").textContent = field(project, "title");
+    panel.querySelector(".showcase-details-text").textContent = field(project, "description");
     // Abre o cartão pela transição CSS, sem trocar display (evita saltos no layout)
     const wrap = document.getElementById("showcase-details-wrap");
     if (wrap) {
@@ -628,17 +704,17 @@
     if (!project) {
       container.innerHTML =
         '<div class="project-missing">' +
-        "<h2>Projeto não encontrado</h2>" +
-        '<p>O link pode estar incompleto. Volte à lista de projetos para escolher um trabalho.</p>' +
-        '<a class="btn btn-primary" href="index.html#portfolio">Ver portfólio</a>' +
+        "<h2>" + t("Projeto não encontrado") + "</h2>" +
+        '<p>' + t("O link pode estar incompleto. Volte à lista de projetos para escolher um trabalho.") + '</p>' +
+        '<a class="btn btn-primary" href="index.html#portfolio">' + t("Ver portfólio") + '</a>' +
         "</div>";
-      if (crumb) crumb.textContent = "Projeto não encontrado";
-      document.title = "Projeto não encontrado | Mateus Natal";
+      if (crumb) crumb.textContent = t("Projeto não encontrado");
+      document.title = t("Projeto não encontrado") + " | Mateus Natal";
       return;
     }
 
-    document.title = project.title + " | Mateus Natal";
-    if (crumb) crumb.textContent = project.title;
+    document.title = field(project, "title") + " | Mateus Natal";
+    if (crumb) crumb.textContent = field(project, "title");
     container.innerHTML = '<article class="case-article">' + buildCaseHtml(slug, project, "page") + "</article>";
     initGallery(container);
   }
@@ -656,6 +732,14 @@
     initShowcase();
     renderProjectPage();
     setYear();
+
+    // Ao trocar o idioma, o conteúdo montado por JavaScript é refeito
+    i18n.onChange(function () {
+      applyTheme(currentTheme());
+      const wrap = document.getElementById("showcase-details-wrap");
+      if (showcaseProject && wrap && wrap.classList.contains("is-open")) showProjectDetails(showcaseProject);
+      renderProjectPage();
+    });
   }
 
   if (document.readyState === "loading") {
