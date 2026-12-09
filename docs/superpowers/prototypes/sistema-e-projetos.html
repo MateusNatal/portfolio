@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sistema visual e seção de projetos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800;900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#06070A;--graphite:#101216;--paper:#EEEBE4;--mist:#8C909B;--line:rgba(238,235,228,.12);--cyan:#00C8FF;--mag:#FF2D96;--ok:#9BFF8A;--e1:cubic-bezier(.16,1,.3,1)}
+  *{box-sizing:border-box;margin:0}
+  body{background:#16171b;color:var(--paper);font-family:Geist,system-ui,sans-serif;padding:32px 28px 90px}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1.t{font-size:28px;font-weight:700;letter-spacing:-.02em}
+  p.sub{color:#b9bcc4;margin-top:8px;font-size:15px;line-height:1.55;max-width:860px}
+  .block{margin-top:34px;background:var(--ink);border-radius:14px;padding:34px;position:relative;overflow:hidden}
+  .lbl{font-family:"Geist Mono";font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+  .h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:6px 0 22px}
+
+  /* paleta */
+  .pal{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr .8fr .8fr;gap:10px}
+  .sw{border-radius:10px;height:150px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
+  .sw b{font-size:13px} .sw span{font-family:"Geist Mono";font-size:10.5px;opacity:.75;margin-top:2px}
+  .sw small{font-size:11.5px;opacity:.7;margin-top:6px;line-height:1.35}
+  /* tipografia */
+  .type{display:grid;grid-template-columns:1.4fr 1fr;gap:34px;align-items:end}
+  .disp{font-weight:800;letter-spacing:-.065em;line-height:.85;font-size:104px}
+  .disp em{font-family:"Instrument Serif";font-style:italic;font-weight:400;letter-spacing:-.02em}
+  .spec{display:grid;gap:16px}
+  .spec div{border-top:1px solid var(--line);padding-top:10px}
+  .spec p{font-size:13.5px;color:#c9cbd1;line-height:1.5;margin-top:4px}
+  .mono{font-family:"Geist Mono";font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  /* superfícies */
+  .surf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .s{height:130px;border-radius:14px;padding:14px;font-size:12.5px;color:#c9cbd1;display:flex;flex-direction:column;justify-content:space-between}
+  .s1{background:var(--graphite);border:1px solid var(--line)}
+  .s2{background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 60%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 60px rgba(0,0,0,.4);backdrop-filter:blur(18px)}
+  .s3{border:1px solid var(--line);position:relative}
+  .s3::before,.s3::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--paper);opacity:.6}
+  .s3::before{left:-1px;top:-1px;border-left:1px solid;border-top:1px solid}
+  .s3::after{right:-1px;bottom:-1px;border-right:1px solid;border-bottom:1px solid}
+  .s4{background:var(--paper);color:var(--ink)}
+  .btnrow{display:flex;gap:10px;margin-top:22px;align-items:center}
+  .b{border-radius:999px;padding:13px 22px;font-size:14px;font-weight:500;display:inline-flex;gap:10px;align-items:center}
+  .b.p{background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--cyan),-3px -3px 0 var(--mag)}
+  .b.g{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+  .halo{position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(238,235,228,.5) 1px,transparent 1.4px);background-size:10px 10px;
+    -webkit-mask-image:radial-gradient(40% 70% at 100% 50%,#000,transparent);mask-image:radial-gradient(40% 70% at 100% 50%,#000,transparent)}
+
+  /* ---------- opções de projetos ---------- */
+  .opt{margin-top:40px;border:2px solid transparent;border-radius:18px;padding:10px;cursor:pointer;transition:border-color .2s}
+  .opt:hover{border-color:#3a3b40} .opt.selected{border-color:var(--cyan)}
+  .opt-head{display:flex;gap:14px;align-items:baseline;padding:6px 8px 14px}
+  .opt-head b{font-family:"Geist Mono";font-size:13px;color:var(--ink);background:var(--paper);border-radius:6px;padding:2px 8px}
+  .opt-head h2{font-size:20px;font-weight:700} .opt-head span{color:#b9bcc4;font-size:14px}
+  .frame{background:var(--ink);border-radius:12px;padding:46px 44px 50px;position:relative;overflow:hidden}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px}
+  .sec-head h3{font-size:84px;font-weight:800;letter-spacing:-.065em;line-height:.85}
+  .sec-head h3 em{font-family:"Instrument Serif";font-style:italic;font-weight:400;letter-spacing:-.02em}
+  .sec-head p{max-width:320px;color:#bfc2c9;font-size:14px;line-height:1.5}
+
+  /* A: editorial */
+  .ed{display:grid;grid-template-columns:repeat(12,1fr);gap:26px 22px}
+  .card{position:relative}
+  .card .img{border-radius:10px;overflow:hidden;position:relative;background:#111}
+  .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--e1),filter .6s}
+  .card:hover img{transform:scale(1.04)}
+  .card .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:12px}
+  .card .num{font-family:"Geist Mono";font-size:11px;color:var(--mist)}
+  .card h4{font-size:22px;font-weight:700;letter-spacing:-.03em;margin-top:2px}
+  .card .cat{font-family:"Geist Mono";font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);text-align:right}
+  .c1{grid-column:1/8} .c1 .img{aspect-ratio:16/11}
+  .c2{grid-column:9/13;margin-top:120px} .c2 .img{aspect-ratio:4/5}
+  .c3{grid-column:2/6;margin-top:-60px} .c3 .img{aspect-ratio:1}
+  .c4{grid-column:7/13} .c4 .img{aspect-ratio:16/10}
+  .tagline{position:absolute;left:0;top:-14px;font-family:"Geist Mono";font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+  .ht{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:0;transition:opacity .6s;
+    background-image:radial-gradient(#000 1.2px,transparent 1.6px);background-size:6px 6px}
+  .card:hover .ht{opacity:.0}
+  .card .img::after{content:"Ver estudo";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;width:96px;height:96px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-family:"Geist Mono";font-size:10px;letter-spacing:.12em;text-transform:uppercase;transition:.5s var(--e1)}
+  .card:hover .img::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+  /* B: índice */
+  .idx{list-style:none;padding:0;border-top:1px solid var(--line)}
+  .idx li{display:grid;grid-template-columns:60px 1fr 260px 30px;align-items:center;padding:20px 6px;border-bottom:1px solid var(--line);transition:padding .5s var(--e1),color .3s;position:relative}
+  .idx .n{font-family:"Geist Mono";font-size:11px;color:var(--mist)}
+  .idx .nm{font-size:38px;font-weight:700;letter-spacing:-.045em;line-height:1}
+  .idx .c{font-family:"Geist Mono";font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist)}
+  .idx .ar{font-size:18px;color:var(--mist);transition:transform .5s var(--e1)}
+  .idx li:hover{padding-left:24px}
+  .idx li:hover .nm{font-family:"Instrument Serif";font-style:italic;font-weight:400;letter-spacing:-.02em}
+  .idx li:hover .ar{transform:rotate(-45deg);color:var(--paper)}
+  .idx li.dim .nm{color:rgba(238,235,228,.28)}
+  .float{position:absolute;right:20%;top:120px;width:300px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 40px 80px rgba(0,0,0,.6);pointer-events:none}
+  .float img{width:100%;height:100%;object-fit:cover}
+  .float::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(6,7,10,.9) 1.4px,transparent 1.8px);background-size:7px 7px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 55%,#000 75%);mask-image:linear-gradient(90deg,transparent 55%,#000 75%)}
+  .filters{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+  .f{font-family:"Geist Mono";font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--mist)}
+  .f.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .f sup{font-size:9px;margin-left:4px}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:16px 8px 4px;font-size:13.5px;color:#c3c6cd;line-height:1.5}
+  .notes strong{display:block;color:var(--paper);font-size:11px;font-family:"Geist Mono";text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="t">Sistema visual + seção de projetos</h1>
+  <p class="sub">Primeiro, a base que vale para o site inteiro. Os blocos de paleta, tipografia e superfícies são só para você ver e comentar se algo incomodar. Depois vêm duas composições para os projetos, montadas com as suas imagens reais. Essa é a escolha a fazer nesta tela.</p>
+
+  <!-- PALETA -->
+  <div class="block">
+    <div class="lbl">01 · Paleta</div><div class="h2">Tinta, papel e as cores de registro</div>
+    <div class="pal">
+      <div class="sw" style="background:#06070A"><b>Tinta</b><span>#06070A</span><small>Fundo do site. Quase preto, levemente frio.</small></div>
+      <div class="sw" style="background:#101216"><b>Grafite</b><span>#101216</span><small>Superfícies e seções alternadas.</small></div>
+      <div class="sw" style="background:#EEEBE4;color:#06070A"><b>Papel</b><span>#EEEBE4</span><small>Texto, retícula e botão principal.</small></div>
+      <div class="sw" style="background:#8C909B;color:#06070A"><b>Névoa</b><span>#8C909B</span><small>Texto secundário e rótulos.</small></div>
+      <div class="sw" style="background:linear-gradient(135deg,#06070A,#06070A)"><b style="color:#EEEBE4">Linha</b><span>papel 12%</span><small>Divisórias e contornos.</small></div>
+      <div class="sw" style="background:#00C8FF;color:#06070A"><b>Ciano</b><span>#00C8FF</span><small>Só registro e foco.</small></div>
+      <div class="sw" style="background:#FF2D96;color:#06070A"><b>Magenta</b><span>#FF2D96</span><small>Só registro.</small></div>
+    </div>
+    <p class="sub" style="margin-top:16px;font-size:13.5px">Ciano e magenta nunca aparecem como cor de bloco. Eles surgem só como detalhe de "fora de registro": no cursor, nos hovers, no foco do teclado e na sombra do botão principal. A cor de verdade fica por conta das imagens dos seus projetos.</p>
+  </div>
+
+  <!-- TIPOGRAFIA -->
+  <div class="block">
+    <div class="lbl">02 · Tipografia</div><div class="h2">Grotesca monumental + serifa itálica + mono técnica</div>
+    <div class="type">
+      <div class="disp">Design<br>&amp; <em>código</em></div>
+      <div class="spec">
+        <div><span class="lbl">Títulos · Geist 800, entrelinha .85, tracking −6%</span><p>Grande, compacta e firme. Os títulos de seção chegam a 120–180 px no desktop.</p></div>
+        <div><span class="lbl">Acento · Instrument Serif itálico</span><p>Uma palavra ou letra por título (o <em style="font-family:'Instrument Serif'">N</em> de Natal, "<em style="font-family:'Instrument Serif'">código</em>"), o toque editorial. Também aparece no hover dos nomes de projeto.</p></div>
+        <div><span class="mono">Rótulos · Geist Mono</span><p>Números, categorias, índices e coordenadas: a voz técnica do site.</p></div>
+        <div><span class="lbl">Texto corrido · Geist 400, 16–18 px, entrelinha 1,6</span><p>Contraste AA garantido em cima da Tinta.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPERFÍCIES -->
+  <div class="block">
+    <div class="halo"></div>
+    <div class="lbl">03 · Superfícies e botões</div><div class="h2">Cada superfície com um papel diferente, sem vidro em tudo</div>
+    <div class="surf">
+      <div class="s s1"><span class="lbl">Grafite</span>Seções e cards de conteúdo. Plano e silencioso.</div>
+      <div class="s s2"><span class="lbl">Vidro</span>Só em elementos que flutuam por cima de movimento: índice da hero, menu, estudo de caso.</div>
+      <div class="s s3"><span class="lbl">Marca de corte</span>Contorno fino com cantos de corte: currículo, habilidades e dados.</div>
+      <div class="s s4"><span class="lbl" style="color:#06070A">Papel</span>Momentos de destaque invertidos, como a chamada de contato.</div>
+    </div>
+    <div class="btnrow"><span class="b p">Ver projetos ↓</span><span class="b g">Vamos conversar ↗</span><span class="lbl" style="margin-left:10px">O botão principal tem uma sombra "fora de registro" que se alinha no hover. Os botões são magnéticos.</span></div>
+  </div>
+
+  <!-- PROJETOS A -->
+  <div class="opt" data-choice="editorial" onclick="toggleSelect(this)">
+    <div class="opt-head"><b>A</b><h2>Editorial assimétrico</h2><span>Cada projeto vira uma página de revista, com tamanhos e posições diferentes</span></div>
+    <div class="frame">
+      <div class="sec-head"><h3>Proje<em>tos</em></h3><p>Identidade visual, impressos, produtos e web. Escolha um projeto para ver o estudo de caso.</p></div>
+      <div class="ed">
+        <div class="card c1"><span class="tagline">Destaque</span><div class="img"><img src="../../../assets/img/portfolio/gm-capa.jpg" alt=""></div><div class="meta"><div><span class="num">01</span><h4>Gabriel Marques Escola de Inglês</h4></div><span class="cat">Identidade · Web · Produtos</span></div></div>
+        <div class="card c2"><div class="img"><img src="../../../assets/img/portfolio/convite-casamento-lilian-mockup.jpg" alt=""></div><div class="meta"><div><span class="num">02</span><h4>Convite de casamento</h4></div><span class="cat">Impressos</span></div></div>
+        <div class="card c3"><div class="img"><img src="../../../assets/img/portfolio/haras-identidade-logo.jpg" alt=""></div><div class="meta"><div><span class="num">03</span><h4>Haras Conceição</h4></div><span class="cat">Identidade · Produtos</span></div></div>
+        <div class="card c4"><div class="img"><img src="../../../assets/img/portfolio/analytica-landing-page.jpg" alt=""></div><div class="meta"><div><span class="num">04</span><h4>Analytica</h4></div><span class="cat">Identidade · Web</span></div></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><strong>Composição</strong>Os 6 destaques ganham imagens grandes, com proporções e alturas diferentes, e entram com parallax e escala no scroll. Passe o mouse para ver o "Ver estudo".</div>
+      <div><strong>Vantagem</strong>Valoriza ao máximo as imagens. Quem chega para ver design gráfico enxerga o trabalho logo de cara.</div>
+      <div><strong>Custo</strong>Com os 12 projetos assim, a página fica muito longa. Por isso os outros 6 iriam num índice compacto (a opção B) logo abaixo.</div>
+    </div>
+  </div>
+
+  <!-- PROJETOS B -->
+  <div class="opt" data-choice="indice" onclick="toggleSelect(this)">
+    <div class="opt-head"><b>B</b><h2>Índice tipográfico</h2><span>Uma lista grande de nomes; a imagem aparece flutuando ao passar o mouse</span></div>
+    <div class="frame" style="min-height:560px">
+      <div class="sec-head"><h3>Índi<em>ce</em></h3><p>12 projetos. Passe o mouse sobre um nome para ver a imagem, ou clique para abrir o estudo de caso.</p></div>
+      <div class="filters"><span class="f on">Todos<sup>12</sup></span><span class="f">Identidade<sup>4</sup></span><span class="f">Impressos<sup>3</sup></span><span class="f">Placas<sup>2</sup></span><span class="f">Produtos<sup>2</sup></span><span class="f">Embalagens<sup>2</sup></span><span class="f">Web<sup>2</sup></span></div>
+      <ul class="idx">
+        <li class="dim"><span class="n">01</span><span class="nm">Gabriel Marques</span><span class="c">Identidade · Web · Produtos</span><span class="ar">→</span></li>
+        <li><span class="n">02</span><span class="nm">Mix Economia</span><span class="c">Identidade visual</span><span class="ar">→</span></li>
+        <li class="dim"><span class="n">03</span><span class="nm">Analytica</span><span class="c">Identidade · Web</span><span class="ar">→</span></li>
+        <li class="dim"><span class="n">04</span><span class="nm">Haras Conceição</span><span class="c">Identidade · Produtos</span><span class="ar">→</span></li>
+        <li class="dim"><span class="n">05</span><span class="nm">Cardápios</span><span class="c">Impressos</span><span class="ar">→</span></li>
+      </ul>
+      <div class="float"><img src="../../../assets/img/portfolio/mix-economia-fachada.jpg" alt=""></div>
+    </div>
+    <div class="notes">
+      <div><strong>Composição</strong>Os nomes em tipografia grande, com número e categoria. No hover, o nome vira itálico, os outros apagam, e a imagem segue o cursor e se revela da retícula para a foto.</div>
+      <div><strong>Vantagem</strong>Os 12 projetos cabem em uma tela. Tem cara de estúdio, e os filtros continuam funcionando, agora com contagem.</div>
+      <div><strong>Custo</strong>No celular não existe hover, então lá cada linha ganha uma miniatura. As imagens aparecem menos que na opção A.</div>
+    </div>
+  </div>
+
+  <p class="sub" style="margin-top:26px"><b>Minha sugestão:</b> usar as duas. Primeiro os 6 destaques no formato editorial (A), depois o índice com todos os 12 (B). O estudo de caso continua abrindo numa janela, agora em tela cheia e com navegação entre projetos.</p>
+</div>
+</body>
+</html>

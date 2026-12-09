@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero — Retícula (protótipo v3, campo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700;800;900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#06070A;--paper:#EEEBE4;--mist:#8C909B;--line:rgba(238,235,228,.12);
+    --e1:cubic-bezier(.16,1,.3,1);}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;background:var(--ink);color:var(--paper);font-family:Geist,system-ui,sans-serif;overflow:hidden}
+  body{cursor:none}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+  /* camadas de fundo em CSS: grade técnica + vinheta + grão */
+  .dots{position:fixed;inset:0;pointer-events:none;opacity:.35;
+    background-image:radial-gradient(rgba(238,235,228,.22) 1px,transparent 1.2px);background-size:28px 28px;
+    -webkit-mask-image:radial-gradient(60% 55% at 62% 50%,#000 0,transparent 75%);mask-image:radial-gradient(60% 55% at 62% 50%,#000 0,transparent 75%)}
+  .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 60% 45%,transparent 40%,rgba(0,0,0,.75))}
+  .grain{position:fixed;inset:-50%;pointer-events:none;opacity:.07;mix-blend-mode:overlay;animation:grain 1s steps(6) infinite;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+  .ui{position:fixed;inset:0;pointer-events:none}
+  .ui a,.ui button{pointer-events:auto}
+  .nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:28px 44px;font-family:"Geist Mono";font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+  .mark{color:var(--paper);font-family:Geist;font-weight:800;font-size:20px;letter-spacing:-.04em;text-transform:none}
+  .mark i{font-style:normal;color:#9d8cff}
+  .links{display:flex;gap:30px}
+  .links a{color:inherit;text-decoration:none;position:relative}
+  .links a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--paper);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--e1)}
+  .links a:hover{color:var(--paper)} .links a:hover::after{transform:scaleX(1);transform-origin:left}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--paper);background:rgba(255,255,255,.04);backdrop-filter:blur(12px);font:inherit;letter-spacing:inherit}
+
+  .crop{position:absolute;width:20px;height:20px;opacity:.45}
+  .crop::before,.crop::after{content:"";position:absolute;background:var(--paper)}
+  .crop::before{width:100%;height:1px;top:50%} .crop::after{height:100%;width:1px;left:50%}
+  .coords{position:absolute;font-family:"Geist Mono";font-size:10px;letter-spacing:.1em;color:rgba(238,235,228,.35)}
+
+  .role{position:absolute;left:44px;top:19vh;max-width:340px;font-size:16px;line-height:1.5;color:#cfd1d6}
+  .tag{display:flex;gap:10px;align-items:center;font-family:"Geist Mono";font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-bottom:18px}
+  .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#9BFF8A;box-shadow:0 0 12px #9BFF8A;animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+
+  .name{position:absolute;left:36px;bottom:7vh;font-weight:800;letter-spacing:-.07em;line-height:.86;font-size:min(14.5vw,215px);color:var(--paper)}
+  .name .line{display:block;overflow:hidden;padding:.14em .1em .14em .1em;margin:-.14em 0 -.16em -.1em}
+  .name .line>span{display:inline-block;transform:translateY(105%)}
+  .name .l2{padding-left:20%}
+  .name em{font-family:"Instrument Serif";font-style:italic;font-weight:400;letter-spacing:-.02em;padding:.1em .14em .06em .1em;margin:-.1em -.1em -.06em -.1em;display:inline-block;
+    background:linear-gradient(100deg,#EEEBE4 20%,#b7f3f5 40%,#b9aefe 55%,#ffb3c4 70%,#EEEBE4 85%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+  @keyframes sheen{to{background-position:-300% 0}}
+
+  .glass{position:absolute;right:44px;top:19vh;width:290px;padding:18px 20px 12px;border-radius:18px;
+    background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 60%);
+    border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 40px 80px rgba(0,0,0,.45);
+    backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);opacity:0;transform:translateY(16px)}
+  .glass small{font-family:"Geist Mono";font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);display:flex;justify-content:space-between}
+  .glass ul{list-style:none;padding:0;margin-top:12px}
+  .glass li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px;transition:padding .4s var(--e1),color .3s}
+  .glass li span{color:var(--mist);font-family:"Geist Mono";font-size:11px}
+  .glass li:hover{padding-left:8px;color:#fff}
+
+  .scroll{position:absolute;right:44px;bottom:7vh;font-family:"Geist Mono";font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);display:flex;align-items:center;gap:12px}
+  .scroll i{width:1px;height:56px;background:linear-gradient(var(--paper),transparent);display:block;animation:drip 2.4s var(--e1) infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* cursor */
+  /* cursor: marca de registro (⊕) em "difference" — inverte o que está embaixo, sempre visível */
+  .cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:20;mix-blend-mode:difference}
+  .cur-dot{width:30px;height:30px;margin:-15px 0 0 -15px}
+  .cur-dot::before,.cur-dot::after{content:"";position:absolute;background:#fff}
+  .cur-dot::before{left:0;right:0;top:50%;height:1.5px;margin-top:-.75px}
+  .cur-dot::after{top:0;bottom:0;left:50%;width:1.5px;margin-left:-.75px}
+  .cur-dot i{position:absolute;inset:8px;border:1.5px solid #fff;border-radius:50%;transition:transform .35s var(--e1)}
+  .cur-ring{width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:1.5px solid #fff;opacity:.55;
+    transition:width .5s var(--e1),height .5s var(--e1),margin .5s var(--e1),background .3s,opacity .3s;
+    display:grid;place-items:center;font-family:"Geist Mono";font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#000}
+  .cur-ring.big{width:92px;height:92px;margin:-46px 0 0 -46px;background:#fff;opacity:1}
+  .cur-ring.big + .cur-dot i{transform:scale(0)}
+  body.down .cur-dot i{transform:scale(.55)}
+
+  .replay{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:"Geist Mono";font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:none}
+
+  /* intro */
+  .intro{position:fixed;inset:0;background:var(--ink);z-index:30;display:grid;place-items:center;pointer-events:none}
+  .intro .count{font-family:"Geist Mono";font-size:11px;letter-spacing:.2em;color:var(--mist);display:flex;gap:18px;align-items:center}
+  .intro .bar{width:160px;height:1px;background:var(--line);position:relative;overflow:hidden}
+  .intro .bar i{position:absolute;inset:0;background:var(--paper);transform:scaleX(0);transform-origin:left}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="vignette"></div><div class="grain"></div>
+
+<div class="ui">
+  <nav class="nav">
+    <span class="mark">mn<i>.</i></span>
+    <span class="links"><a href="#">Projetos</a><a href="#">Sobre</a><a href="#">Trajetória</a><a href="#">Contato</a></span>
+    <button class="pill" data-hover>PT / EN</button>
+  </nav>
+
+  <span class="crop" style="left:22px;top:88px"></span><span class="crop" style="right:22px;top:88px"></span>
+  <span class="crop" style="left:22px;bottom:22px"></span><span class="crop" style="right:22px;bottom:22px"></span>
+  <span class="coords" style="left:48px;top:92px">19.92° S · 43.94° W</span>
+  <span class="coords" style="right:48px;top:92px">PORTFÓLIO · 2026</span>
+
+  <div class="role"><div class="tag">Disponível para freelance · BH</div>Designer gráfico &amp; desenvolvedor web. Transformo ideias em identidades visuais, experiências digitais e soluções funcionais.</div>
+
+  <div class="glass" data-hover data-label="Ver">
+    <small><span>Índice</span><span>01 — 12</span></small>
+    <ul><li>Identidade visual<span>04</span></li><li>Impressos &amp; placas<span>04</span></li><li>Produtos &amp; embalagens<span>03</span></li><li>Web<span>02</span></li></ul>
+  </div>
+
+  <h1 class="name"><span class="line"><span>Mateus</span></span><span class="line l2"><span><em>N</em>atal</span></span></h1>
+  <div class="scroll">Role<i></i></div>
+  <button class="replay" id="replay" data-hover>↻ Rever entrada</button>
+</div>
+
+<div class="cur-ring" id="ring"></div><div class="cur-dot" id="dot"><i></i></div>
+<div class="intro" id="intro"><div class="count"><span>MN</span><span class="bar"><i id="bar"></i></span><span id="pct">000</span></div></div>
+
+<script>
+/* =========================================================================
+   Retícula v2 — um volume 3D "impresso" em meio-tom
+   - Grade a 45° (ângulo clássico do preto na impressão)
+   - Área de cada ponto proporcional à luz (como a retícula real)
+   - Luz controlada pelo cursor; clique dispara uma onda
+   - Ciano e magenta saem de registro só na borda do volume e perto do cursor
+   ========================================================================= */
+
+/* ---------- ruído (Perlin 3D) ---------- */
+const P = new Uint8Array(512); { const p=[...Array(256).keys()]; for(let i=255;i>0;i--){const j=(Math.random()*(i+1))|0;[p[i],p[j]]=[p[j],p[i]];} for(let i=0;i<512;i++)P[i]=p[i&255]; }
+const fade=t=>t*t*t*(t*(t*6-15)+10), lerp=(a,b,t)=>a+(b-a)*t;
+function grad(h,x,y,z){const u=h<8?x:y, v=h<4?y:(h===12||h===14?x:z); return ((h&1)?-u:u)+((h&2)?-v:v);}
+function noise(x,y,z){
+  const X=Math.floor(x)&255,Y=Math.floor(y)&255,Z=Math.floor(z)&255; x-=Math.floor(x);y-=Math.floor(y);z-=Math.floor(z);
+  const u=fade(x),v=fade(y),w=fade(z), A=P[X]+Y,AA=P[A]+Z,AB=P[A+1]+Z,B=P[X+1]+Y,BA=P[B]+Z,BB=P[B+1]+Z;
+  return lerp(lerp(lerp(grad(P[AA]&15,x,y,z),grad(P[BA]&15,x-1,y,z),u),lerp(grad(P[AB]&15,x,y-1,z),grad(P[BB]&15,x-1,y-1,z),u),v),
+              lerp(lerp(grad(P[AA+1]&15,x,y,z-1),grad(P[BA+1]&15,x-1,y,z-1),u),lerp(grad(P[AB+1]&15,x,y-1,z-1),grad(P[BB+1]&15,x-1,y-1,z-1),u),v),w);
+}
+const clamp01=x=>x<0?0:x>1?1:x, smooth=(a,b,x)=>{const t=clamp01((x-a)/(b-a));return t*t*(3-2*t);};
+
+const cv = document.getElementById('gl'), ctx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,DPR=1, dots=[], GAP=12;
+
+/* ---------- grade rotada a 45° cobrindo a tela ---------- */
+function build(){
+  DPR=Math.min(devicePixelRatio,2); W=innerWidth; H=innerHeight;
+  cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+  GAP = Math.max(8, Math.min(14, W/118));
+  const ang=Math.PI/4, ca=Math.cos(ang), sa=Math.sin(ang), diag=Math.hypot(W,H), n=Math.ceil(diag/GAP)+2;
+  dots=[];
+  for(let j=-n;j<=n;j++) for(let i=-n;i<=n;i++){
+    const gx=i*GAP, gy=j*GAP, x=W/2+gx*ca-gy*sa, y=H/2+gx*sa+gy*ca;
+    if(x<-GAP||x>W+GAP||y<-GAP||y>H+GAP) continue;
+    dots.push({x,y,r:0,c:0,m:0});
+  }
+}
+addEventListener('resize', build); build();
+
+/* ---------- cursor / interação ---------- */
+const m={x:W*.72,y:H*.3,tx:W*.72,ty:H*.3,active:false};
+addEventListener('pointermove',e=>{ m.tx=e.clientX; m.ty=e.clientY; m.active=true; cx=e.clientX; cy=e.clientY; });
+const ripples=[];
+addEventListener('pointerup',()=>document.body.classList.remove('down'));
+addEventListener('pointerdown',e=>{ document.body.classList.add('down'); ripples.push({x:e.clientX,y:e.clientY,t0:performance.now()}); });
+
+const dot=document.getElementById('dot'), ring=document.getElementById('ring');
+let cx=innerWidth/2, cy=innerHeight/2, rx=cx, ry=cy;
+document.querySelectorAll('[data-hover],.links a,.glass li').forEach(el=>{
+  el.addEventListener('pointerenter',()=>{ ring.classList.add('big'); ring.textContent = el.closest('.glass') ? 'Ver' : ''; });
+  el.addEventListener('pointerleave',()=>{ ring.classList.remove('big'); ring.textContent=''; });
+});
+
+/* ---------- entrada ---------- */
+const ease = t=>1-Math.pow(1-t,4);
+let introStart = performance.now()+1e6;
+function playIntro(){
+  const intro=document.getElementById('intro'), bar=document.getElementById('bar'), pct=document.getElementById('pct');
+  intro.style.transition='none'; intro.style.opacity=1;
+  document.querySelectorAll('.name .line>span').forEach(s=>{ s.style.transition='none'; s.style.transform='translateY(105%)'; });
+  const g=document.querySelector('.glass'); g.style.transition='none'; g.style.opacity=0; g.style.transform='translateY(16px)';
+  introStart=performance.now()+1e6; dots.forEach(d=>{d.r=0;d.c=0;d.m=0;});
+  const t0=performance.now();
+  (function load(){ const p=Math.min(1,(performance.now()-t0)/700); bar.style.transform=`scaleX(${ease(p)})`; pct.textContent=String(Math.round(ease(p)*100)).padStart(3,'0');
+    if(p<1) requestAnimationFrame(load); else { intro.style.transition='opacity .6s ease'; intro.style.opacity=0; introStart=performance.now(); reveal(); } })();
+}
+function reveal(){
+  document.querySelectorAll('.name .line>span').forEach((s,i)=>{ setTimeout(()=>{ s.style.transition='transform 1.3s cubic-bezier(.16,1,.3,1)'; s.style.transform='translateY(0)'; }, 700+i*140); });
+  const g=document.querySelector('.glass'); setTimeout(()=>{ g.style.transition='opacity 1s ease, transform 1.2s cubic-bezier(.16,1,.3,1)'; g.style.opacity=1; g.style.transform='none'; }, 1300);
+}
+document.getElementById('replay').addEventListener('click', e=>{ e.stopPropagation(); playIntro(); });
+playIntro();
+
+/* ---------- desenho ---------- */
+let t=0, last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now; if(!reduce) t+=dt;
+  const k=Math.max(0,(now-introStart)/1000);
+
+  // sem cursor, a luz passeia sozinha
+  if(!m.active){ m.tx=W*(.64+.16*Math.cos(t*.4)); m.ty=H*(.34+.12*Math.sin(t*.53)); }
+  m.x+=(m.tx-m.x)*.07; m.y+=(m.ty-m.y)*.07;
+
+  // revelação: os pontos nascem da direita para a esquerda numa onda diagonal
+  const revealX = ease(Math.min(1,k/1.8))*1.5;
+  const wide = W/H>1.1;
+
+  ctx.fillStyle='#06070A'; ctx.fillRect(0,0,W,H);
+
+  const maxR = GAP*.62;
+  const rip = ripples.filter(r=>now-r.t0<2200);
+  ripples.length=0; ripples.push(...rip);
+
+  // varredura de luz lenta na diagonal
+  const sweep = (t*.06)%1.6-.3;
+
+  for(const d of dots){
+    const u=d.x/W, v=d.y/H;
+    // campo: ondas com distorção de domínio (orgânico, sem repetição aparente)
+    const wx = u + .07*Math.sin(v*5.3 + t*.31) + .03*Math.sin(v*13.1 - t*.5);
+    const wy = v + .07*Math.sin(u*4.7 - t*.26) + .03*Math.cos(u*11.3 + t*.42);
+    const w1 = Math.sin(wx*6.4 + t*.38) * Math.sin(wy*4.6 - t*.29);
+    const w2 = Math.sin((wx*.8+wy)*8.7 - t*.55);
+    const w3 = Math.sin((wx-wy*.6)*15.0 + t*.7);
+    let val = .5 + .36*w1 + .12*w2 + .05*w3;
+    let lum = Math.pow(clamp01(val), 3.4)*.62;
+    // varredura: uma faixa de luz atravessa o campo de vez em quando
+    const sd = (u*.8 + v*.45) - sweep*1.4;
+    lum += .18*Math.exp(-sd*sd*80) * lum*2.2;
+    let edge = smooth(.55,.8,val)*.25;
+    // texto respira: o lado esquerdo e a base ficam mais limpos
+    const clear = smooth(.2,.62,u) * (1 - .7*smooth(.55,1,v)*smooth(.6,.15,u)) * smooth(.04,.25,v);
+    // retrato/celular: o texto ocupa a largura toda, então a retícula recua nas faixas de texto
+    const clearN = smooth(.02,.2,v) * (1-.85*Math.exp(-Math.pow((v-.24)/.09,2))) * (1-.8*smooth(.62,.8,v));
+    lum *= (wide ? (.03+.97*clear) : (.05+.95*clearN));
+
+    // lanterna do cursor
+    const cdx=d.x-m.x, cdy=d.y-m.y, cd2=cdx*cdx+cdy*cdy, lamp=Math.exp(-cd2/(2*Math.pow(Math.min(W,H)*.11,2)));
+    lum += lamp*.42 * (wide ? (.35+.65*clear) : 1);
+    lum *= 1 - .92*Math.exp(-cd2/(2*16*16));   // vão limpo sob o cursor
+    // ondas de clique
+    for(const r of rip){ const age=(now-r.t0)/1000, dd=Math.hypot(d.x-r.x,d.y-r.y)-age*620; lum += Math.exp(-dd*dd/900)*(1-age/2.2)*.7; }
+    // entrada
+    const born = smooth(revealX, revealX-.25, 1-u + v*.2);
+    lum *= born;
+
+    const target = maxR*Math.sqrt(clamp01(lum));          // área ∝ luz
+    d.r += (target-d.r)*.22;
+    const mis = clamp01(edge*.6 + lamp*1.0);              // fora de registro: borda + cursor
+    d.c += (mis-d.c)*.15;
+  }
+
+  // passe 1: tinta "papel" (o preto da impressão vira a luz no escuro)
+  ctx.fillStyle='#EEEBE4';
+  ctx.beginPath();
+  for(const d of dots){ if(d.r<.3) continue; ctx.moveTo(d.x+d.r,d.y); ctx.arc(d.x,d.y,d.r,0,6.2832); }
+  ctx.fill();
+  // passes 2 e 3: ciano e magenta deslocados, só onde há "erro de registro"
+  ctx.globalCompositeOperation='screen';
+  const off=GAP*.38;
+  for(const [col,ox,oy] of [['rgba(0,200,255,.85)',off,off*.35],['rgba(255,45,150,.85)',-off*.8,-off*.5]]){
+    ctx.fillStyle=col; ctx.beginPath();
+    for(const d of dots){ if(d.c<.06||d.r<.4) continue; const rr=d.r*Math.min(1,d.c*1.2); ctx.moveTo(d.x+ox*d.c+rr,d.y+oy*d.c); ctx.arc(d.x+ox*d.c,d.y+oy*d.c,rr,0,6.2832); }
+    ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
+
+  // cursor
+  rx+=(cx-rx)*.16; ry+=(cy-ry)*.16;
+  dot.style.transform=`translate(${cx}px,${cy}px)`; ring.style.transform=`translate(${rx}px,${ry}px)`;
+  window.__f=(window.__f||0)+1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
