@@ -33,3 +33,14 @@ const round1 = (v) => Math.round(v * 10) / 10;
 export function heroGap(width) {
   return width < 600 ? 10 : round1(clamp(width / 118, 8, 14));
 }
+
+/**
+ * Filtro pedido pelo hash: "#projetos-KEY" → KEY (se for uma categoria conhecida),
+ * "#portfolio" → "*" (todos), qualquer outro → null.
+ */
+export function parseFilterHash(hash, keys) {
+  if (typeof hash !== "string" || !hash) return null;
+  if (hash === "#portfolio") return "*";
+  const m = /^#projetos-([\w-]+)$/.exec(hash);
+  return m && keys.includes(m[1]) ? m[1] : null;
+}

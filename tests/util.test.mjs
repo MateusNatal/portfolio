@@ -31,3 +31,16 @@ test('heroGap', () => {
   assert.equal(heroGap(390), 10);
   assert.equal(heroGap(600), 8);
 });
+
+test('parseFilterHash', async () => {
+  const { parseFilterHash } = await import('../assets/js/lib/util.js');
+  const keys = ['identidade', 'impressos', 'placas', 'produtos', 'embalagens', 'web'];
+  assert.equal(parseFilterHash('#projetos-web', keys), 'web');
+  assert.equal(parseFilterHash('#projetos-identidade', keys), 'identidade');
+  assert.equal(parseFilterHash('#projetos-xyz', keys), null);
+  assert.equal(parseFilterHash('#portfolio', keys), '*');
+  assert.equal(parseFilterHash('', keys), null);
+  assert.equal(parseFilterHash('#about', keys), null);
+  assert.equal(parseFilterHash('#projetos-', keys), null);
+  assert.equal(parseFilterHash(undefined, keys), null);
+});

@@ -1,0 +1,65 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { PROJECTS } from '../assets/js/lib/projects-data.js';
+import { buildCaseHtml } from '../assets/js/case-study.js';
+
+test('buildCaseHtml: campos no idioma pedido e sem blocos vazios', () => {
+  const html = buildCaseHtml('analytica', PROJECTS.analytica, 'en', s => s, 'modal');
+  assert.match(html, /Visual identity · Web/);
+  assert.doesNotMatch(html, /case-links|Ferramentas|Tools/); // sem campos vazios
+});
+
+test('buildCaseHtml: escapa o HTML dos dados', () => {
+  assert.match(buildCaseHtml('x', { ...PROJECTS.analytica, title: '<b>' }, 'pt', s => s, 'page'), /&lt;b&gt;/);
+});
+
+test('buildCaseHtml: blocos opcionais aparecem só quando preenchidos', () => {
+  const p = {
+    ...PROJECTS.analytica,
+    problem: 'P', solution: 'S', process: ['um', 'dois'], results: 'R', learnings: 'L',
+    tools: ['Figma'], links: [{ label: 'Site', url: 'https://example.com/?a=1&b="2"' }]
+  };
+  const html = buildCaseHtml('analytica', p, 'pt', s => s, 'modal');
+  for (const label of ['Problema e necessidade', 'Conceito e solução', 'Processo', 'Resultado', 'Aprendizados', 'Ferramentas e tecnologias']) {
+    assert.ok(html.includes(label), label);
+  }
+  assert.match(html, /<ol class="case-list"><li>um<\/li><li>dois<\/li><\/ol>/);
+  assert.match(html, /class="case-links"/);
+  assert.match(html, /href="https:\/\/example\.com\/\?a=1&amp;b=&quot;2&quot;"/);
+  const plain = buildCaseHtml('analytica', PROJECTS.analytica, 'pt', s => s, 'modal');
+  for (const label of ['Problema e necessidade', 'Conceito e solução', 'Processo', 'Aprendizados']) {
+    assert.ok(!plain.includes(label), label);
+  }
+});
+
+test('buildCaseHtml: galeria com <picture>, contador e t() nos rótulos', () => {
+  const html = buildCaseHtml('analytica', PROJECTS.analytica, 'pt', s => '«' + s + '»', 'modal');
+  const slides = html.match(/<figure class="case-slide"/g) || [];
+  assert.equal(slides.length, PROJECTS.analytica.images.length);
+  assert.match(html, /<picture><source type="image\/webp" srcset="assets\/img\/portfolio\/analytica-logo-principal-800\.webp 800w, assets\/img\/portfolio\/analytica-logo-principal-1600\.webp 1200w"/);
+  assert.match(html, /<img src="assets\/img\/portfolio\/analytica-logo-principal\.jpg"/);
+  assert.match(html, /<span data-gallery-current>01<\/span> \/ 05/);
+  assert.match(html, /«Contexto e objetivo»/);
+  assert.match(html, /id="case-title"/);
+});
+
+test('buildCaseHtml: modo modal x página', () => {
+  const modal = buildCaseHtml('analytica', PROJECTS.analytica, 'pt', s => s, 'modal');
+  const page = buildCaseHtml('analytica', PROJECTS.analytica, 'pt', s => s, 'page');
+  assert.match(modal, /<h2 class="case-title" id="case-title">Analytica<\/h2>/);
+  assert.match(page, /<h1 class="case-title" id="case-title">Analytica<\/h1>/);
+  assert.match(modal, /href="portfolio-details\.html\?p=analytica"/);
+  assert.match(modal, /data-close-case="section"/);
+  assert.match(page, /href="index\.html#portfolio"/);
+  assert.doesNotMatch(page, /data-close-case/);
+});
+
+test('buildCaseHtml: projeto anterior / próximo dá a volta na ordem', () => {
+  const first = buildCaseHtml('gabriel-marques', PROJECTS['gabriel-marques'], 'pt', s => s, 'page');
+  assert.match(first, /data-case-nav="prev" data-slug="villa-smart-farm" href="portfolio-details\.html\?p=villa-smart-farm"/);
+  assert.match(first, /data-case-nav="next" data-slug="mix-economia"/);
+  const en = buildCaseHtml('villa-smart-farm', PROJECTS['villa-smart-farm'], 'en', s => s, 'modal');
+  assert.match(en, /data-case-nav="next" data-slug="gabriel-marques"[^]*Gabriel Marques English School/);
+  // slug fora da ordem: sem navegação entre projetos
+  assert.doesNotMatch(buildCaseHtml('x', PROJECTS.analytica, 'pt', s => s, 'page'), /data-case-nav/);
+});
