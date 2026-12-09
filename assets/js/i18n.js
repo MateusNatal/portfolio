@@ -27,6 +27,8 @@
     "Portfólio": "Portfolio",
     "Serviços": "Services",
     "Contato": "Contact",
+    "Projetos": "Work",
+    "Trajetória": "Journey",
     "Voltar ao início": "Back to start",
     "Voltar ao topo": "Back to top",
     "Caminho de navegação": "Breadcrumb",
@@ -180,6 +182,7 @@
     "Usar tema escuro": "Use dark theme",
     "Abrir menu": "Open menu",
     "Fechar menu": "Close menu",
+    "Menu": "Menu",
     "Contexto e objetivo": "Context and goal",
     "Minha contribuição": "My contribution",
     "Problema e necessidade": "Problem and need",
@@ -206,7 +209,7 @@
   /* Elementos cujo texto é controlado por JavaScript (ficam fora da troca automática) */
   var SKIP = "script,style,noscript,.typed,.typed-cursor,#case-content,#project-content,#crumb-title," +
     ".showcase-details-cat,.showcase-details-title,.showcase-details-text," +
-    "[data-theme-toggle],[data-lang-toggle],.nav-toggle,#current-year";
+    "[data-theme-toggle],[data-lang-toggle],.nav-toggle,.menu-toggle,#current-year";
   var ATTRS = ["alt", "aria-label", "title", "data-typed-items"];
 
   var lang = "pt";

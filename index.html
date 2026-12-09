@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 
 <head>
   <meta charset="utf-8">
@@ -8,18 +8,16 @@
   <title>Mateus Natal | Designer e Desenvolvedor Web</title>
   <meta content="Portfólio de Mateus Natal: design gráfico, identidade visual, desenvolvimento web e automações com Python." name="description">
   <meta content="designer gráfico, desenvolvedor web, identidade visual, portfólio, Mateus Natal" name="keywords">
+  <meta name="theme-color" content="#06070A">
 
-  <!-- Aplica o tema salvo antes da renderização, evitando piscar a tela. O padrão é o escuro. -->
+  <!-- Estado do <html> antes do CSS, sem piscar: js · js-motion (sem movimento reduzido) · is-touch (sem ponteiro fino) -->
   <script>
-    (function () {
-      var theme = 'dark';
-      try {
-        var saved = localStorage.getItem('portfolio-theme');
-        if (saved === 'light' || saved === 'dark') theme = saved;
-      } catch (e) {}
-      document.documentElement.setAttribute('data-theme', theme);
-      document.documentElement.classList.add('js');
-    })();
+    (function (root) {
+      var c = root.classList, mm = window.matchMedia;
+      c.add('js');
+      if (!mm || !mm('(prefers-reduced-motion: reduce)').matches) c.add('js-motion');
+      if (!mm || !mm('(hover: hover) and (pointer: fine)').matches) c.add('is-touch');
+    })(document.documentElement);
   </script>
 
   <link href="assets/img/favicon.svg?v=3" rel="icon" type="image/svg+xml">
@@ -28,74 +26,54 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link href="assets/css/custom.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
 </head>
 
 <body>
 
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
-  <!-- ======= Barra superior (somente em telas menores) ======= -->
-  <div class="topbar">
-    <a href="#hero" class="topbar-brand">Mateus Natal</a>
-    <div class="topbar-actions">
-      <button type="button" class="lang-chip" data-lang-toggle data-lang-short aria-label="Mudar para inglês (EN)"><span lang="en">EN</span></button>
-      <button type="button" class="nav-toggle" aria-controls="header" aria-expanded="false" aria-label="Abrir menu">
-        <i class="bi bi-list" aria-hidden="true"></i>
+  <div class="progress" data-progress aria-hidden="true"></div>
+
+  <!-- ======= Barra superior ======= -->
+  <header class="topbar" data-topbar>
+    <a href="#hero" class="brand" aria-label="Mateus Natal" translate="no">mn<span class="brand__dot">.</span></a>
+
+    <nav class="nav" aria-label="Seções do site">
+      <ol class="nav__list">
+        <li><a class="nav__link" href="#about"><span class="nav__num" aria-hidden="true">01</span>Sobre</a></li>
+        <li><a class="nav__link" href="#portfolio"><span class="nav__num" aria-hidden="true">02</span>Projetos</a></li>
+        <li><a class="nav__link" href="#skills"><span class="nav__num" aria-hidden="true">03</span>Habilidades</a></li>
+        <li><a class="nav__link" href="#resume"><span class="nav__num" aria-hidden="true">04</span>Trajetória</a></li>
+        <li><a class="nav__link" href="#services"><span class="nav__num" aria-hidden="true">05</span>Serviços</a></li>
+        <li><a class="nav__link" href="#contact"><span class="nav__num" aria-hidden="true">06</span>Contato</a></li>
+      </ol>
+    </nav>
+
+    <div class="topbar__actions">
+      <button type="button" class="pill" data-lang-toggle data-lang-short aria-label="Mudar para inglês (EN)"><span lang="en">EN</span></button>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
       </button>
     </div>
-  </div>
-  <div class="nav-backdrop" data-nav-close></div>
-
-  <!-- ======= Barra lateral: identidade e navegação ======= -->
-  <header id="header" class="sidebar">
-    <div class="sidebar-inner">
-
-      <div class="profile">
-        <img src="assets/img/profile-img.jpg" alt="Foto de Mateus Natal" class="profile-photo" width="600" height="600">
-        <p class="profile-name"><a href="#hero">Mateus Natal</a></p>
-        <p class="profile-role">Designer &amp; Desenvolvedor Web</p>
-        <ul class="social-links" aria-label="Redes sociais">
-          <li><a href="https://wa.me/5531995076206?text=Ol%C3%A1%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a></li>
-          <li><a href="https://www.instagram.com/mateusdiasnatal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
-          <li><a href="https://www.linkedin.com/in/mateus-natal/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
-          <li><a href="https://github.com/MateusNatal" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
-          <li><a href="https://open.spotify.com/user/gl5842yqh6wpzvgr99jpq20lp" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><i class="bi bi-spotify" aria-hidden="true"></i></a></li>
-        </ul>
-      </div>
-
-      <nav id="navbar" class="nav-menu" aria-label="Seções do site">
-        <ul>
-          <li><a href="#hero" class="nav-link"><i class="bi bi-house" aria-hidden="true"></i><span>Início</span></a></li>
-          <li><a href="#about" class="nav-link"><i class="bi bi-person" aria-hidden="true"></i><span>Sobre</span></a></li>
-          <li><a href="#skills" class="nav-link"><i class="bi bi-stars" aria-hidden="true"></i><span>Habilidades</span></a></li>
-          <li><a href="#resume" class="nav-link"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Currículo</span></a></li>
-          <li><a href="#portfolio" class="nav-link"><i class="bi bi-grid" aria-hidden="true"></i><span>Portfólio</span></a></li>
-          <li><a href="#services" class="nav-link"><i class="bi bi-briefcase" aria-hidden="true"></i><span>Serviços</span></a></li>
-          <li><a href="#contact" class="nav-link"><i class="bi bi-envelope" aria-hidden="true"></i><span>Contato</span></a></li>
-        </ul>
-      </nav>
-
-      <div class="sidebar-foot">
-        <button type="button" class="theme-toggle" data-theme-toggle>
-          <i class="bi bi-sun" aria-hidden="true"></i>
-          <span>Usar tema claro</span>
-        </button>
-        <button type="button" class="theme-toggle" data-lang-toggle>
-          <i class="bi bi-translate" aria-hidden="true"></i>
-          <span lang="en">English</span>
-        </button>
-      </div>
-
-    </div>
   </header>
+
+  <!-- ======= Menu de tela cheia (celular e tablet) ======= -->
+  <div class="menu glass" id="menu" data-menu>
+    <nav aria-label="Menu">
+      <ol class="menu__list">
+        <li><a class="menu__link" href="#about" style="--i:0"><span class="nav__num" aria-hidden="true">01</span><span class="menu__text">Sobre</span></a></li>
+        <li><a class="menu__link" href="#portfolio" style="--i:1"><span class="nav__num" aria-hidden="true">02</span><span class="menu__text">Projetos</span></a></li>
+        <li><a class="menu__link" href="#skills" style="--i:2"><span class="nav__num" aria-hidden="true">03</span><span class="menu__text">Habilidades</span></a></li>
+        <li><a class="menu__link" href="#resume" style="--i:3"><span class="nav__num" aria-hidden="true">04</span><span class="menu__text">Trajetória</span></a></li>
+        <li><a class="menu__link" href="#services" style="--i:4"><span class="nav__num" aria-hidden="true">05</span><span class="menu__text">Serviços</span></a></li>
+        <li><a class="menu__link" href="#contact" style="--i:5"><span class="nav__num" aria-hidden="true">06</span><span class="menu__text">Contato</span></a></li>
+      </ol>
+    </nav>
+  </div>
 
   <main id="main">
 
@@ -802,14 +780,9 @@
     <i class="bi bi-arrow-up-short" aria-hidden="true"></i>
   </a>
 
-  <!-- Bibliotecas de terceiros -->
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Scripts do site -->
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <!-- Scripts do site: i18n (clássico) antes do módulo -->
   <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
 
 </body>
 
