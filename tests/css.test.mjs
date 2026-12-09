@@ -122,3 +122,13 @@ test('os oito tokens globais estão em :root com os valores exatos', () => {
     assert.equal(m[1].replace(/\s+/g, '').toLowerCase(), value.toLowerCase(), `valor de ${name}`);
   }
 });
+
+test('barra superior tem fundo de vidro denso (contraste do --mist ≥ 4,5:1 até sobre Papel)', () => {
+  const rule = parseRules(readCss()).find((r) => r.selectors.includes('.topbar') && !r.at);
+  assert.ok(rule, 'regra .topbar ausente');
+  assert.match(rule.body, /(?:^|[;\s])backdrop-filter\s*:/, '.topbar sem backdrop-filter');
+  // Névoa (#8C909B) sobre Tinta a alfa a, composta com Papel por baixo: a ≥ .88 dá ≥ 4,9:1.
+  const m = rule.body.match(/background(?:-color)?\s*:\s*rgba\(\s*6\s*,\s*7\s*,\s*10\s*,\s*([\d.]+)\s*\)/);
+  assert.ok(m, '.topbar precisa de fundo rgba(6,7,10,a) sólido');
+  assert.ok(Number(m[1]) >= 0.88, `alfa ${m[1]} < .88`);
+});
