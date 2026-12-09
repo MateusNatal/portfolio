@@ -27,3 +27,13 @@ test('allowlist e textos sem letras são ignorados', () => {
 test('verifica aria-label e title', () => {
   assert.deepEqual(missingTranslations('<a aria-label="Abrir" title="Dica">x1</a>', { 'Abrir': 'Open' }, []), ['Dica', 'x1']);
 });
+
+test('[data-i18n-html] é uma unidade: exige a marcação inteira no dicionário e ignora os nós internos', () => {
+  const html = '<h2 data-i18n-html>Proje<em>tos</em></h2><h2 data-i18n-html>So<em>bre</em></h2>';
+  assert.deepEqual(missingTranslations(html, { 'Proje<em>tos</em>': 'Wo<em>rk</em>' }, []), ['So<em>bre</em>']);
+});
+
+test('[data-i18n-html] normaliza espaços e aceita a allowlist', () => {
+  const html = '<h2 data-i18n-html>\n  Vamos <em>conversar</em>\n</h2><p data-i18n-html><em>N</em>atal</p>';
+  assert.deepEqual(missingTranslations(html, { 'Vamos <em>conversar</em>': "Let's <em>talk</em>" }, ['<em>N</em>atal']), []);
+});

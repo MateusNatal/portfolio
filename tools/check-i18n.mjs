@@ -53,6 +53,11 @@ export function missingTranslations(html, dict, allow, skipSelector = extractSki
     }
     if (node.nodeType !== 1) return;
     if (skipped.has(node)) return;
+    // Títulos com acento (<em>): a marcação inteira é uma entrada só do dicionário (i18n.js troca o innerHTML).
+    if (node.getAttribute('data-i18n-html') !== undefined && !underJsOwned) {
+      report(node.innerHTML);
+      return;
+    }
     const owned = underJsOwned || jsOwned.has(node);
     for (const attr of ATTRS) {
       const v = node.getAttribute(attr);

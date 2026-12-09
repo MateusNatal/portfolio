@@ -1023,7 +1023,7 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
 /* touch: sem hover, cada linha ganha a miniatura */
 @media (hover: none), (pointer: coarse) {
   .index-preview { display: none; }
-  .index-list a { grid-template-columns: 4.5rem 2.5rem minmax(0, 1fr) minmax(0, 14rem) 1.5rem; }
+  .index-list a { grid-template-columns: 4.5rem 2.5rem minmax(0, 1fr) minmax(0, 12rem) 1.5rem; }
   .index-list .thumb {
     display: block;
     grid-column: 1;
@@ -1443,7 +1443,12 @@ html:not(.js) .footer__clock { display: none; }   /* o relógio é montado por J
   .feature--3, .feature--6 { margin-top: clamp(40px, 10vw, 96px); }
   .feature--2 .feature__media, .feature--5 .feature__media { aspect-ratio: 4 / 5; }
 
+}
+/* só no ponteiro fino: no touch vale a grade de 5 trilhas com miniatura (bloco hover:none) */
+@media (max-width: 1024px) and (hover: hover) and (pointer: fine) {
   .index-list a { grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 11rem) 1.5rem; }
+}
+@media (max-width: 1024px) {
 
   .skill summary { grid-template-columns: 2.5rem minmax(0, 1fr) 44px; }
   .skill__peek { display: none; }

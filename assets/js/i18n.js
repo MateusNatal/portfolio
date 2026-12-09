@@ -196,20 +196,13 @@
     "Automação": "Automation",
     "Projeto anterior": "Previous project",
     "Próximo projeto": "Next project",
-    /* Títulos monumentais: o acento em itálico (<em>) parte o texto em dois nós,
-       então cada metade tem a sua entrada (PT "Proje|tos" → EN "Wo|rk"). */
-    "So": "Ab",
-    "bre": "out",
-    "Proje": "Wo",
-    "tos": "rk",
-    "Habili": "Ski",
-    "dades": "lls",
-    "Traje": "Jour",
-    "tória": "ney",
-    "Servi": "Servi",
-    "ços": "ces",
-    "Vamos": "Let's",
-    "conversar": "talk",
+    /* Títulos com acento em itálico: marcados com [data-i18n-html], a marcação inteira é a chave */
+    "So<em>bre</em>": "Ab<em>out</em>",
+    "Proje<em>tos</em>": "Wo<em>rk</em>",
+    "Habili<em>dades</em>": "Ski<em>lls</em>",
+    "Traje<em>tória</em>": "Jour<em>ney</em>",
+    "Servi<em>ços</em>": "Servi<em>ces</em>",
+    "Vamos <em>conversar</em>": "Let's <em>talk</em>",
 
     /* ----- Textos montados por JavaScript ----- */
     "Usar tema claro": "Use light theme",
@@ -243,7 +236,7 @@
   /* Elementos cujo texto é controlado por JavaScript (ficam fora da troca automática) */
   var SKIP = "script,style,noscript,.typed,.typed-cursor,#case-content,#project-content,#crumb-title," +
     ".showcase-details-cat,.showcase-details-title,.showcase-details-text," +
-    "[data-theme-toggle],[data-lang-toggle],.nav-toggle,.menu-toggle,#current-year";
+    "[data-theme-toggle],[data-lang-toggle],.nav-toggle,.menu-toggle,#current-year,[data-i18n-html]";
   var ATTRS = ["alt", "aria-label", "title", "data-typed-items"];
 
   var lang = "pt";
@@ -254,6 +247,7 @@
   }
 
   var originals = new WeakMap();
+  var htmlOriginals = new WeakMap();
   var listeners = [];
   var metaDesc = document.querySelector('meta[name="description"]');
   var metaPt = metaDesc ? metaDesc.getAttribute("content") : "";
@@ -310,6 +304,24 @@
     });
   }
 
+  /**
+   * Elementos [data-i18n-html] (títulos com <em>): o innerHTML inteiro é traduzido como uma unidade.
+   * O original é guardado uma vez; assim a troca continua funcionando mesmo que outro script
+   * (SplitText da Task 8) reescreva o conteúdo — ele pode refazer a divisão em I18N.onChange.
+   */
+  function applyHtml() {
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      var original = htmlOriginals.get(el);
+      if (original === undefined) {
+        original = el.innerHTML;
+        htmlOriginals.set(el, original);
+      }
+      var en = lang === "en" ? EN[norm(original)] : undefined;
+      var next = en === undefined ? original : en;
+      if (el.innerHTML !== next) el.innerHTML = next;
+    });
+  }
+
   function applyHead() {
     if (handleTitle) {
       var enTitle = lang === "en" ? EN[norm(titlePt)] : undefined;
@@ -340,6 +352,7 @@
   function apply() {
     document.documentElement.setAttribute("lang", lang === "en" ? "en" : "pt-BR");
     applyText();
+    applyHtml();
     applyAttributes();
     applyHead();
     updateToggles();
