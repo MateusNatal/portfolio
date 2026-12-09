@@ -12,6 +12,8 @@ import { runIntro, introSeen, playEntrance } from './intro.js';
 import { initMotion, initResize, motionAvailable, bindHeroOut } from './motion.js';
 import { initCursor } from './cursor.js';
 import { initTypeSwap } from './type-swap.js';
+import { initCaseDialog } from './case-study.js';
+import { initProjects } from './projects.js';
 
 const root = document.documentElement;
 root.classList.add('app-ready');
@@ -41,6 +43,10 @@ const lenis = motion?.lenis || null;
 safe('resize', initResize);
 
 safe('nav', () => initNav({ lenis }));
+
+// ---------- projetos: estudo de caso (dialog) + destaques/índice/filtros ----------
+const caseDialog = safe('case', () => initCaseDialog({ lenis }));
+safe('projects', () => initProjects({ openCase: (slug, trigger) => (caseDialog ? caseDialog.open(slug, trigger) : false) }));
 
 // ---------- hero: retícula + entrada ----------
 const heroEl = document.getElementById('hero');

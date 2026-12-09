@@ -247,13 +247,22 @@
     "Carregando projeto…": "Loading project…",
     "Projeto não encontrado": "Project not found",
     "O link pode estar incompleto. Volte à lista de projetos para escolher um trabalho.": "The link may be incomplete. Go back to the project list to choose a project.",
-    "Ver portfólio": "View portfolio"
+    "Ver portfólio": "View portfolio",
+
+    /* ----- Projetos e estudo de caso (Task 9) ----- */
+    "Estudo de caso": "Case study",
+    "Esc": "Esc",
+    "Nº": "No.",
+    "Imagens": "Images",
+    "Outros projetos": "Other projects",
+    "projeto": "project",
+    "projetos": "projects"
   };
 
   /* Elementos cujo texto é controlado por JavaScript (ficam fora da troca automática) */
   var SKIP = "script,style,noscript,.typed,.typed-cursor,#case-content,#project-content,#crumb-title," +
     ".showcase-details-cat,.showcase-details-title,.showcase-details-text," +
-    "[data-theme-toggle],[data-lang-toggle],.nav-toggle,.menu-toggle,#current-year,[data-i18n-html],.ts-vis";
+    "[data-theme-toggle],[data-lang-toggle],.nav-toggle,.menu-toggle,#current-year,[data-i18n-html],.ts-vis,[data-index-status],.index-preview";
   var ATTRS = ["alt", "aria-label", "title", "data-typed-items"];
 
   var lang = "pt";
