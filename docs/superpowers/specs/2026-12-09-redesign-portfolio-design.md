@@ -261,3 +261,21 @@ Valores exatos de easing e duração dentro das faixas acima; posição fina de 
 ## 13. Referências
 
 Protótipos aprovados, copiados para `docs/superpowers/prototypes/`: `hero-reticula.html` (hero, entrada e cursor) e `sistema-e-projetos.html` (paleta, tipografia, superfícies e projetos A + B). São a referência visual. O código final é reescrito, não copiado.
+
+## 14. Revisões pedidas pelo Mateus depois de ver as Tarefas 5–6 [decidido]
+
+1. **Formação:** a ficha técnica deixa "Bacharelado em andamento" e passa a "Formação acadêmica", com três itens: Tecnólogo em Análise e Desenvolvimento de Sistemas — Concluído; Técnico em Design — Concluído; Técnico em Finanças — Concluído. A trajetória acompanha: o tecnólogo da UNIAMÉRICA aparece como concluído.
+2. **Hero:**
+   - A retícula fica mais cinza e mais suave, para o texto branco se destacar.
+   - O "N" usa só as cores da paleta: Papel, Ciano e Magenta.
+   - Selo e apresentação ficam mais legíveis sobre qualquer fundo.
+   - Selo: "Disponível para freelance e vaga fixa".
+   - Ao rolar, as informações da hero saem da tela.
+3. **Favicon "mn."** e uma imagem quadrada "mn." com fundo, para foto de perfil.
+4. **Hover nos textos:** onde o texto muda no hover (índice de projetos, habilidades, serviços, redes), a troca vira uma animação de "digitação": apaga as letras antigas e escreve as novas, de forma fluida. Funciona com teclado e respeita o movimento reduzido.
+5. **Habilidades:** nova área "Inteligência artificial", com experiência em Claude, ChatGPT, Gemini e Tripo. Inclui prototipagem rápida, geração de modelos (3D), criação de skills e fluxos com IA, e textos mais ricos.
+6. **Redimensionamento suave:** ao mudar o tamanho da janela, o layout transita com suavidade, com tipografia e espaçamentos fluidos (`clamp`) em vez de saltos entre pontos de quebra.
+7. **Experiência profissional:** os textos ficam com menos números e porcentagens. São reescritos de forma qualitativa, sem afirmações novas.
+8. **Projetos:** a seção ganha um visual mais rico e organizado, com mais vidro, no estilo do índice da hero, e sem elementos "jogados".
+9. **E-mail:** passa a ser `mateusnataldesign@gmail.com` em todo o site.
+10. **Índice da hero:** cada linha leva a um lugar diferente. Rola até o índice de projetos com aquela categoria filtrada e destacada, e o endereço ganha um hash próprio (`#projetos-identidade` etc.).
