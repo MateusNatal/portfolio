@@ -48,6 +48,8 @@ export function initMotion({ late = false } = {}) {
   mm.add('(prefers-reduced-motion: no-preference)', (ctx) => {
     const off = [];
     let alive = true;
+    // sem SplitText (vendor ausente) os títulos não podem ficar no estado oculto de antes da divisão
+    if (!SplitText) document.querySelectorAll('[data-split]').forEach((el) => el.classList.add('is-revealed'));
     whenFontsReady(() => alive && ctx.add(() => {
       if (SplitText) text = createTextMotion({ gsap, ScrollTrigger, SplitText, reveals });
       ScrollTrigger.refresh();
@@ -232,6 +234,7 @@ function marquee(gsap, ScrollTrigger) {
   });
   // volta ao normal com a mesma rapidez a qualquer taxa de quadros
   const tick = (time, dt) => {
+    if (!st.isActive && Math.abs(boost - 1) < 0.001 && Math.abs(lean) < 0.01) return;   // fora da tela e parado
     const f = Math.min(4, (dt || 16.667) / 16.667);
     boost += (1 - boost) * (1 - Math.pow(0.95, f));
     lean += (0 - lean) * (1 - Math.pow(0.9, f));

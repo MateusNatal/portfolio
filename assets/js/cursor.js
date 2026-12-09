@@ -55,8 +55,9 @@ export function initCursor() {
     x = e.clientX; y = e.clientY;
     if (!seen) { seen = true; rx = x; ry = y; place(ring, rx, ry); }
     place(dot, x, y);
+    if (reducedMotion()) { rx = x; ry = y; place(ring, rx, ry); }   // sem atraso com movimento reduzido
     show(!document.querySelector('dialog[open]'));   // o <dialog> fica na camada superior, por cima do cursor
-    wake();
+    if (!reducedMotion()) wake();
   }, { passive: true });
   document.addEventListener('pointerover', (e) => {
     const el = e.target instanceof Element ? e.target.closest(HOT) : null;

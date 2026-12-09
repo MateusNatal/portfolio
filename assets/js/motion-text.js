@@ -76,7 +76,7 @@ export function createTextMotion({ gsap, ScrollTrigger, SplitText, reveals }) {
 
   /* ---------- manifesto ---------- */
   function makeWords(w) {
-    w.split = SplitText.create(w.el, { type: 'words', wordsClass: 'st-word' });
+    w.split = SplitText.create(w.el, { type: 'words', wordsClass: 'st-word', aria: 'none' });   // <p> não leva aria-label: o texto continua lido
     w.tween = gsap.fromTo(w.split.words, { opacity: 0.18 }, {
       opacity: 1, ease: 'none', stagger: 0.1,
       scrollTrigger: { trigger: w.el, start: 'top 80%', end: 'bottom 45%', scrub: 0.4 },
