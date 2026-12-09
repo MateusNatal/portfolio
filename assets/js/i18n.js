@@ -204,6 +204,10 @@
     "HTML5 · CSS3 · JavaScript · Git e GitHub": "HTML5 · CSS3 · JavaScript · Git and GitHub",
     "Vamos conversar": "Let's talk",
     "Copiar e-mail": "Copy email",
+    // rótulos do cursor (data-cursor), traduzidos pelo cursor.js com I18N.t
+    "Ver": "View",
+    "Abrir": "Open",
+    "Copiar": "Copy",
     "E-mail copiado": "Email copied",
     "Hora local · BH": "Local time · BH",
     "Automação": "Automation",
@@ -249,7 +253,7 @@
   /* Elementos cujo texto é controlado por JavaScript (ficam fora da troca automática) */
   var SKIP = "script,style,noscript,.typed,.typed-cursor,#case-content,#project-content,#crumb-title," +
     ".showcase-details-cat,.showcase-details-title,.showcase-details-text," +
-    "[data-theme-toggle],[data-lang-toggle],.nav-toggle,.menu-toggle,#current-year,[data-i18n-html]";
+    "[data-theme-toggle],[data-lang-toggle],.nav-toggle,.menu-toggle,#current-year,[data-i18n-html],.ts-vis";
   var ATTRS = ["alt", "aria-label", "title", "data-typed-items"];
 
   var lang = "pt";

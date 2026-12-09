@@ -37,7 +37,7 @@
   --fs-label: .6875rem;                                       /* 11 px mono */
   --fs-h3: clamp(1.375rem, 1.1rem + 1.1vw, 2.25rem);
   --fs-h2: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
-  --fs-display: clamp(3.5rem, 1rem + 10.5vw, 11.25rem);      /* títulos de seção: 120–180 px no desktop */
+  --fs-display: clamp(3.25rem, 2.08rem + 9.12vw, 11.25rem);  /* fluido: ~68 px (375) → 150 (1280) → 180 (≥1600) */
 
   /* curvas e durações (spec 7) */
   --e-out: cubic-bezier(.16,1,.3,1);       /* expo.out */
@@ -486,17 +486,22 @@ body::after {
 /* página travada enquanto o menu está aberto */
 html.menu-open { overflow: hidden; }
 
-/* ---------- 10. Cursor (Task 7 liga com html.has-cursor) ---------- */
+/* ---------- 10. Cursor de registro (cursor.js liga com html.has-cursor; só ponteiro fino) ---------- */
 .cur-dot, .cur-ring {
   position: fixed;
   left: 0; top: 0;
-  z-index: var(--z-skip);
+  z-index: 210;                 /* acima da cortina de entrada */
   pointer-events: none;
   mix-blend-mode: difference;
   opacity: 0;
+  will-change: transform;
 }
-.has-cursor .cur-dot, .has-cursor .cur-ring { opacity: 1; }
-.has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+.has-cursor .cur-dot, .has-cursor .cur-ring { opacity: 1; transition: opacity .3s; }
+/* o nativo some só onde o nosso aparece; com um <dialog> aberto (camada superior) o nativo volta */
+html.has-cursor:not(:has(dialog[open])),
+html.has-cursor:not(:has(dialog[open])) * { cursor: none !important; }
+/* fora da janela, ou com um <dialog> aberto por cima (o cursor.js marca .is-hidden) */
+.cur-dot.is-hidden, .cur-ring.is-hidden { opacity: 0 !important; }
 .cur-dot { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
 .cur-dot::before, .cur-dot::after { content: ""; position: absolute; background: #fff; }
 .cur-dot::before { left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px; }
@@ -514,13 +519,16 @@ html.menu-open { overflow: hidden; }
   font-weight: 500;
   letter-spacing: .14em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: #000;
   transition: width .5s var(--e-out), height .5s var(--e-out), margin .5s var(--e-out), background-color .3s, opacity .3s;
 }
 .has-cursor .cur-ring { opacity: .55; }
-.has-cursor .cur-ring.is-big { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: #fff; opacity: 1; }
-.cur-ring.is-big + .cur-dot i { transform: scale(0); }
-.is-pressed .cur-dot i { transform: scale(.55); }
+/* .big: sobre o que é clicável vira um círculo cheio de 92 px que inverte o conteúdo, com rótulo */
+.has-cursor .cur-ring.big { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: #fff; opacity: 1; }
+.cur-ring.big + .cur-dot i { transform: scale(0); }
+/* .down: ao clicar, o círculo central se contrai */
+.cur-dot.down i { transform: scale(.55); }
 
 /* ---------- 11. Pontos de quebra (600 · 1024 · 1600) ---------- */
 @media (max-width: 1024px) {
@@ -533,10 +541,6 @@ html.menu-open { overflow: hidden; }
 }
 @media (max-width: 600px) {
   :root { --topbar-h: 64px; }
-  .display { font-size: clamp(3.25rem, 18vw, 6rem); }
-}
-@media (min-width: 1600px) {
-  :root { --fs-display: 11.25rem; }
 }
 
 /* ---------- 12. Movimento reduzido ---------- */
@@ -742,7 +746,7 @@ html.menu-open { overflow: hidden; }
   grid-row: 4;
   align-self: end;
   margin-left: -.04em;
-  font-size: min(14.5vw, 215px);
+  font-size: clamp(3rem, 2.5rem + 11.4vw, 215px);   /* fluido: ~22vw no celular → 14.5vw no desktop → 215 px */
   font-weight: 800;
   line-height: .86;
   letter-spacing: -.07em;
@@ -840,7 +844,7 @@ html.intro-pending, html.intro-run { overflow: hidden; }
 .manifesto {
   max-width: 22ch;
   margin-bottom: clamp(72px, 10vw, 160px);
-  font-size: clamp(2rem, 1rem + 3.6vw, 5rem);
+  font-size: clamp(1.75rem, .9rem + 3.9vw, 5rem);
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -.045em;
@@ -1068,7 +1072,7 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
 }
 .index-list .n { font-family: var(--f-mono); font-size: var(--fs-label); color: var(--mist); }
 .index-list .name {
-  font-size: clamp(1.625rem, 1rem + 2.4vw, 3.5rem);
+  font-size: clamp(1.5rem, .9rem + 2.5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -.045em;
@@ -1149,7 +1153,7 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
 .skill summary::-webkit-details-marker { display: none; }
 .skill__n { font-family: var(--f-mono); font-size: var(--fs-label); color: var(--mist); }
 .skill__title {
-  font-size: clamp(1.875rem, 1rem + 3.4vw, 4.75rem);
+  font-size: clamp(1.625rem, .95rem + 3.6vw, 4.75rem);
   font-weight: 800;
   line-height: .98;
   letter-spacing: -.05em;
@@ -1275,7 +1279,7 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
   top: calc(var(--topbar-h) + 24px);
   align-self: start;
   font-family: var(--f-mono);
-  font-size: clamp(1.25rem, .9rem + 1vw, 1.875rem);
+  font-size: clamp(1.125rem, .8rem + 1vw, 1.875rem);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -.03em;
@@ -1353,7 +1357,7 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
 .contact { position: relative; overflow: hidden; }
 .contact .section-num { color: rgba(6,7,10,.6); margin-bottom: clamp(14px, 2vw, 28px); }
 .contact-title {
-  font-size: clamp(4rem, 1rem + 12.5vw, 15rem);
+  font-size: clamp(3.5rem, 1.08rem + 12.4vw, 15rem);   /* fluido: 17vw no celular → 15rem */
   font-weight: 800;
   line-height: .84;
   letter-spacing: -.065em;
@@ -1372,9 +1376,9 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
 .contact-cta {
   display: flex;
   align-items: center;
-  gap: 18px;
-  min-height: 88px;
-  padding: 18px 28px;
+  gap: clamp(14px, 12px + .5vw, 18px);
+  min-height: clamp(72px, 62px + 2vw, 88px);
+  padding: clamp(14px, 11px + .6vw, 18px) clamp(20px, 15px + 1.1vw, 28px);
   border: 1px solid rgba(6,7,10,.22);
   border-radius: 999px;
   text-decoration: none;
@@ -1385,7 +1389,7 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
 .contact-cta__text { display: grid; flex: 1; min-width: 0; }
 .contact-cta__label { font-family: var(--f-mono); font-size: var(--fs-label); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 .contact-cta__value {
-  font-size: clamp(1.125rem, .9rem + 1vw, 1.75rem);
+  font-size: clamp(1.0625rem, .8rem + 1.1vw, 1.75rem);
   font-weight: 700;
   letter-spacing: -.03em;
   line-height: 1.15;
@@ -1525,7 +1529,7 @@ html:not(.js) .footer__clock { display: none; }   /* o relógio é montado por J
 
   .hero-role { grid-column: 1 / 8; }
   .hero-index { grid-column: 8 / -1; grid-row: 2; width: min(100%, 280px); }
-  .hero-name { grid-column: 1 / -1; font-size: 17vw; }
+  .hero-name { grid-column: 1 / -1; }
   .scroll-hint { display: none; }
 
   .about-photo { grid-column: 1 / 7; }
@@ -1580,7 +1584,7 @@ html:not(.js) .footer__clock { display: none; }   /* o relógio é montado por J
   .hero-coords--end { grid-column: 2; padding-right: 8px; }
   .hero-role { grid-column: 1 / -1; grid-row: 2; margin-top: clamp(28px, 7vh, 64px); max-width: 34ch; }
   .hero-role__text { font-size: .9688rem; }
-  .hero-name { grid-column: 1 / -1; grid-row: 4; font-size: 22vw; margin-top: 32px; }
+  .hero-name { grid-column: 1 / -1; grid-row: 4; margin-top: 32px; }
   .hero-name .line--2 { padding-left: calc(12% + .1em); }
   .hero-index {
     grid-column: 1 / -1;
@@ -1619,7 +1623,6 @@ html:not(.js) .footer__clock { display: none; }   /* o relógio é montado por J
   }
   .hero-index__list a:hover, .hero-index__list a:focus-visible { padding-left: 14px; }
 
-  .manifesto { font-size: clamp(1.75rem, 8vw, 2.5rem); }
   .about-photo, .spec-sheet { grid-column: 1 / -1; }
   .spec-sheet { margin-top: 40px; }
 
@@ -1643,17 +1646,16 @@ html:not(.js) .footer__clock { display: none; }   /* o relógio é montado por J
   }
   .index-list .thumb { display: block; grid-column: 1; grid-row: 1 / 3; width: 4rem; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
   .index-list .n { display: none; }
-  .index-list .name { grid-column: 2; grid-row: 1; font-size: 1.5rem; }
+  .index-list .name { grid-column: 2; grid-row: 1; }
   .index-list .cat { grid-column: 2; grid-row: 2; }
   .index-list .arrow { grid-column: 3; grid-row: 1 / 3; }
 
   .skill summary { grid-template-columns: minmax(0, 1fr) 44px; }
   .skill__n { display: none; }
-  .skill__title { font-size: clamp(1.625rem, 8vw, 2.25rem); }
   .skill__col { grid-column: 1 / -1; }
 
   .event { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .year { position: static; font-size: 1.125rem; }
+  .year { position: static; }
 
   .service { row-gap: 14px; }
   .service__n { grid-column: 1 / -1; padding-top: 0; }
@@ -1661,22 +1663,106 @@ html:not(.js) .footer__clock { display: none; }   /* o relógio é montado por J
   .service__icon { grid-column: 10 / -1; width: 48px; height: 48px; }
   .service__body { grid-column: 1 / -1; margin-top: 0; }
 
-  .contact-title { font-size: 17vw; }
   .contact-title em { padding-left: 8%; }
-  .contact-cta { min-height: 72px; padding: 14px 20px; gap: 14px; border-radius: 28px; }
+  .contact-cta { border-radius: 28px; }
   .contact-cta > .icon:first-child { display: none; }
-  .contact-cta__value { font-size: 1.0625rem; overflow-wrap: normal; }
+  .contact-cta__value { overflow-wrap: normal; }
   .contact-foot { flex-direction: column; align-items: flex-start; }
 
   .footer__col { grid-column: 1 / -1; }
   .footer__clock, .footer__clock + .footer__col { grid-column: span 6; }
 }
 
-@media (min-width: 1600px) {
-  .hero-name { font-size: 215px; }
-}
 
 /* movimento reduzido: hero estática, sem faixa rolando */
 @media (prefers-reduced-motion: reduce) {
   .hero-name em, .scroll-hint i, .marquee__track { animation: none; }
+}
+
+/* ==========================================================================
+   25. Movimento (Task 8): Lenis, revelações, retícula, digitação e resize suave
+   Estados iniciais ocultos só sob .js-motion; o app.js tira .js-motion se o GSAP não carregar.
+   ========================================================================== */
+
+/* Lenis (scroll suave só com ponteiro fino e sem movimento reduzido) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* blocos: sobem 40 px e acendem (motion.js) */
+.js-motion [data-reveal]:not([data-reveal="halftone"]):not(.is-revealed) { opacity: 0; transform: translateY(40px); }
+
+/* títulos: escondidos só até o SplitText dividir (depois as letras ficam abaixo da máscara de linha) */
+.js-motion [data-split]:not(.is-split):not(.is-revealed) { opacity: 0; }
+.js-motion [data-split] { position: relative; }
+/* a máscara de linha ganha folga para acentos, descendentes e o itálico não serem cortados */
+.st-line-mask { padding: .1em .08em .14em; margin: -.1em -.08em -.14em; }
+/* varredura de retícula antes das letras: pontos que crescem e atravessam o título */
+.js-motion [data-split]:not(.is-revealed)::after {
+  content: "";
+  position: absolute;
+  inset: -.04em -.02em;
+  pointer-events: none;
+  background-image: radial-gradient(circle, currentColor calc(var(--sweep-d, 0) * 2.6px), transparent calc(var(--sweep-d, 0) * 2.6px + .6px));
+  background-size: 9px 9px;
+  opacity: .55;
+  clip-path: inset(0 calc((1 - var(--sweep-r, 0)) * 100%) 0 calc(var(--sweep-l, 0) * 100%));
+}
+
+/* retícula → foto: máscara de pontos a 45° cujo raio (--dot, 0 → 1) cresce com o scroll */
+.js-motion [data-reveal="halftone"]:not(.ht-done) {
+  --dot-r: calc(var(--dot, 0) * 5.4px);
+  -webkit-mask-image: radial-gradient(circle, #000 var(--dot-r), transparent calc(var(--dot-r) + .6px)), radial-gradient(circle, #000 var(--dot-r), transparent calc(var(--dot-r) + .6px));
+  mask-image: radial-gradient(circle, #000 var(--dot-r), transparent calc(var(--dot-r) + .6px)), radial-gradient(circle, #000 var(--dot-r), transparent calc(var(--dot-r) + .6px));
+  -webkit-mask-size: 10px 10px;
+  mask-size: 10px 10px;
+  -webkit-mask-position: 0 0, 5px 5px;
+  mask-position: 0 0, 5px 5px;
+}
+
+/* linha do tempo: desenhada pelo scroll */
+.js-motion .timeline-line path { stroke-dashoffset: 1; }
+
+/* faixa do rodapé: com GSAP o laço é dele (velocidade ligada ao scroll) */
+.marquee.is-driven .marquee__track { animation: none; will-change: transform; }
+
+/* digitação no hover (type-swap.js): a camada visual tem o estilo explícito; o texto real fica em .ts-src */
+.ts-vis:not(.is-alt) { font-family: var(--f-sans); font-style: normal; font-weight: var(--ts-w, 700); letter-spacing: var(--ts-ls, -.03em); }
+.ts-vis.is-alt { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+.ts.is-typing .ts-vis::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: .78em;
+  margin-left: .06em;
+  vertical-align: -.04em;
+  background: var(--cyan);
+}
+.index-list .name { --ts-w: 700; --ts-ls: -.045em; }
+.skill__title, .service__title, .menu__text { --ts-w: 800; --ts-ls: -.05em; }
+.social__name { --ts-w: 700; --ts-ls: -.02em; }
+
+/* B: resize suave. Tamanhos de fonte já são clamp() fluidos; o que ainda muda nos pontos de quebra
+   transita. Só depois do primeiro quadro (html.resize-ready) e nunca com movimento reduzido.
+   Nada aqui transiciona transform de elementos que o GSAP anima. */
+@media (prefers-reduced-motion: no-preference) {
+  html.resize-ready :is(.section-head, .about-grid, .featured, .timeline, .contact-grid, .footer__grid, .skill__body, .event) {
+    transition: gap .5s var(--e-out), column-gap .5s var(--e-out), row-gap .5s var(--e-out), grid-template-columns .5s var(--e-out);
+  }
+  html.resize-ready :is(.spec-sheet, .feature, .hero-role, .hero-name, .section-head__aside) {
+    transition: margin .5s var(--e-out), padding .5s var(--e-out);
+  }
+  html.resize-ready :is(.hero-inner, .hero-name .line--2, .contact-title em, .section, .container) {
+    transition: padding .5s var(--e-out);
+  }
+  html.resize-ready .contact-cta {
+    transition: min-height .5s var(--e-out), padding .5s var(--e-out), gap .5s var(--e-out), background-color var(--d-micro), color var(--d-micro), border-color var(--d-micro);
+  }
+  html.resize-ready .contact-cta--solid {
+    transition: min-height .5s var(--e-out), padding .5s var(--e-out), gap .5s var(--e-out), box-shadow var(--d-micro) var(--e-out);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html.resize-ready .service__body { transition: margin .5s var(--e-out), color var(--d-micro), transform .6s var(--e-out); }
 }

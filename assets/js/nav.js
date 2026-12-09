@@ -8,7 +8,8 @@
 import { reducedMotion } from './lib/env.js';
 
 const HIDE_AFTER = 120;          // px rolados antes de a barra poder sumir
-const LENIS_OFFSET = -72;        // altura da barra no desktop
+// O Lenis 1.3 já desconta o scroll-margin-top das seções (80 px, abaixo da barra de 72): sem offset extra.
+const LENIS_OFFSET = 0;
 const DESKTOP = '(min-width: 1025px)';
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 

@@ -96,12 +96,12 @@
   <div class="menu glass" id="menu" data-menu>
     <nav aria-label="Menu">
       <ol class="menu__list">
-        <li><a class="menu__link" href="#about" style="--i:0"><span class="nav__num" aria-hidden="true">01</span><span class="menu__text">Sobre</span></a></li>
-        <li><a class="menu__link" href="#portfolio" style="--i:1"><span class="nav__num" aria-hidden="true">02</span><span class="menu__text">Projetos</span></a></li>
-        <li><a class="menu__link" href="#skills" style="--i:2"><span class="nav__num" aria-hidden="true">03</span><span class="menu__text">Habilidades</span></a></li>
-        <li><a class="menu__link" href="#resume" style="--i:3"><span class="nav__num" aria-hidden="true">04</span><span class="menu__text">Trajetória</span></a></li>
-        <li><a class="menu__link" href="#services" style="--i:4"><span class="nav__num" aria-hidden="true">05</span><span class="menu__text">Serviços</span></a></li>
-        <li><a class="menu__link" href="#contact" style="--i:5"><span class="nav__num" aria-hidden="true">06</span><span class="menu__text">Contato</span></a></li>
+        <li><a class="menu__link" href="#about" style="--i:0"><span class="nav__num" aria-hidden="true">01</span><span class="menu__text" data-type-swap>Sobre</span></a></li>
+        <li><a class="menu__link" href="#portfolio" style="--i:1"><span class="nav__num" aria-hidden="true">02</span><span class="menu__text" data-type-swap>Projetos</span></a></li>
+        <li><a class="menu__link" href="#skills" style="--i:2"><span class="nav__num" aria-hidden="true">03</span><span class="menu__text" data-type-swap>Habilidades</span></a></li>
+        <li><a class="menu__link" href="#resume" style="--i:3"><span class="nav__num" aria-hidden="true">04</span><span class="menu__text" data-type-swap>Trajetória</span></a></li>
+        <li><a class="menu__link" href="#services" style="--i:4"><span class="nav__num" aria-hidden="true">05</span><span class="menu__text" data-type-swap>Serviços</span></a></li>
+        <li><a class="menu__link" href="#contact" style="--i:5"><span class="nav__num" aria-hidden="true">06</span><span class="menu__text" data-type-swap>Contato</span></a></li>
       </ol>
     </nav>
   </div>
@@ -130,12 +130,12 @@
         <nav class="hero-index glass" aria-label="Índice de projetos">
           <p class="hero-index__head"><span>Índice</span><span>01 — 12</span></p>
           <ul class="hero-index__list">
-            <li><a href="#portfolio" data-filter-link="identidade"><span class="hero-index__label">Identidade</span><span class="hero-index__n">04</span></a></li>
-            <li><a href="#portfolio" data-filter-link="impressos"><span class="hero-index__label">Impressos</span><span class="hero-index__n">03</span></a></li>
-            <li><a href="#portfolio" data-filter-link="placas"><span class="hero-index__label">Placas</span><span class="hero-index__n">02</span></a></li>
-            <li><a href="#portfolio" data-filter-link="produtos"><span class="hero-index__label">Produtos</span><span class="hero-index__n">02</span></a></li>
-            <li><a href="#portfolio" data-filter-link="embalagens"><span class="hero-index__label">Embalagens</span><span class="hero-index__n">02</span></a></li>
-            <li><a href="#portfolio" data-filter-link="web"><span class="hero-index__label">Web</span><span class="hero-index__n">02</span></a></li>
+            <li><a href="#portfolio" data-cursor="Ver" data-filter-link="identidade"><span class="hero-index__label">Identidade</span><span class="hero-index__n">04</span></a></li>
+            <li><a href="#portfolio" data-cursor="Ver" data-filter-link="impressos"><span class="hero-index__label">Impressos</span><span class="hero-index__n">03</span></a></li>
+            <li><a href="#portfolio" data-cursor="Ver" data-filter-link="placas"><span class="hero-index__label">Placas</span><span class="hero-index__n">02</span></a></li>
+            <li><a href="#portfolio" data-cursor="Ver" data-filter-link="produtos"><span class="hero-index__label">Produtos</span><span class="hero-index__n">02</span></a></li>
+            <li><a href="#portfolio" data-cursor="Ver" data-filter-link="embalagens"><span class="hero-index__label">Embalagens</span><span class="hero-index__n">02</span></a></li>
+            <li><a href="#portfolio" data-cursor="Ver" data-filter-link="web"><span class="hero-index__label">Web</span><span class="hero-index__n">02</span></a></li>
           </ul>
         </nav>
 
@@ -160,7 +160,7 @@
           </div>
         </header>
 
-        <p class="manifesto" data-words>Acredito que a tecnologia deve servir à arte e que o design deve guiar a função. Meu objetivo é criar produtos digitais que sejam bonitos, funcionem bem e ajudem o crescimento dos projetos dos meus clientes.</p>
+        <p class="manifesto" data-words data-i18n-html>Acredito que a tecnologia deve servir à arte e que o design deve guiar a função. Meu objetivo é criar produtos digitais que sejam bonitos, funcionem bem e ajudem o crescimento dos projetos dos meus clientes.</p>
 
         <div class="about-grid">
           <figure class="about-photo" data-reveal="halftone">
@@ -209,7 +209,7 @@
         <h3 class="sub-label"><span>Destaques</span><span aria-hidden="true">06</span></h3>
         <div class="featured">
           <article class="feature feature--1" data-project="gabriel-marques" data-cat="identidade web" data-reveal>
-            <a class="feature__link" href="portfolio-details.html?p=gabriel-marques" data-project="gabriel-marques">
+            <a class="feature__link" data-cursor="Ver" href="portfolio-details.html?p=gabriel-marques" data-project="gabriel-marques">
               <span class="feature__media" data-reveal="halftone">
                 <picture class="feature__img"><source type="image/webp" srcset="assets/img/portfolio/gm-capa-800.webp 800w, assets/img/portfolio/gm-capa-1600.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 50vw, 55vw"><img src="assets/img/portfolio/gm-capa.jpg" width="1200" height="849" alt="Capa da identidade visual da Gabriel Marques Escola de Inglês" loading="lazy" decoding="async"></picture>
                 <span class="feature__cta" aria-hidden="true">Ver estudo</span>
@@ -224,7 +224,7 @@
           </article>
 
           <article class="feature feature--2" data-project="analytica" data-cat="identidade web" data-reveal>
-            <a class="feature__link" href="portfolio-details.html?p=analytica" data-project="analytica">
+            <a class="feature__link" data-cursor="Ver" href="portfolio-details.html?p=analytica" data-project="analytica">
               <span class="feature__media" data-reveal="halftone">
                 <picture class="feature__img"><source type="image/webp" srcset="assets/img/portfolio/analytica-logo-principal-800.webp 800w, assets/img/portfolio/analytica-logo-principal-1600.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 50vw, 55vw"><img src="assets/img/portfolio/analytica-logo-principal.jpg" width="1200" height="909" alt="Logotipo da Analytica" loading="lazy" decoding="async"></picture>
                 <span class="feature__cta" aria-hidden="true">Ver estudo</span>
@@ -239,7 +239,7 @@
           </article>
 
           <article class="feature feature--3" data-project="haras-conceicao" data-cat="identidade produtos" data-reveal>
-            <a class="feature__link" href="portfolio-details.html?p=haras-conceicao" data-project="haras-conceicao">
+            <a class="feature__link" data-cursor="Ver" href="portfolio-details.html?p=haras-conceicao" data-project="haras-conceicao">
               <span class="feature__media" data-reveal="halftone">
                 <picture class="feature__img"><source type="image/webp" srcset="assets/img/portfolio/haras-identidade-logo-800.webp 800w, assets/img/portfolio/haras-identidade-logo-1600.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 50vw, 55vw"><img src="assets/img/portfolio/haras-identidade-logo.jpg" width="1200" height="800" alt="Logotipo do Haras Conceição" loading="lazy" decoding="async"></picture>
                 <span class="feature__cta" aria-hidden="true">Ver estudo</span>
@@ -254,7 +254,7 @@
           </article>
 
           <article class="feature feature--4" data-project="placa-obra-floramar" data-cat="placas" data-reveal>
-            <a class="feature__link" href="portfolio-details.html?p=placa-obra-floramar" data-project="placa-obra-floramar">
+            <a class="feature__link" data-cursor="Ver" href="portfolio-details.html?p=placa-obra-floramar" data-project="placa-obra-floramar">
               <span class="feature__media" data-reveal="halftone">
                 <picture class="feature__img"><source type="image/webp" srcset="assets/img/portfolio/placa-obra-floramar-mockup-800.webp 800w, assets/img/portfolio/placa-obra-floramar-mockup-1600.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 50vw, 55vw"><img src="assets/img/portfolio/placa-obra-floramar-mockup.jpg" width="1200" height="800" alt="Mockup da placa de obra Floramar" loading="lazy" decoding="async"></picture>
                 <span class="feature__cta" aria-hidden="true">Ver estudo</span>
@@ -269,7 +269,7 @@
           </article>
 
           <article class="feature feature--5" data-project="convite-casamento-lilian" data-cat="impressos" data-reveal>
-            <a class="feature__link" href="portfolio-details.html?p=convite-casamento-lilian" data-project="convite-casamento-lilian">
+            <a class="feature__link" data-cursor="Ver" href="portfolio-details.html?p=convite-casamento-lilian" data-project="convite-casamento-lilian">
               <span class="feature__media" data-reveal="halftone">
                 <picture class="feature__img"><source type="image/webp" srcset="assets/img/portfolio/convite-casamento-lilian-mockup-800.webp 800w, assets/img/portfolio/convite-casamento-lilian-mockup-1600.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 50vw, 55vw"><img src="assets/img/portfolio/convite-casamento-lilian-mockup.jpg" width="1200" height="800" alt="Mockup do convite de casamento" loading="lazy" decoding="async"></picture>
                 <span class="feature__cta" aria-hidden="true">Ver estudo</span>
@@ -284,7 +284,7 @@
           </article>
 
           <article class="feature feature--6" data-project="amendoka-embalagens" data-cat="embalagens" data-reveal>
-            <a class="feature__link" href="portfolio-details.html?p=amendoka-embalagens" data-project="amendoka-embalagens">
+            <a class="feature__link" data-cursor="Ver" href="portfolio-details.html?p=amendoka-embalagens" data-project="amendoka-embalagens">
               <span class="feature__media" data-reveal="halftone">
                 <picture class="feature__img"><source type="image/webp" srcset="assets/img/portfolio/amendoka-01-capa-800.webp 800w, assets/img/portfolio/amendoka-01-capa-1600.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1024px) 50vw, 55vw"><img src="assets/img/portfolio/amendoka-01-capa.jpg" width="1200" height="800" alt="Embalagens da Amendo'Ká" loading="lazy" decoding="async"></picture>
                 <span class="feature__cta" aria-hidden="true">Ver estudo</span>
@@ -314,108 +314,108 @@
           </div>
           <ol class="index-list">
             <li data-project="gabriel-marques" data-cat="identidade web">
-              <a href="portfolio-details.html?p=gabriel-marques" data-project="gabriel-marques">
+              <a data-cursor="Ver" href="portfolio-details.html?p=gabriel-marques" data-project="gabriel-marques">
                 <span class="n">01</span>
-                <span class="name">Gabriel Marques Escola de Inglês</span>
+                <span class="name" data-type-swap>Gabriel Marques Escola de Inglês</span>
                 <span class="cat">Identidade visual · Web · Produtos</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/gm-capa-800.webp" width="800" height="566" alt="" loading="lazy" decoding="async">
               </a>
             </li>
             <li data-project="mix-economia" data-cat="identidade">
-              <a href="portfolio-details.html?p=mix-economia" data-project="mix-economia">
+              <a data-cursor="Ver" href="portfolio-details.html?p=mix-economia" data-project="mix-economia">
                 <span class="n">02</span>
-                <span class="name">Mix Economia</span>
+                <span class="name" data-type-swap>Mix Economia</span>
                 <span class="cat">Identidade visual</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/mix-economia-logo-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async">
               </a>
             </li>
             <li data-project="analytica" data-cat="identidade web">
-              <a href="portfolio-details.html?p=analytica" data-project="analytica">
+              <a data-cursor="Ver" href="portfolio-details.html?p=analytica" data-project="analytica">
                 <span class="n">03</span>
-                <span class="name">Analytica</span>
+                <span class="name" data-type-swap>Analytica</span>
                 <span class="cat">Identidade visual · Web</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/analytica-logo-principal-800.webp" width="800" height="606" alt="" loading="lazy" decoding="async">
               </a>
             </li>
             <li data-project="haras-conceicao" data-cat="identidade produtos">
-              <a href="portfolio-details.html?p=haras-conceicao" data-project="haras-conceicao">
+              <a data-cursor="Ver" href="portfolio-details.html?p=haras-conceicao" data-project="haras-conceicao">
                 <span class="n">04</span>
-                <span class="name">Haras Conceição</span>
+                <span class="name" data-type-swap>Haras Conceição</span>
                 <span class="cat">Identidade visual · Produtos</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/haras-identidade-logo-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">
               </a>
             </li>
             <li data-project="drogaria-areal-placa" data-cat="placas">
-              <a href="portfolio-details.html?p=drogaria-areal-placa" data-project="drogaria-areal-placa">
+              <a data-cursor="Ver" href="portfolio-details.html?p=drogaria-areal-placa" data-project="drogaria-areal-placa">
                 <span class="n">05</span>
-                <span class="name">Placas de rua personalizadas</span>
+                <span class="name" data-type-swap>Placas de rua personalizadas</span>
                 <span class="cat">Placas</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/drogaria-areal-placa-mockup-800.webp" width="800" height="566" alt="" loading="lazy" decoding="async">
               </a>
             </li>
             <li data-project="placa-obra-floramar" data-cat="placas">
-              <a href="portfolio-details.html?p=placa-obra-floramar" data-project="placa-obra-floramar">
+              <a data-cursor="Ver" href="portfolio-details.html?p=placa-obra-floramar" data-project="placa-obra-floramar">
                 <span class="n">06</span>
-                <span class="name">Placa de obra</span>
+                <span class="name" data-type-swap>Placa de obra</span>
                 <span class="cat">Placas</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/placa-obra-floramar-mockup-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">
               </a>
             </li>
             <li data-project="convite-casamento-lilian" data-cat="impressos">
-              <a href="portfolio-details.html?p=convite-casamento-lilian" data-project="convite-casamento-lilian">
+              <a data-cursor="Ver" href="portfolio-details.html?p=convite-casamento-lilian" data-project="convite-casamento-lilian">
                 <span class="n">07</span>
-                <span class="name">Convite de casamento</span>
+                <span class="name" data-type-swap>Convite de casamento</span>
                 <span class="cat">Impressos</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/convite-casamento-lilian-mockup-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">
               </a>
             </li>
             <li data-project="cardapios" data-cat="impressos">
-              <a href="portfolio-details.html?p=cardapios" data-project="cardapios">
+              <a data-cursor="Ver" href="portfolio-details.html?p=cardapios" data-project="cardapios">
                 <span class="n">08</span>
-                <span class="name">Cardápios</span>
+                <span class="name" data-type-swap>Cardápios</span>
                 <span class="cat">Impressos</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/cardapio-01-delicias-mockup-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">
               </a>
             </li>
             <li data-project="amendoka-embalagens" data-cat="embalagens">
-              <a href="portfolio-details.html?p=amendoka-embalagens" data-project="amendoka-embalagens">
+              <a data-cursor="Ver" href="portfolio-details.html?p=amendoka-embalagens" data-project="amendoka-embalagens">
                 <span class="n">09</span>
-                <span class="name">Amendo'Ká</span>
+                <span class="name" data-type-swap>Amendo'Ká</span>
                 <span class="cat">Embalagens</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/amendoka-01-capa-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">
               </a>
             </li>
             <li data-project="copos" data-cat="produtos">
-              <a href="portfolio-details.html?p=copos" data-project="copos">
+              <a data-cursor="Ver" href="portfolio-details.html?p=copos" data-project="copos">
                 <span class="n">10</span>
-                <span class="name">Copos personalizados</span>
+                <span class="name" data-type-swap>Copos personalizados</span>
                 <span class="cat">Produtos</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/copos-capa-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">
               </a>
             </li>
             <li data-project="trifecta-campanha" data-cat="embalagens">
-              <a href="portfolio-details.html?p=trifecta-campanha" data-project="trifecta-campanha">
+              <a data-cursor="Ver" href="portfolio-details.html?p=trifecta-campanha" data-project="trifecta-campanha">
                 <span class="n">11</span>
-                <span class="name">Trifecta</span>
+                <span class="name" data-type-swap>Trifecta</span>
                 <span class="cat">Embalagens</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/trifecta-variante-1x1-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async">
               </a>
             </li>
             <li data-project="villa-smart-farm" data-cat="impressos">
-              <a href="portfolio-details.html?p=villa-smart-farm" data-project="villa-smart-farm">
+              <a data-cursor="Ver" href="portfolio-details.html?p=villa-smart-farm" data-project="villa-smart-farm">
                 <span class="n">12</span>
-                <span class="name">Villa Smart Farm</span>
+                <span class="name" data-type-swap>Villa Smart Farm</span>
                 <span class="cat">Impressos</span>
                 <span class="arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
                 <img class="thumb" src="assets/img/portfolio/villa-farm-folheto-mockup-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async">
@@ -439,10 +439,10 @@
         </header>
 
         <div class="skills">
-          <details class="skill">
+          <details class="skill" data-reveal>
             <summary>
               <span class="skill__n">01</span>
-              <h3 class="skill__title">Design gráfico e branding</h3>
+              <h3 class="skill__title" data-type-swap>Design gráfico e branding</h3>
               <span class="skill__peek" aria-hidden="true">Photoshop · Illustrator · CorelDRAW</span>
               <span class="skill__toggle" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus-lg"></use></svg></span>
             </summary>
@@ -450,7 +450,7 @@
               <div class="skill__col skill__col--where">
                 <h4 class="label">Onde aparece</h4>
                 <p>Logotipos, identidades visuais, cardápios, convites, placas e rótulos. Veja exemplos no <a class="u-link" href="#portfolio" data-filter-link="identidade">portfólio</a>.</p>
-                <a class="skill__link" href="#portfolio" data-filter-link="identidade">Ver projetos <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+                <a class="skill__link" data-cursor="Ver" href="#portfolio" data-filter-link="identidade">Ver projetos <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
               </div>
               <div class="skill__col">
                 <h4 class="label">Ferramentas</h4>
@@ -462,10 +462,10 @@
               </div>
             </div>
           </details>
-          <details class="skill">
+          <details class="skill" data-reveal>
             <summary>
               <span class="skill__n">02</span>
-              <h3 class="skill__title">Desenvolvimento web</h3>
+              <h3 class="skill__title" data-type-swap>Desenvolvimento web</h3>
               <span class="skill__peek" aria-hidden="true">HTML5 · CSS3 · JavaScript · Git e GitHub</span>
               <span class="skill__toggle" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus-lg"></use></svg></span>
             </summary>
@@ -473,7 +473,7 @@
               <div class="skill__col skill__col--where">
                 <h4 class="label">Onde aparece</h4>
                 <p>Sites, landing pages e painéis, como a landing page e os dashboards da Analytica, e este próprio portfólio.</p>
-                <a class="skill__link" href="#portfolio" data-filter-link="web">Ver projetos <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+                <a class="skill__link" data-cursor="Ver" href="#portfolio" data-filter-link="web">Ver projetos <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
               </div>
               <div class="skill__col">
                 <h4 class="label">Ferramentas</h4>
@@ -485,10 +485,10 @@
               </div>
             </div>
           </details>
-          <details class="skill">
+          <details class="skill" data-reveal>
             <summary>
               <span class="skill__n">03</span>
-              <h3 class="skill__title">Automação e dados</h3>
+              <h3 class="skill__title" data-type-swap>Automação e dados</h3>
               <span class="skill__peek" aria-hidden="true">Python</span>
               <span class="skill__toggle" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus-lg"></use></svg></span>
             </summary>
@@ -507,10 +507,10 @@
               </div>
             </div>
           </details>
-          <details class="skill">
+          <details class="skill" data-reveal>
             <summary>
               <span class="skill__n">04</span>
-              <h3 class="skill__title">Inteligência artificial</h3>
+              <h3 class="skill__title" data-type-swap>Inteligência artificial</h3>
               <span class="skill__peek" aria-hidden="true">Claude · ChatGPT · Gemini · Tripo</span>
               <span class="skill__toggle" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus-lg"></use></svg></span>
             </summary>
@@ -635,7 +635,7 @@
         <ol class="services">
           <li class="service" data-reveal>
             <span class="service__n">01</span>
-            <h3 class="service__title">Design gráfico e impressos</h3>
+            <h3 class="service__title" data-type-swap>Design gráfico e impressos</h3>
             <span class="service__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-palette"></use></svg></span>
             <div class="service__body">
               <p>Peças para impressão e materiais de comunicação, da arte-final à entrega pronta para produção: cardápios, convites, folhetos, placas e rótulos.</p>
@@ -644,7 +644,7 @@
           </li>
           <li class="service" data-reveal>
             <span class="service__n">02</span>
-            <h3 class="service__title">Identidade visual</h3>
+            <h3 class="service__title" data-type-swap>Identidade visual</h3>
             <span class="service__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-vector-pen"></use></svg></span>
             <div class="service__body">
               <p>Logotipos, paleta de cores e variações de marca, aplicados em papelaria, fachada, uniformes, embalagens e produtos.</p>
@@ -653,7 +653,7 @@
           </li>
           <li class="service" data-reveal>
             <span class="service__n">03</span>
-            <h3 class="service__title">Desenvolvimento de sites</h3>
+            <h3 class="service__title" data-type-swap>Desenvolvimento de sites</h3>
             <span class="service__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code-slash"></use></svg></span>
             <div class="service__body">
               <p>Sites institucionais e landing pages, do layout à publicação, com foco em responsividade, acessibilidade e carregamento rápido em qualquer tela.</p>
@@ -662,7 +662,7 @@
           </li>
           <li class="service" data-reveal>
             <span class="service__n">04</span>
-            <h3 class="service__title">Aplicações e automações</h3>
+            <h3 class="service__title" data-type-swap>Aplicações e automações</h3>
             <span class="service__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bar-chart-line"></use></svg></span>
             <div class="service__body">
               <p>Telas e painéis para aplicações web com navegação clara, além de scripts em Python que automatizam a organização de arquivos e dados.</p>
@@ -683,18 +683,18 @@
           <p class="lead contact-lead" data-reveal>Tem um projeto em mente? Me chame no WhatsApp ou envie um e-mail. Também é possível me encontrar nas redes sociais.</p>
 
           <div class="contact-actions" data-reveal>
-            <a class="contact-cta contact-cta--solid magnetic" href="https://wa.me/5531995076206?text=Ol%C3%A1%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
+            <a class="contact-cta contact-cta--solid magnetic" data-cursor="Abrir" href="https://wa.me/5531995076206?text=Ol%C3%A1%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg>
               <span class="contact-cta__text"><span class="contact-cta__label">WhatsApp</span><span class="contact-cta__value">+55 (31) 9 9507-6206</span></span>
               <svg class="icon contact-cta__go" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
             </a>
-            <a class="contact-cta magnetic" href="mailto:mateusnataldesign@gmail.com">
+            <a class="contact-cta magnetic" data-cursor="Abrir" href="mailto:mateusnataldesign@gmail.com">
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-envelope"></use></svg>
               <span class="contact-cta__text"><span class="contact-cta__label">E-mail</span><span class="contact-cta__value">mateusnataldesign@gmail.com</span></span>
               <svg class="icon contact-cta__go" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
             </a>
             <div class="contact-copy">
-              <button type="button" class="btn btn--glass" data-copy-email="mateusnataldesign@gmail.com">Copiar e-mail</button>
+              <button type="button" class="btn btn--glass" data-cursor="Copiar" data-copy-email="mateusnataldesign@gmail.com">Copiar e-mail</button>
               <p class="toast" role="status" aria-live="polite"></p>
             </div>
           </div>
@@ -704,13 +704,13 @@
           <div class="contact-social">
             <h3 class="label">Redes e perfis</h3>
             <ul class="socials">
-              <li><a class="social" href="https://www.instagram.com/mateusdiasnatal/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg><span class="social__name">Instagram</span><span class="social__handle">@mateusdiasnatal</span></a></li>
-              <li><a class="social" href="https://github.com/MateusNatal" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span class="social__name">GitHub</span><span class="social__handle">github.com/MateusNatal</span></a></li>
-              <li><a class="social" href="https://www.linkedin.com/in/mateus-natal/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg><span class="social__name">LinkedIn</span><span class="social__handle">mateus-natal</span></a></li>
-              <li><a class="social" href="https://open.spotify.com/user/gl5842yqh6wpzvgr99jpq20lp" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spotify"></use></svg><span class="social__name">Spotify</span><span class="social__handle">Mateus Natal</span></a></li>
+              <li><a class="social" data-cursor="Abrir" href="https://www.instagram.com/mateusdiasnatal/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg><span class="social__name" data-type-swap>Instagram</span><span class="social__handle">@mateusdiasnatal</span></a></li>
+              <li><a class="social" data-cursor="Abrir" href="https://github.com/MateusNatal" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span class="social__name" data-type-swap>GitHub</span><span class="social__handle">github.com/MateusNatal</span></a></li>
+              <li><a class="social" data-cursor="Abrir" href="https://www.linkedin.com/in/mateus-natal/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg><span class="social__name" data-type-swap>LinkedIn</span><span class="social__handle">mateus-natal</span></a></li>
+              <li><a class="social" data-cursor="Abrir" href="https://open.spotify.com/user/gl5842yqh6wpzvgr99jpq20lp" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spotify"></use></svg><span class="social__name" data-type-swap>Spotify</span><span class="social__handle">Mateus Natal</span></a></li>
             </ul>
           </div>
-          <p class="contact-place"><span>Belo Horizonte, MG</span> <a class="u-link" href="https://www.google.com/maps/search/?api=1&amp;query=Belo+Horizonte%2C+MG%2C+Brasil" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a></p>
+          <p class="contact-place"><span>Belo Horizonte, MG</span> <a class="u-link" data-cursor="Abrir" href="https://www.google.com/maps/search/?api=1&amp;query=Belo+Horizonte%2C+MG%2C+Brasil" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a></p>
         </div>
       </div>
     </section>
@@ -768,8 +768,12 @@
     <p class="intro-count"><span>MN</span><span class="intro-bar"><i></i></span><span class="intro-pct">000</span></p>
   </div>
 
-  <!-- Scripts do site: i18n (clássico) antes do módulo -->
+  <!-- Scripts do site: i18n (clássico) antes de tudo; vendors com defer rodam antes do módulo, na ordem -->
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/gsap/SplitText.min.js" defer></script>
+  <script src="assets/vendor/lenis/lenis.min.js" defer></script>
   <script type="module" src="assets/js/app.js"></script>
 
 </body>
