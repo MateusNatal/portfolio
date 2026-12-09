@@ -39,6 +39,15 @@ const listOf = (items, ordered) => {
   return '<' + tag + ' class="case-list">' + items.map((i) => '<li>' + escapeHtml(i) + '</li>').join('') + '</' + tag + '>';
 };
 const chips = (items) => '<ul class="chips">' + items.map((i) => '<li class="chip">' + escapeHtml(i) + '</li>').join('') + '</ul>';
+/** Só http(s), mailto ou caminho relativo; javascript:, data:, vbscript: etc. ficam de fora. */
+export function safeUrl(url) {
+  const u = String(url ?? '').trim();
+  if (!u) return null;
+  const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(u.replace(/[\u0000-\u001F\s]+/g, ''));
+  if (!scheme) return u;
+  return ['http', 'https', 'mailto'].includes(scheme[1].toLowerCase()) ? u : null;
+}
+
 const filled = (v) => (Array.isArray(v) ? v.length > 0 : !!v);
 
 function galleryHtml(project, lang, t) {
@@ -102,9 +111,10 @@ export function buildCaseHtml(slug, project, lang, t, mode) {
   const tools = filled(project.tools)
     ? '<div class="case-info__group"><h4 class="case-subhead">' + escapeHtml(t('Ferramentas e tecnologias')) + '</h4>' + chips(project.tools) + '</div>'
     : '';
-  const links = filled(project.links)
-    ? '<div class="case-info__group"><h4 class="case-subhead">Links</h4><ul class="case-links">' + project.links.map((l) =>
-        '<li><a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + ARROW_UR + '</a></li>').join('') + '</ul></div>'
+  const safeLinks = (Array.isArray(project.links) ? project.links : []).filter((l) => l && safeUrl(l.url));
+  const links = safeLinks.length
+    ? '<div class="case-info__group"><h4 class="case-subhead">Links</h4><ul class="case-links">' + safeLinks.map((l) =>
+        '<li><a href="' + escapeHtml(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + ARROW_UR + '</a></li>').join('') + '</ul></div>'
     : '';
 
   const actions = mode === 'modal'
@@ -186,6 +196,7 @@ export function initCaseDialog({ lenis = null } = {}) {
   function open(slug, from) {
     if (!Object.prototype.hasOwnProperty.call(PROJECTS, slug)) return false;
     if (closing) { closing.cancel(); closing = null; }
+    panel.getAnimations?.().forEach((a) => a.cancel());
     trigger = from || null;
     current = slug;
     render(slug);
@@ -212,6 +223,7 @@ export function initCaseDialog({ lenis = null } = {}) {
     out.onfinish = () => {
       if (swapped) return;
       swapped = true;
+      if (!modal.open || current !== slug) { out.cancel(); return; }
       go();
       out.cancel();
       content.animate([{ opacity: 0, transform: 'translateY(32px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' });
@@ -220,7 +232,9 @@ export function initCaseDialog({ lenis = null } = {}) {
   }
 
   function finish({ restoreFocus = true, onClosed = null } = {}) {
+    const running = closing;
     closing = null;
+    running?.cancel();   // um fill 'forwards' esquecido deixaria o painel invisível na próxima abertura
     if (modal.open) modal.close();
     root.classList.remove('case-open');
     lenis?.start();
@@ -304,7 +318,7 @@ export function initCaseDialog({ lenis = null } = {}) {
 }
 
 /** Galeria com scroll-snap nativo: botões, contador "03 / 08", barra de progresso. */
-function initGallery(el) {
+export function initGallery(el) {
   if (!el) return null;
   const track = el.querySelector('[data-gallery-track]');
   const slides = Array.from(track.children);

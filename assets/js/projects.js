@@ -227,7 +227,8 @@ function initIndexHover(list, items) {
     const p = PROJECTS[slug];
     if (!p) return;
     const lang = i18n().lang;
-    caption.textContent = li.querySelector('.n')?.textContent + ' · ' + field(p, 'category', lang);
+    const n = li.querySelector('.n')?.textContent.trim();
+    caption.textContent = (n ? n + ' · ' : '') + field(p, 'category', lang);
     if (shownSlug === slug) return;
     shownSlug = slug;
     img.src = coverThumb(p);

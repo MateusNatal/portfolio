@@ -63,3 +63,21 @@ test('buildCaseHtml: projeto anterior / próximo dá a volta na ordem', () => {
   // slug fora da ordem: sem navegação entre projetos
   assert.doesNotMatch(buildCaseHtml('x', PROJECTS.analytica, 'pt', s => s, 'page'), /data-case-nav/);
 });
+
+test('buildCaseHtml: links só com esquema seguro (http, https, mailto ou relativo)', () => {
+  const links = [
+    { label: 'js', url: 'javascript:alert(1)' },
+    { label: 'js2', url: ' JaVaScRiPt:alert(1)' },
+    { label: 'data', url: 'data:text/html,<b>x</b>' },
+    { label: 'vb', url: 'vbscript:msgbox(1)' },
+    { label: 'ok1', url: 'https://example.com/' },
+    { label: 'ok2', url: 'mailto:a@b.c' },
+    { label: 'ok3', url: 'portfolio-details.html?p=x' }
+  ];
+  const html = buildCaseHtml('analytica', { ...PROJECTS.analytica, links }, 'pt', s => s, 'page');
+  assert.doesNotMatch(html, /javascript:|data:|vbscript:/i);
+  for (const ok of ['https://example.com/', 'mailto:a@b.c', 'portfolio-details.html?p=x']) assert.ok(html.includes('href="' + ok + '"'), ok);
+  assert.doesNotMatch(html, />js</);
+  // nenhum link seguro: sem bloco de links
+  assert.doesNotMatch(buildCaseHtml('analytica', { ...PROJECTS.analytica, links: links.slice(0, 4) }, 'pt', s => s, 'page'), /case-links/);
+});
