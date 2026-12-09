@@ -1,0 +1,282 @@
+/*
+ * Dados dos projetos. A chave é o parâmetro ?p= usado nos links.
+ * Campos: title, category, images, description, role, en (traduções), cats (filtros).
+ * Não preencha campos com informações que não sejam verdadeiras.
+ */
+export const PROJECTS = {
+  "gabriel-marques": {
+    cats: ["identidade","web"],
+    title: "Gabriel Marques Escola de Inglês",
+    category: "Identidade visual · Web · Produtos",
+    images: [
+      "assets/img/portfolio/gm-capa.jpg",
+      "assets/img/portfolio/gm-logo-principal.jpg",
+      "assets/img/portfolio/gm-logo-horizontal.jpg",
+      "assets/img/portfolio/gm-logo-variacoes.jpg",
+      "assets/img/portfolio/gm-site-inicial.jpg",
+      "assets/img/portfolio/gm-camisetas-polo.jpg",
+      "assets/img/portfolio/gm-banner-curso.jpg",
+      "assets/img/portfolio/gm-sala-de-aula.jpg"
+    ],
+    description: "Identidade visual da Gabriel Marques Escola de Inglês, com logotipo que combina as iniciais GM e a bandeira dos Estados Unidos, variações de cor e aplicações em site, uniformes, banner de curso e sala de aula.",
+    role: "Criação da identidade visual e do logotipo, das variações de cor e das aplicações em site, uniformes, banner de curso e sala de aula.",
+    en: {
+      title: "Gabriel Marques English School",
+      category: "Visual identity · Web · Products",
+      description: "Visual identity for Gabriel Marques English School, with a logo that combines the initials GM and the United States flag, color variations and applications on the website, uniforms, course banner and classroom.",
+      role: "Creation of the visual identity and logo, color variations and applications on the website, uniforms, course banner and classroom."
+    }
+  },
+  "mix-economia": {
+    cats: ["identidade"],
+    title: "Mix Economia",
+    category: "Identidade visual",
+    images: [
+      "assets/img/portfolio/mix-economia-logo.jpg",
+      "assets/img/portfolio/mix-economia-logo-horizontal.jpg",
+      "assets/img/portfolio/mix-economia-variacoes.jpg",
+      "assets/img/portfolio/mix-economia-paleta.jpg",
+      "assets/img/portfolio/mix-economia-fachada.jpg",
+      "assets/img/portfolio/mix-economia-loja.jpg",
+      "assets/img/portfolio/mix-economia-carrinho.jpg",
+      "assets/img/portfolio/mix-economia-atendente.jpg",
+      "assets/img/portfolio/mix-economia-sacolas.jpg"
+    ],
+    description: "Identidade visual da Mix Economia, com logotipo de carrinho de compras e variações de cor, aplicado em fachada, loja, sacolas e uniforme.",
+    role: "Desenvolvimento do logotipo com carrinho de compras, da paleta de cores e das variações, com aplicações em fachada, loja, sacolas e uniforme.",
+    en: {
+      category: "Visual identity",
+      description: "Visual identity for Mix Economia, with a shopping cart logo and color variations, applied to the storefront, store, bags and uniform.",
+      role: "Development of the shopping cart logo, color palette and variations, with applications on the storefront, store, bags and uniform."
+    }
+  },
+  "analytica": {
+    cats: ["identidade","web"],
+    title: "Analytica",
+    category: "Identidade visual · Web",
+    images: [
+      "assets/img/portfolio/analytica-logo-principal.jpg",
+      "assets/img/portfolio/analytica-identidade-visual.jpg",
+      "assets/img/portfolio/analytica-landing-page.jpg",
+      "assets/img/portfolio/analytica-painel-dashboard.jpg",
+      "assets/img/portfolio/analytica-painel-2.jpg"
+    ],
+    description: "Identidade visual, landing page e painéis de dashboard para a plataforma de análise de dados Analytica. A identidade usa logotipo, paleta de cores e tipografia aplicados em papelaria, uniformes e peças digitais.",
+    role: "Identidade visual (logotipo, paleta de cores e tipografia), landing page e painéis de dashboard.",
+    en: {
+      category: "Visual identity · Web",
+      description: "Visual identity, landing page and dashboards for the data analysis platform Analytica. The identity uses a logo, color palette and typography applied to stationery, uniforms and digital pieces.",
+      role: "Visual identity (logo, color palette and typography), landing page and dashboards."
+    }
+  },
+  "haras-conceicao": {
+    cats: ["identidade","produtos"],
+    title: "Haras Conceição",
+    category: "Identidade visual · Produtos",
+    images: [
+      "assets/img/portfolio/haras-identidade-logo.jpg",
+      "assets/img/portfolio/haras-logo-horizontal.jpg",
+      "assets/img/portfolio/haras-logo-variacoes.jpg",
+      "assets/img/portfolio/haras-conceicao-placa.jpg",
+      "assets/img/portfolio/haras-conceicao-caneca.jpg",
+      "assets/img/portfolio/haras-conceicao-camisa.jpg",
+      "assets/img/portfolio/haras-bolsa-viagem.jpg"
+    ],
+    description: "Identidade visual e produtos do Haras Conceição: logotipo em placa de entrada, caneca, camisa e bolsa, com ilustração de cavalo e acabamento em tons escuros e dourados.",
+    role: "Logotipo, variações e aplicações em placa de entrada, caneca, camisa e bolsa de viagem.",
+    en: {
+      category: "Visual identity · Products",
+      description: "Visual identity and products for Haras Conceição: logo on an entrance sign, mug, shirt and bag, with a horse illustration and a finish in dark and gold tones.",
+      role: "Logo, variations and applications on the entrance sign, mug, shirt and travel bag."
+    }
+  },
+  "drogaria-areal-placa": {
+    cats: ["placas"],
+    title: "Placas de rua personalizadas",
+    category: "Placas",
+    images: [
+      "assets/img/portfolio/drogaria-areal-placa-mockup.jpg",
+      "assets/img/portfolio/drogaria-areal-placa-arte.jpg",
+      "assets/img/portfolio/drogamaxi-placa-mockup.jpg",
+      "assets/img/portfolio/drogamaxi-placa-arte.jpg"
+    ],
+    description: "Placas de rua personalizadas com o nome da rua, o logotipo e os contatos do estabelecimento, apresentadas em mockup e na arte final. Exemplos: Drogaria Areal e Drogamaxi.",
+    role: "Arte final e mockup das placas, com nome da rua, logotipo e contatos do estabelecimento.",
+    en: {
+      title: "Custom street signs",
+      category: "Signs",
+      description: "Custom street signs with the street name, logo and contact details of the business, shown as mockups and final art. Examples: Drogaria Areal and Drogamaxi.",
+      role: "Final art and mockups of the signs, with street name, logo and business contact details."
+    }
+  },
+  "placa-obra-floramar": {
+    cats: ["placas"],
+    title: "Placa de obra",
+    category: "Placas",
+    images: [
+      "assets/img/portfolio/placa-obra-floramar-mockup.jpg",
+      "assets/img/portfolio/placa-obra-floramar-arte.jpg"
+    ],
+    description: "Placa de identificação da obra Floramar, com os dados do projeto e do responsável técnico, apresentada em mockup no canteiro e na arte final.",
+    role: "Arte final e mockup da placa, com os dados do projeto e do responsável técnico.",
+    en: {
+      title: "Construction site sign",
+      category: "Signs",
+      description: "Identification sign for the Floramar construction site, with the project data and technical manager details, shown as a mockup on site and as final art.",
+      role: "Final art and mockup of the sign, with the project data and technical manager details."
+    }
+  },
+  "convite-casamento-lilian": {
+    cats: ["impressos"],
+    title: "Convite de casamento",
+    category: "Impressos",
+    images: [
+      "assets/img/portfolio/convite-casamento-lilian-mockup.jpg",
+      "assets/img/portfolio/convite-casamento-lilian-arte.jpg",
+      "assets/img/portfolio/convite-casamento-lilian-cartao.jpg"
+    ],
+    description: "Convite de casamento com monograma e tipografia em serifa, impresso em papel de tom neutro e acompanhado de cartão complementar.",
+    role: "Arte final do convite, com monograma e tipografia em serifa, e do cartão complementar.",
+    en: {
+      title: "Wedding invitation",
+      category: "Print",
+      description: "Wedding invitation with a monogram and serif typography, printed on neutral-toned paper and accompanied by a complementary card.",
+      role: "Final art of the invitation, with a monogram and serif typography, and of the complementary card."
+    }
+  },
+  "cardapios": {
+    cats: ["impressos"],
+    title: "Cardápios",
+    category: "Impressos",
+    images: [
+      "assets/img/portfolio/cardapio-01-delicias-mockup.jpg",
+      "assets/img/portfolio/cardapio-02-delicias-arte-2.jpg",
+      "assets/img/portfolio/cardapio-03-delicias-arte.jpg",
+      "assets/img/portfolio/cardapio-04-trinity-mockup.jpg",
+      "assets/img/portfolio/cardapio-05-trinity-arte-2.jpg",
+      "assets/img/portfolio/cardapio-06-trinity-arte.jpg",
+      "assets/img/portfolio/cardapio-07-toro-mockup.jpg",
+      "assets/img/portfolio/cardapio-08-toro-arte.jpg",
+      "assets/img/portfolio/cardapio-09-toro-arte-2.jpg"
+    ],
+    description: "Cardápios para as marcas Delícias (açaí), Trinity Lounge e Toro, apresentados em mockup em bar e na arte final de cada página.",
+    role: "Arte final das páginas de cardápio das marcas Delícias, Trinity Lounge e Toro, com mockups em bar.",
+    en: {
+      title: "Menus",
+      category: "Print",
+      description: "Menus for the brands Delícias (açaí), Trinity Lounge and Toro, shown as mockups in a bar and as the final art of each page.",
+      role: "Final art of the menu pages for the brands Delícias, Trinity Lounge and Toro, with mockups in a bar."
+    }
+  },
+  "amendoka-embalagens": {
+    cats: ["embalagens"],
+    title: "Amendo'Ká",
+    category: "Embalagens",
+    images: [
+      "assets/img/portfolio/amendoka-01-capa.jpg",
+      "assets/img/portfolio/amendoka-02-rotulo.jpg",
+      "assets/img/portfolio/amendoka-03-rotulo.jpg",
+      "assets/img/portfolio/amendoka-04-rotulo.jpg"
+    ],
+    description: "Embalagens da Amendo'Ká, com rótulos para paçoca natural, de café e de chocolate, sem açúcar e sem glúten, apresentados em foto de produto e nos rótulos individuais.",
+    role: "Criação dos rótulos individuais para paçoca natural, de café e de chocolate.",
+    en: {
+      category: "Packaging",
+      description: "Packaging for Amendo'Ká, with labels for natural, coffee and chocolate paçoca (peanut candy), sugar-free and gluten-free, shown in a product photo and on the individual labels.",
+      role: "Creation of the individual labels for natural, coffee and chocolate paçoca."
+    }
+  },
+  "copos": {
+    cats: ["produtos"],
+    title: "Copos personalizados",
+    category: "Produtos",
+    images: [
+      "assets/img/portfolio/copos-capa.jpg",
+      "assets/img/portfolio/4play-copo-arte.jpg",
+      "assets/img/portfolio/biri-drink-copo-expo.jpg",
+      "assets/img/portfolio/biri-drink-arte-expo-cordeiro.jpg",
+      "assets/img/portfolio/biri-drink-copos-campanha.jpg",
+      "assets/img/portfolio/biri-drink-arte-provinha.jpg",
+      "assets/img/portfolio/biri-drink-good-vibes-mockup.jpg",
+      "assets/img/portfolio/biri-drink-good-vibes-arte.jpg",
+      "assets/img/portfolio/copo-mockup-cruzeiro.jpg",
+      "assets/img/portfolio/cruzeiro-arte-copo.jpg",
+      "assets/img/portfolio/palmeiras-copo-mockup.jpg",
+      "assets/img/portfolio/palmeiras-arte-copo.jpg",
+      "assets/img/portfolio/atletico-copo-mockup.jpg",
+      "assets/img/portfolio/atletico-arte-copo.jpg",
+      "assets/img/portfolio/wesley-gonzaga-copo-mockup.jpg",
+      "assets/img/portfolio/wesley-gonzaga-arte-copo.jpg",
+      "assets/img/portfolio/fluor-copo-mockup.jpg",
+      "assets/img/portfolio/fluor-arte-copo.jpg",
+      "assets/img/portfolio/tardezinha-copo-mockup.jpg",
+      "assets/img/portfolio/tardezinha-copo-arte.jpg",
+      "assets/img/portfolio/vigora-copo-mockup.jpg",
+      "assets/img/portfolio/vigora-copo-arte.jpg"
+    ],
+    description: "Copos e lanyards personalizados para marcas, eventos e campanhas: Biri Drink, Cruzeiro, Palmeiras, Atlético, Wesley Gonzaga, Uma noite de Fluor, 4Play, Tardezinha e Vigora Telecom. Cada peça aparece em mockup e na arte final.",
+    role: "Criação das artes e dos mockups dos copos e lanyards de cada marca, evento e campanha listados.",
+    en: {
+      title: "Custom cups",
+      category: "Products",
+      description: "Custom cups and lanyards for brands, events and campaigns: Biri Drink, Cruzeiro, Palmeiras, Atlético, Wesley Gonzaga, Uma noite de Fluor, 4Play, Tardezinha and Vigora Telecom. Each piece appears as a mockup and as final art.",
+      role: "Creation of the artwork and mockups of the cups and lanyards for each listed brand, event and campaign."
+    }
+  },
+  "trifecta-campanha": {
+    cats: ["embalagens"],
+    title: "Trifecta",
+    category: "Embalagens",
+    images: [
+      "assets/img/portfolio/trifecta-variante-1x1.jpg",
+      "assets/img/portfolio/trifecta-variante-3x4.jpg",
+      "assets/img/portfolio/trifecta-variante-a.jpg",
+      "assets/img/portfolio/trifecta-variante-b.jpg",
+      "assets/img/portfolio/trifecta-variante-c.jpg"
+    ],
+    description: "Peça de campanha para refeições prontas, com embalagens em destaque, chamada principal em tipografia forte e cores laranja e azul. Cinco variações do mesmo layout.",
+    role: "Criação do layout da campanha e de suas cinco variações de formato e composição.",
+    en: {
+      category: "Packaging",
+      description: "Campaign piece for ready-to-eat meals, with packaging in the spotlight, a headline in strong typography and orange and blue colors. Five variations of the same layout.",
+      role: "Creation of the campaign layout and its five format and composition variations."
+    }
+  },
+  "villa-smart-farm": {
+    cats: ["impressos"],
+    title: "Villa Smart Farm",
+    category: "Impressos",
+    images: [
+      "assets/img/portfolio/villa-farm-folheto-mockup.jpg",
+      "assets/img/portfolio/villa-farm-folheto.jpg",
+      "assets/img/portfolio/villa-farm-instrucoes.jpg",
+      "assets/img/portfolio/villa-farm-logo.jpg"
+    ],
+    description: "Material da Villa Smart Farm, loja de ordenhas inteligentes: logotipo, folheto de produtos, mockup do folheto e instruções de montagem e uso.",
+    role: "Logotipo, folheto de produtos, mockup do folheto e instruções de montagem e uso.",
+    en: {
+      category: "Print",
+      description: "Materials for Villa Smart Farm, a smart milking equipment store: logo, product leaflet, leaflet mockup and assembly and usage instructions.",
+      role: "Logo, product leaflet, leaflet mockup and assembly and usage instructions."
+    }
+  }
+};
+
+export const FEATURED = ["gabriel-marques", "analytica", "haras-conceicao", "placa-obra-floramar", "convite-casamento-lilian", "amendoka-embalagens"];
+
+export const ORDER = ["gabriel-marques","mix-economia","analytica","haras-conceicao","drogaria-areal-placa","placa-obra-floramar","convite-casamento-lilian","cardapios","amendoka-embalagens","copos","trifecta-campanha","villa-smart-farm"];
+
+export const CATEGORIES = [
+  { key: "identidade", label: "Identidade" },
+  { key: "impressos", label: "Impressos" },
+  { key: "placas", label: "Placas" },
+  { key: "produtos", label: "Produtos" },
+  { key: "embalagens", label: "Embalagens" },
+  { key: "web", label: "Web" }
+];
+
+/** Campo do projeto no idioma pedido (usa o texto em inglês, quando existir). */
+export function field(project, name, lang) {
+  const en = lang === "en" && project.en;
+  return en && en[name] !== undefined ? en[name] : project[name];
+}
