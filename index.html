@@ -10,20 +10,25 @@
   <meta content="designer gráfico, desenvolvedor web, identidade visual, portfólio, Mateus Natal" name="keywords">
   <meta name="theme-color" content="#06070A">
 
-  <!-- Estado do <html> antes do CSS, sem piscar: js · js-motion (sem movimento reduzido) · is-touch (sem ponteiro fino) · intro-pending -->
+  <!-- Estado do <html> antes do CSS, sem piscar: js · js-motion (sem movimento reduzido) · is-touch (sem ponteiro fino) · intro-pending · fail-safe (js-timeout) -->
   <script>
     (function (root) {
       var c = root.classList, mm = window.matchMedia;
       c.add('js');
       if (!mm || !mm('(prefers-reduced-motion: reduce)').matches) c.add('js-motion');
       if (!mm || !mm('(hover: hover) and (pointer: fine)').matches) c.add('is-touch');
-      // entrada (contador): só na primeira visita da sessão; se o app.js não assumir, a cortina some sozinha
+      // entrada (contador): só na primeira visita da sessão
       try {
-        if (c.contains('js-motion') && sessionStorage.getItem('mn-intro-seen') !== '1') {
-          c.add('intro-pending');
-          setTimeout(function () { c.remove('intro-pending'); }, 4000);
-        }
+        if (c.contains('js-motion') && sessionStorage.getItem('mn-intro-seen') !== '1') c.add('intro-pending');
       } catch (e) {}
+      // fail-safe: se o app.js não marcar app-ready em 3 s, a página volta a se comportar como sem JS
+      setTimeout(function () {
+        if (c.contains('app-ready')) return;
+        c.remove('js');
+        c.remove('js-motion');
+        c.remove('intro-pending');
+        c.add('js-timeout');
+      }, 3000);
     })(document.documentElement);
   </script>
 

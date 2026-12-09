@@ -54,7 +54,11 @@ export function initHero(canvas, { reduced = false } = {}) {
     if (!L.active) wander();
     const k = snap || !L.placed ? 1 : 1 - Math.pow(1 - 0.07, dt * 60);   // .07 por quadro a 60 fps
     L.x += (L.tx - L.x) * k; L.y += (L.ty - L.y) * k; L.placed = true;
-    s.ripples = s.ripples.filter((r) => s.t - r.t0 < RIPPLE_LIFE);
+    // compacta no lugar (sem alocar por quadro)
+    const rp = s.ripples;
+    let n = 0;
+    for (let i = 0; i < rp.length; i++) if (s.t - rp[i].t0 < RIPPLE_LIFE) rp[n++] = rp[i];
+    rp.length = n;
   }
 
   function draw(now, snap) {
@@ -133,7 +137,7 @@ export function initHero(canvas, { reduced = false } = {}) {
     io.observe(hero); cleanups.push(() => io.disconnect());
   }
   on(document, 'visibilitychange', sync);
-  cleanups.push(onReducedMotionChange((r) => { s.reduced = r; if (r) s.ripples = []; sync(); }));
+  cleanups.push(onReducedMotionChange((r) => { s.reduced = r; if (r) s.ripples.length = 0; sync(); }));
 
   // ---------- ponteiro, toque, scroll e giroscópio ----------
   const local = (e) => { const b = canvas.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
@@ -314,7 +318,10 @@ function createGL(canvas, s) {
   r.draw = (st) => {
     if (r.lost) return;
     ripples.fill(-1);
-    st.ripples.forEach((rp, i) => { ripples[i * 3] = rp.x; ripples[i * 3 + 1] = rp.y; ripples[i * 3 + 2] = rp.t0; });
+    for (let i = 0; i < st.ripples.length; i++) {
+      const rp = st.ripples[i];
+      ripples[i * 3] = rp.x; ripples[i * 3 + 1] = rp.y; ripples[i * 3 + 2] = rp.t0;
+    }
     // dpr efetivo: o canvas arredonda para pixels inteiros
     gl.uniform3f(loc.uRes, st.W, st.H, canvas.width / st.W);
     gl.uniform1f(loc.uTime, st.t);
@@ -347,6 +354,9 @@ function swapCanvas(canvas) {
 /* =========================================================================
    Reserva 2D: a função de quadro do protótipo, com a rede 40% mais aberta
    ========================================================================= */
+// Chapas fora de registro do 2D: cor e deslocamento em frações de off (= gap · .38).
+const PLATES_2D = [['rgba(0,200,255,.85)', 1, 0.35], ['rgba(255,45,150,.85)', -0.8, -0.5]];
+
 function create2D(canvas, s) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
@@ -396,7 +406,8 @@ function create2D(canvas, s) {
         const bx = Math.max(tb[0] - d.x, d.x - tb[2], 0), by = Math.max(tb[1] - d.y, d.y - tb[3], 0);
         lum *= 1 - 0.98 * (1 - sm(0, 56, Math.hypot(bx, by)));
       }
-      for (const rp of st.ripples) {
+      for (let ri = 0; ri < st.ripples.length; ri++) {
+        const rp = st.ripples[ri];
         const age = t - rp.t0, dd = Math.hypot(d.x - rp.x, d.y - rp.y) - age * 620;
         lum += Math.exp(-dd * dd / 900) * (1 - age / RIPPLE_LIFE) * 0.7;
       }
@@ -418,7 +429,8 @@ function create2D(canvas, s) {
     ctx.restore();
     ctx.globalCompositeOperation = 'screen';
     const off = gap * 0.38;
-    for (const [col, ox, oy] of [['rgba(0,200,255,.85)', off, off * 0.35], ['rgba(255,45,150,.85)', -off * 0.8, -off * 0.5]]) {
+    for (let pi = 0; pi < PLATES_2D.length; pi++) {
+      const pl = PLATES_2D[pi], col = pl[0], ox = off * pl[1], oy = off * pl[2];
       ctx.fillStyle = col; ctx.beginPath();
       for (const d of dots) {
         if (d.c < 0.06 || d.r < 0.4) continue;

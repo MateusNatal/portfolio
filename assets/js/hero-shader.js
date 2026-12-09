@@ -104,7 +104,7 @@ vec3 field(vec2 d) {
 // cobertura antisserrilhada (±0,75 px do dispositivo) do ponto de raio r a distância dist (px CSS)
 float cover(float dist, float r, float minR) {
   if (r < minR) return 0.0;
-  return smoothstep(r * uRes.z + 0.75, r * uRes.z - 0.75, dist * uRes.z);
+  return 1.0 - smoothstep(r * uRes.z - 0.75, r * uRes.z + 0.75, dist * uRes.z);   // bordas em ordem (GLSL ES 1.00)
 }
 
 // camada deslocada (ciano ou magenta): acha a célula cujo ponto deslocado cobre p
