@@ -692,6 +692,18 @@ html.menu-open { overflow: hidden; }
   color: var(--mist);
 }
 .hero-role__text { font-size: 1rem; line-height: 1.55; color: #cfd1d6; }
+/* legibilidade sobre a retícula: o shader já limpa atrás do bloco; aqui um véu de tinta suave + sombra */
+.hero-role { position: relative; }
+.hero-role::before {
+  content: "";
+  position: absolute;
+  inset: -36px -56px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(6,7,10,.82), rgba(6,7,10,.55) 60%, rgba(6,7,10,0));
+}
+.hero-role .status { color: var(--paper-soft); }
+.hero-role .status, .hero-role__text { text-shadow: 0 0 14px rgba(6,7,10,.9), 0 1px 2px rgba(6,7,10,.95); }
 
 .hero-index {
   grid-column: 9 / -1;
@@ -745,7 +757,7 @@ html.menu-open { overflow: hidden; }
   padding: 0 .1em 0 .04em;
   margin: 0 -.06em 0 -.04em;
   letter-spacing: -.02em;
-  background: linear-gradient(100deg, #EEEBE4 20%, #b7f3f5 40%, #b9aefe 55%, #ffb3c4 70%, #EEEBE4 85%);
+  background: linear-gradient(100deg, var(--paper) 20%, var(--cyan) 40%, var(--magenta) 60%, var(--paper) 80%);   /* só cores da paleta */
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -782,6 +794,46 @@ html.menu-open { overflow: hidden; }
   51% { transform-origin: bottom; }
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
+
+/* entrada da hero (Task 7): estados ocultos só sob .js-motion; .is-in vem do intro.js */
+.js-motion .hero-name .line > span { transform: translateY(110%); }
+.js-motion .hero-name .line--2 > span { --line-i: 1; }
+.js-motion .hero.is-in .hero-name .line > span {
+  transform: none;
+  transition: transform 1.3s var(--e-out) calc(var(--enter-delay, 0s) + var(--line-i, 0) * .12s);
+}
+.js-motion .hero-index { opacity: 0; transform: translateX(48px); }
+.js-motion .hero.is-in .hero-index {
+  opacity: 1;
+  transform: none;
+  transition: opacity 1s ease calc(var(--enter-delay, 0s) + .6s), transform 1.2s var(--e-out) calc(var(--enter-delay, 0s) + .6s);
+}
+
+/* cortina de entrada: só existe se o <head> armou (intro-pending) ou o intro.js está rodando */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  place-items: center;
+  background: var(--ink);
+  cursor: progress;
+}
+html.intro-pending .intro, html.intro-run .intro { display: grid; }
+html.intro-pending, html.intro-run { overflow: hidden; }
+.intro.is-leaving { pointer-events: none; }
+.intro-count {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: var(--mist);
+}
+.intro-bar { position: relative; width: 160px; height: 1px; overflow: hidden; background: var(--line); }
+.intro-bar i { position: absolute; inset: 0; background: var(--paper); transform: scaleX(0); transform-origin: left; }
+.intro-pct { min-width: 3ch; font-variant-numeric: tabular-nums; }
 
 /* ---------- 15. Sobre ---------- */
 .about-role { font-size: var(--fs-h3); margin-bottom: 18px; }

@@ -10,13 +10,20 @@
   <meta content="designer gráfico, desenvolvedor web, identidade visual, portfólio, Mateus Natal" name="keywords">
   <meta name="theme-color" content="#06070A">
 
-  <!-- Estado do <html> antes do CSS, sem piscar: js · js-motion (sem movimento reduzido) · is-touch (sem ponteiro fino) -->
+  <!-- Estado do <html> antes do CSS, sem piscar: js · js-motion (sem movimento reduzido) · is-touch (sem ponteiro fino) · intro-pending -->
   <script>
     (function (root) {
       var c = root.classList, mm = window.matchMedia;
       c.add('js');
       if (!mm || !mm('(prefers-reduced-motion: reduce)').matches) c.add('js-motion');
       if (!mm || !mm('(hover: hover) and (pointer: fine)').matches) c.add('is-touch');
+      // entrada (contador): só na primeira visita da sessão; se o app.js não assumir, a cortina some sozinha
+      try {
+        if (c.contains('js-motion') && sessionStorage.getItem('mn-intro-seen') !== '1') {
+          c.add('intro-pending');
+          setTimeout(function () { c.remove('intro-pending'); }, 4000);
+        }
+      } catch (e) {}
     })(document.documentElement);
   </script>
 
@@ -110,7 +117,7 @@
         <p class="hero-coords hero-coords--end">Portfólio · 2026</p>
 
         <div class="hero-role">
-          <p class="status"><span class="dot-ok" aria-hidden="true"></span>Disponível para freelance · BH</p>
+          <p class="status"><span class="dot-ok" aria-hidden="true"></span>Disponível para freelance e vaga fixa · BH</p>
           <p class="hero-role__text">Designer gráfico &amp; desenvolvedor web. Transformo ideias em identidades visuais, experiências digitais e soluções funcionais.</p>
         </div>
 
@@ -718,6 +725,11 @@
       <div class="case-content" id="case-content"></div>
     </div>
   </dialog>
+
+  <!-- ======= Entrada (decorativa; o conteúdo já está no DOM) ======= -->
+  <div class="intro" aria-hidden="true" translate="no">
+    <p class="intro-count"><span>MN</span><span class="intro-bar"><i></i></span><span class="intro-pct">000</span></p>
+  </div>
 
   <!-- Scripts do site: i18n (clássico) antes do módulo -->
   <script src="assets/js/i18n.js"></script>

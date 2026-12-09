@@ -178,7 +178,7 @@
     "Abrir no Google Maps": "Open in Google Maps",
 
     /* ----- Redesign: hero, títulos e rótulos novos ----- */
-    "Disponível para freelance · BH": "Available for freelance · BH",
+    "Disponível para freelance e vaga fixa · BH": "Available for freelance and full-time roles · BH",
     "Designer gráfico & desenvolvedor web. Transformo ideias em identidades visuais, experiências digitais e soluções funcionais.": "Graphic designer & web developer. I turn ideas into visual identities, digital experiences and functional solutions.",
     "Portfólio · 2026": "Portfolio · 2026",
     "Índice": "Index",
