@@ -106,7 +106,7 @@ Os caminhos usados no site são relativos (por exemplo, `assets/css/style.css`),
 
 ## Contato
 
-- E-mail: mateusdaniel99@gmail.com
+- E-mail: mateusnataldesign@gmail.com
 - WhatsApp: +55 (31) 9 9507-6206
 - Instagram: [@mateusdiasnatal](https://www.instagram.com/mateusdiasnatal/)
 - GitHub: [github.com/MateusNatal](https://github.com/MateusNatal)

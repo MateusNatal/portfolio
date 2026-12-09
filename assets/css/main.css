@@ -896,6 +896,48 @@ html.intro-pending, html.intro-run { overflow: hidden; }
 .spec-row a { text-decoration: none; }
 .spec-sheet__reg { right: -10px; top: -10px; }
 
+/* Formação acadêmica: bloco de largura inteira, lista com marcas de corte e selos mono */
+.spec-row--stack { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.spec-row--stack dd { display: block; }
+.spec-edu { display: grid; }
+.spec-edu__item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 0 12px 22px;
+  border-top: 1px dashed var(--line);
+}
+.spec-edu__item:first-child { border-top: 0; padding-top: 2px; }
+/* marca de corte: cruz fina de 9 px no início de cada item */
+.spec-edu__item::before, .spec-edu__item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  background: var(--mist);
+  opacity: .7;
+}
+/* alinhada ao centro da primeira linha (padding-top + meia entrelinha de 1.35) */
+.spec-edu__item::before { top: calc(12px + .675em - 4px); width: 1px; height: 9px; left: 4px; }
+.spec-edu__item::after { top: calc(12px + .675em); width: 9px; height: 1px; }
+.spec-edu__item:first-child::before { top: calc(2px + .675em - 4px); }
+.spec-edu__item:first-child::after { top: calc(2px + .675em); }
+.spec-edu__name { min-width: 0; line-height: 1.35; }
+.stamp {
+  flex: none;
+  padding: 3px 8px 2px;
+  border: 1px solid rgba(155, 255, 138, .35);
+  border-radius: 2px;
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ok);
+}
+
 /* ---------- 16. Projetos — A: destaques editoriais ---------- */
 .sub-label + .featured { margin-top: clamp(28px, 3vw, 44px); }
 .featured {
@@ -1251,6 +1293,7 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
   color: var(--mist);
 }
 .tag { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; }
+.tag--ok { border-color: rgba(155, 255, 138, .35); color: var(--ok); }
 .event__text, .event__list { margin-top: 14px; color: var(--paper-soft); font-size: .9688rem; }
 .event__list { display: grid; gap: 10px; }
 .event__list li { position: relative; padding-left: 18px; }
