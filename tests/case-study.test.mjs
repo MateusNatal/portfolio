@@ -5,8 +5,9 @@ import { buildCaseHtml } from '../assets/js/case-study.js';
 
 test('buildCaseHtml: campos no idioma pedido e sem blocos vazios', () => {
   const html = buildCaseHtml('analytica', PROJECTS.analytica, 'en', s => s, 'modal');
-  assert.match(html, /Visual identity · Web/);
-  assert.doesNotMatch(html, /case-links|Ferramentas|Tools/); // sem campos vazios
+  assert.match(html, /Visual identity · UI\/UX · Web/);
+  const semExtras = buildCaseHtml('mix-economia', PROJECTS['mix-economia'], 'en', s => s, 'modal');
+  assert.doesNotMatch(semExtras, /case-links|Ferramentas|Tools/); // sem campos vazios
 });
 
 test('buildCaseHtml: escapa o HTML dos dados', () => {
@@ -38,7 +39,7 @@ test('buildCaseHtml: galeria com <picture>, contador e t() nos rótulos', () => 
   assert.equal(slides.length, PROJECTS.analytica.images.length);
   assert.match(html, /<picture><source type="image\/webp" srcset="assets\/img\/portfolio\/analytica-logo-principal-800\.webp 800w, assets\/img\/portfolio\/analytica-logo-principal-1600\.webp 1200w"/);
   assert.match(html, /<img src="assets\/img\/portfolio\/analytica-logo-principal\.jpg"/);
-  assert.match(html, /<span data-gallery-current>01<\/span> \/ 05/);
+  assert.match(html, /<span data-gallery-current>01<\/span> \/ 12/);
   assert.match(html, /«Contexto e objetivo»/);
   assert.match(html, /id="case-title"/);
 });
@@ -55,11 +56,11 @@ test('buildCaseHtml: modo modal x página', () => {
 });
 
 test('buildCaseHtml: projeto anterior / próximo dá a volta na ordem', () => {
-  const first = buildCaseHtml('gabriel-marques', PROJECTS['gabriel-marques'], 'pt', s => s, 'page');
+  const first = buildCaseHtml('marca-mn', PROJECTS['marca-mn'], 'pt', s => s, 'page');
   assert.match(first, /data-case-nav="prev" data-slug="villa-smart-farm" href="portfolio-details\.html\?p=villa-smart-farm"/);
-  assert.match(first, /data-case-nav="next" data-slug="mix-economia"/);
+  assert.match(first, /data-case-nav="next" data-slug="gabriel-marques"/);
   const en = buildCaseHtml('villa-smart-farm', PROJECTS['villa-smart-farm'], 'en', s => s, 'modal');
-  assert.match(en, /data-case-nav="next" data-slug="gabriel-marques"[^]*Gabriel Marques English School/);
+  assert.match(en, /data-case-nav="next" data-slug="marca-mn"[^]*Personal brand mn\./);
   // slug fora da ordem: sem navegação entre projetos
   assert.doesNotMatch(buildCaseHtml('x', PROJECTS.analytica, 'pt', s => s, 'page'), /data-case-nav/);
 });

@@ -4,6 +4,30 @@
  * Não preencha campos com informações que não sejam verdadeiras.
  */
 export const PROJECTS = {
+  "marca-mn": {
+    cats: ["identidade"],
+    title: "Marca pessoal mn.",
+    category: "Identidade visual · Marca pessoal",
+    images: [
+      "assets/img/portfolio/marca-mn-01.jpg",
+      "assets/img/portfolio/marca-mn-02.jpg",
+      "assets/img/portfolio/marca-mn-03.jpg",
+      "assets/img/portfolio/marca-mn-04.jpg",
+      "assets/img/portfolio/marca-mn-05.jpg",
+      "assets/img/portfolio/marca-mn-06.jpg",
+      "assets/img/portfolio/marca-mn-07.jpg",
+      "assets/img/portfolio/marca-mn-08.jpg",
+      "assets/img/portfolio/marca-mn-09.jpg"
+    ],
+    description: "Identidade visual da minha marca pessoal. A assinatura “mn.” usa as letras minúsculas com um pequeno bloco ciano: um desenho compacto, que funciona em avatar, favicon e espaços reduzidos. O manual reúne posicionamento, atributos (precisa, contemporânea, experimental e confiável), grade de construção, versões para fundo escuro e claro, a paleta Tinta, Papel e as cores de registro, a tipografia Geist, Geist Mono e Instrument Serif, a retícula e as marcas de registro como linguagem gráfica, regras de uso e mockups.",
+    role: "Criação do conceito, da assinatura e do manual de identidade visual: grade de construção, paleta, tipografia, linguagem gráfica, regras de aplicação e mockups.",
+    en: {
+      title: "Personal brand mn.",
+      category: "Visual identity · Personal brand",
+      description: "Visual identity for my personal brand. The “mn.” signature uses the lowercase letters with a small cyan block: a compact mark that works as an avatar, favicon and in small spaces. The manual covers positioning, attributes (precise, contemporary, experimental and reliable), the construction grid, versions for dark and light backgrounds, the Ink, Paper and registration-color palette, the Geist, Geist Mono and Instrument Serif typefaces, halftone and registration marks as graphic language, usage rules and mockups.",
+      role: "Concept, signature and visual identity manual: construction grid, palette, typography, graphic language, usage rules and mockups."
+    }
+  },
   "gabriel-marques": {
     cats: ["identidade","web"],
     title: "Gabriel Marques Escola de Inglês",
@@ -53,20 +77,55 @@ export const PROJECTS = {
   "analytica": {
     cats: ["identidade","web"],
     title: "Analytica",
-    category: "Identidade visual · Web",
+    category: "Identidade visual · UI/UX · Web",
     images: [
       "assets/img/portfolio/analytica-logo-principal.jpg",
+      "assets/img/portfolio/analytica-site-01-visao-geral.jpg",
+      "assets/img/portfolio/analytica-site-02-inicio-vazio.jpg",
+      "assets/img/portfolio/analytica-site-03-insights.jpg",
+      "assets/img/portfolio/analytica-site-04-graficos.jpg",
+      "assets/img/portfolio/analytica-site-05-campanhas.jpg",
+      "assets/img/portfolio/analytica-site-06-tema-claro.jpg",
+      "assets/img/portfolio/analytica-site-07-celular.jpg",
       "assets/img/portfolio/analytica-identidade-visual.jpg",
       "assets/img/portfolio/analytica-landing-page.jpg",
       "assets/img/portfolio/analytica-painel-dashboard.jpg",
       "assets/img/portfolio/analytica-painel-2.jpg"
     ],
-    description: "Identidade visual, landing page e painéis de dashboard para a plataforma de análise de dados Analytica. A identidade usa logotipo, paleta de cores e tipografia aplicados em papelaria, uniformes e peças digitais.",
-    role: "Identidade visual (logotipo, paleta de cores e tipografia), landing page e painéis de dashboard.",
+    description: "Projeto acadêmico, de extensão e de portfólio que ajuda pequenos empreendedores a entender as campanhas de marketing digital. A pessoa importa o relatório CSV do Meta Ads, do Google Ads ou do TikTok Ads e recebe indicadores explicados em linguagem simples, gráficos, observações automáticas e, com login, uma análise feita por IA. O projeto reúne a identidade visual (logotipo, paleta de cores e tipografia), as telas de conceito e o produto publicado, com tema escuro e claro e layout para desktop, tablet e celular.",
+    role: "Identidade visual, design da interface (UI/UX) e desenvolvimento do produto em React, TypeScript e Vite, com Supabase, Vercel Functions e a Gemini API.",
+    tools: ["React", "TypeScript", "Vite", "Supabase", "Vercel", "Gemini API", "Recharts"],
+    links: [
+      { label: "projeto-analytica.vercel.app", url: "https://projeto-analytica.vercel.app" },
+      { label: "GitHub", url: "https://github.com/MateusNatal/projeto-analytica" }
+    ],
     en: {
-      category: "Visual identity · Web",
-      description: "Visual identity, landing page and dashboards for the data analysis platform Analytica. The identity uses a logo, color palette and typography applied to stationery, uniforms and digital pieces.",
-      role: "Visual identity (logo, color palette and typography), landing page and dashboards."
+      category: "Visual identity · UI/UX · Web",
+      description: "An academic, community-extension and portfolio project that helps small business owners understand their digital marketing campaigns. They import the CSV report from Meta Ads, Google Ads or TikTok Ads and get indicators explained in plain language, charts, automatic observations and, when signed in, an AI analysis. The project brings together the visual identity (logo, color palette and typography), the concept screens and the published product, with dark and light themes and layouts for desktop, tablet and mobile.",
+      role: "Visual identity, interface design (UI/UX) and product development in React, TypeScript and Vite, with Supabase, Vercel Functions and the Gemini API."
+    }
+  },
+  "pixbot": {
+    cats: ["web"],
+    title: "Pixbot",
+    category: "Aplicativo desktop · UI/UX",
+    images: [
+      "assets/img/portfolio/pixbot-01-painel.jpg",
+      "assets/img/portfolio/pixbot-02-rotas.jpg",
+      "assets/img/portfolio/pixbot-03-ciclo-de-caca.jpg",
+      "assets/img/portfolio/pixbot-04-combo-revive.jpg",
+      "assets/img/portfolio/pixbot-05-automacoes.jpg",
+      "assets/img/portfolio/pixbot-06-criaturas.jpg",
+      "assets/img/portfolio/pixbot-07-monitoramento.jpg",
+      "assets/img/portfolio/pixbot-08-temas.jpg"
+    ],
+    description: "Aplicativo desktop de automação para uso pessoal no PokeAlliance, um servidor de jogo online. A interface organiza o que o bot faz em páginas por tarefa: um painel com o estado geral e a lista “O que fazer agora” com o que ainda falta configurar, rotas e waypoints, ciclo de caça, combo e revive, automações do personagem, criaturas, monitoramento e alertas, conexão com o jogo e overlay. Cada recurso tem um ícone de ajuda com a explicação completa, e a aparência pode ser trocada na hora entre vários temas.",
+    role: "Design da interface e da experiência de uso (UI/UX) e desenvolvimento do aplicativo em C# e WPF, com um módulo nativo em C++.",
+    tools: ["C#", "WPF", ".NET 8", "C++"],
+    en: {
+      category: "Desktop app · UI/UX",
+      description: "A desktop automation app for personal use in PokeAlliance, an online game server. The interface organizes what the bot does into task pages: a dashboard with the overall status and a “What to do now” list of what is still missing, routes and waypoints, the hunting cycle, combo and revive, character automations, creatures, monitoring and alerts, game connection and overlay. Every feature has a help icon with the full explanation, and the look can be switched on the fly between several themes.",
+      role: "Interface and user experience design (UI/UX) and development of the app in C# and WPF, with a native C++ module."
     }
   },
   "haras-conceicao": {
@@ -264,7 +323,7 @@ export const PROJECTS = {
 
 export const FEATURED = ["gabriel-marques", "analytica", "haras-conceicao", "placa-obra-floramar", "convite-casamento-lilian", "amendoka-embalagens"];
 
-export const ORDER = ["gabriel-marques","mix-economia","analytica","haras-conceicao","drogaria-areal-placa","placa-obra-floramar","convite-casamento-lilian","cardapios","amendoka-embalagens","copos","trifecta-campanha","villa-smart-farm"];
+export const ORDER = ["marca-mn","gabriel-marques","mix-economia","analytica","pixbot","haras-conceicao","drogaria-areal-placa","placa-obra-floramar","convite-casamento-lilian","cardapios","amendoka-embalagens","copos","trifecta-campanha","villa-smart-farm"];
 
 export const CATEGORIES = [
   { key: "identidade", label: "Identidade" },
@@ -272,7 +331,7 @@ export const CATEGORIES = [
   { key: "placas", label: "Placas" },
   { key: "produtos", label: "Produtos" },
   { key: "embalagens", label: "Embalagens" },
-  { key: "web", label: "Web" }
+  { key: "web", label: "Web e apps" }
 ];
 
 /** Campo do projeto no idioma pedido (usa o texto em inglês, quando existir). */
