@@ -367,14 +367,15 @@ body::after {
 .topbar:focus-within, .menu-open .topbar { transform: none; }
 
 .brand {
-  font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: -.04em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
   color: var(--paper);
-  line-height: 1;
+  --mark-dot: var(--cyan);
 }
-.brand__dot { color: var(--cyan); }
+/* marca oficial "mn." (vetor do Mateus, símbolo #mark-mn no sprite do index.html) */
+.brand__mark { display: block; height: 15px; aspect-ratio: 78.151 / 25.401; width: auto; }
 
 .nav__list { display: flex; gap: clamp(18px, 2.2vw, 32px); }
 .nav__link {
@@ -1802,17 +1803,16 @@ html:not(.js) .footer__clock { display: none; }   /* o relógio é montado por J
 .back-top:hover, .back-top:focus-visible { background: var(--paper); color: var(--ink); }
 .footer__legal { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--mist); max-width: none; }
 .footer-mark {
-  margin: 0 0 -.2em;
-  padding-inline: var(--gutter);
-  font-size: clamp(8rem, 38vw, 44rem);
-  font-weight: 800;
-  line-height: .8;
-  letter-spacing: -.08em;
+  margin: 0;
+  padding: clamp(24px, 4vw, 56px) var(--gutter) 0;
   color: var(--paper);
+  --mark-dot: var(--mist);
   max-width: none;
+  overflow: hidden;
   user-select: none;
 }
-.footer-mark span { color: var(--mist); }
+/* marca oficial em escala monumental; a base encosta no fim da página */
+.footer-mark svg { display: block; width: min(100%, 72vw); height: auto; aspect-ratio: 78.151 / 25.401; }
 
 /* ---------- 23. Estudo de caso: <dialog> em tela cheia, em vidro (case-study.js) ----------
    As classes .case-* do conteúdo também valem para o portfolio-details.html (mode "page"). */

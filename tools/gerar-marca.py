@@ -1,163 +1,112 @@
-"""Gera a marca "mn." (Geist 800, Papel sobre Tinta) em SVG e PNG.
+"""Gera os arquivos da marca "mn." a partir do vetor oficial do Mateus.
 
-Uso: python tools/gerar-marca.py CAMINHO/Geist[wght].ttf [--chrome CAMINHO/chrome.exe]
+Uso: python tools/gerar-marca.py
 
-A fonte é o TTF variável do Geist do repositório oficial do Google Fonts
-(github.com/google/fonts, ofl/geist). Baixe numa pasta temporária fora do repo.
+O desenho vem do PDF vetorial "mn sem fundo.pdf" / "mn com fundo.pdf" (dez/2026),
+convertido para coordenadas SVG (origem no canto superior esquerdo da marca,
+78,151 x 25,401 unidades). Cores do arquivo original: letras brancas, ponto
+quadrado #00DDFF e fundo #06070A.
 
 Saída em assets/img/:
-  favicon.svg            texto convertido em contornos (paths), sem depender de fonte
+  marca-mn.svg           marca sem fundo (letras brancas), para uso geral
+  favicon.svg            ícone quadrado com cantos arredondados
   favicon-32.png         32x32
   apple-touch-icon.png   180x180
   icon-512.png           512x512
-  mn-perfil.png          1080x1080, para foto de perfil (cabe no recorte circular)
+  mn-perfil.png          1080x1080, mesma composição do "mn com fundo.pdf"
 
-Os PNG são desenhados pelo Chrome headless a partir do mesmo SVG (render em
-1024 px ou mais e redução com Pillow/LANCZOS para os tamanhos pequenos).
-Requer fontTools e Pillow.
+Os PNG são rasterizados aqui mesmo (Pillow), com 8x de superamostragem e
+redução LANCZOS. Requer só o Pillow.
 """
-import argparse
 import re
-import subprocess
-import sys
-import tempfile
 from pathlib import Path
 
-from fontTools.pens.boundsPen import BoundsPen
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont
-from fontTools.varLib import instancer
-from PIL import Image
+from PIL import Image, ImageDraw
 
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / "assets/img"
-CHROME_PADRAO = "C:/Program Files/Google/Chrome/Application/chrome.exe"
 
-TINTA = "#06070A"
-PAPEL = "#EEEBE4"
-NEVOA = "#8C909B"
-CIANO = "#00C8FF"
-MAGENTA = "#FF2D96"
-TEXTO = "mn."
-TRACKING = -0.04  # em, igual ao letter-spacing do .brand
+FUNDO = "#06070A"
+LETRAS = "#FFFFFF"
+PONTO = "#00DDFF"
+LARGURA, ALTURA = 78.151, 25.401
 
-
-def enxuga(d):
-    """Arredonda as coordenadas do path para 1 casa (unidades da fonte)."""
-    return re.sub(r"-?\d+\.\d+", lambda m: f"{round(float(m.group()), 1):g}", d)
-
-
-def contornos(caminho_fonte):
-    """Devolve [(nome_glifo, path_svg, x)] em unidades da fonte (y para baixo), largura e bbox."""
-    fonte = TTFont(caminho_fonte)
-    if "fvar" in fonte:
-        fonte = instancer.instantiateVariableFont(fonte, {"wght": 800})
-    upm = fonte["head"].unitsPerEm
-    cmap = fonte.getBestCmap()
-    glifos = fonte.getGlyphSet()
-    hmtx = fonte["hmtx"]
-    pecas, x = [], 0.0
-    bounds = BoundsPen(glifos)
-    for i, ch in enumerate(TEXTO):
-        nome = cmap[ord(ch)]
-        pen = SVGPathPen(glifos)
-        # espelha o eixo y (fonte: y para cima; SVG: y para baixo) e desloca em x
-        glifos[nome].draw(TransformPen(pen, (1, 0, 0, -1, x, 0)))
-        glifos[nome].draw(TransformPen(bounds, (1, 0, 0, -1, x, 0)))
-        pecas.append((nome, enxuga(pen.getCommands())))
-        x += hmtx[nome][0]
-        if i < len(TEXTO) - 1:
-            x += TRACKING * upm
-    return pecas, bounds.bounds, upm  # bounds: (xmin, ymin, xmax, ymax), y para baixo
+# letras "m" e "n" (contornos únicos, sem furos) e o ponto quadrado
+M = ("M9.125 25.401L9.125 9.314L9.125 9.302L9.125 9.291C9.128 9.055 9.158 8.826 9.214 8.607"
+     "C9.529 7.364 10.655 6.444 11.996 6.444C13.553 6.444 14.821 7.685 14.864 9.232"
+     "C14.865 9.259 14.865 9.286 14.865 9.314C14.865 9.341 14.865 9.368 14.864 9.395"
+     "L14.864 14.694L14.864 25.401L23.989 25.401L23.989 9.314L23.989 9.302L23.989 9.291"
+     "C23.992 9.055 24.022 8.826 24.078 8.607L24.078 8.605C24.393 7.363 25.519 6.444 26.859 6.444"
+     "C28.430 6.444 29.706 7.707 29.728 9.273C29.728 9.286 29.728 9.300 29.728 9.314"
+     "C29.728 9.327 29.728 9.341 29.728 9.354L29.728 14.694L29.728 25.401L38.853 25.401"
+     "L38.853 7.455C38.853 3.351 35.525 0.023 31.421 0.023C30.839 0.023 30.272 0.090 29.728 0.216"
+     "C26.474 0.974 24.041 3.870 23.989 7.342C23.929 3.289 20.624 0.023 16.558 0.023"
+     "C15.975 0.023 15.408 0.090 14.864 0.217C11.592 0.979 9.150 3.904 9.125 7.402"
+     "L9.125 7.415L9.125 7.402L7.980 0L0 0L0 25.401Z")
+N = ("M41.945 0L41.945 25.401L51.070 25.401L51.070 9.314L51.070 9.302L51.070 9.291"
+     "C51.073 9.055 51.103 8.826 51.159 8.607L51.159 8.605C51.474 7.363 52.600 6.444 53.940 6.444"
+     "C55.511 6.444 56.787 7.707 56.809 9.273C56.809 9.286 56.809 9.300 56.809 9.314"
+     "C56.809 9.327 56.809 9.341 56.809 9.354L56.809 14.694L56.809 25.401L65.934 25.401"
+     "L65.934 7.455C65.934 3.351 62.606 0.023 58.502 0.023C57.919 0.023 57.353 0.090 56.809 0.216"
+     "C53.555 0.974 51.122 3.870 51.070 7.342C51.070 7.439 51.070 7.298 51.070 7.398L49.925 0Z")
+DOT = "M69.026 16.934L78.151 16.934L78.151 25.401L69.026 25.401Z"
 
 
-def svg_marca(pecas, bbox, tamanho, largura_rel, fundo="full", sombra=True, reticula=False):
-    """SVG quadrado de `tamanho` px com a marca centrada ocupando `largura_rel` da largura."""
-    xmin, ymin, xmax, ymax = bbox
-    w, h = xmax - xmin, ymax - ymin
-    esc = tamanho * largura_rel / w
-    tx = tamanho / 2 - (xmin + w / 2) * esc
-    ty = tamanho / 2 - (ymin + h / 2) * esc
-    partes = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {tamanho} {tamanho}" width="{tamanho}" height="{tamanho}">']
-    if fundo == "full":
-        partes.append(f'<rect width="{tamanho}" height="{tamanho}" fill="{TINTA}"/>')
-    elif fundo == "round":
-        r = tamanho * 0.22
-        partes.append(f'<rect width="{tamanho}" height="{tamanho}" rx="{r:g}" fill="{TINTA}"/>')
-    if reticula:
-        partes.append(campo_reticula(tamanho))
-    g = f'transform="translate({tx:.2f} {ty:.2f}) scale({esc:.5f})"'
-    ponto = next(p for n, p in pecas if n in ("period", "."))
-    letras = "".join(p for n, p in pecas if n not in ("period", "."))
-    if sombra:
-        d = 18  # unidades da fonte (~1,8% do em): fora de registro, discreto
-        partes.append(f'<g {g}><path transform="translate({-d} {-d * .6:g})" fill="{CIANO}" opacity=".85" d="{ponto}"/>'
-                      f'<path transform="translate({d} {d * .6:g})" fill="{MAGENTA}" opacity=".85" d="{ponto}"/></g>')
-    partes.append(f'<g {g} fill="{PAPEL}"><path d="{letras}"/><path d="{ponto}"/></g>')
-    partes.append("</svg>")
-    return "".join(partes)
+def marca_svg(x, y, escala):
+    """Grupo SVG com a marca posicionada (x, y) e escalada."""
+    return (f'<g transform="translate({x:.3f} {y:.3f}) scale({escala:.5f})">'
+            f'<path fill="{LETRAS}" d="{M}{N}"/><path fill="{PONTO}" d="{DOT}"/></g>')
 
 
-def campo_reticula(tamanho):
-    """Retícula sutil: pontos em Névoa que crescem só perto das bordas."""
-    passo = tamanho / 54
-    raio_max = passo * 0.42
-    c = tamanho / 2
-    pontos = []
-    n = int(tamanho / passo) + 1
-    for i in range(n):
-        for j in range(n):
-            x, y = (i + .5) * passo, (j + .5) * passo
-            # distância "quadrada" normalizada (0 no centro, 1 na borda)
-            dist = max(abs(x - c), abs(y - c)) / c
-            t = min(max((dist - 0.62) / 0.38, 0), 1)
-            t = t * t * (3 - 2 * t)
-            r = raio_max * t
-            if r > 0.35:
-                pontos.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}"/>')
-    return f'<g fill="{NEVOA}" opacity=".22">{"".join(pontos)}</g>'
+def poligono(d, passos=16):
+    """Converte um path só com M/L/C/Z numa lista de pontos (curvas achatadas)."""
+    pts, cur = [], (0.0, 0.0)
+    for cmd, args in re.findall(r"([MLCZ])([^MLCZ]*)", d):
+        v = [float(n) for n in args.split()]
+        if cmd in "ML":
+            cur = (v[0], v[1]); pts.append(cur)
+        elif cmd == "C":
+            p0, p1, p2, p3 = cur, (v[0], v[1]), (v[2], v[3]), (v[4], v[5])
+            for i in range(1, passos + 1):
+                t = i / passos; u = 1 - t
+                pts.append((u**3 * p0[0] + 3*u*u*t * p1[0] + 3*u*t*t * p2[0] + t**3 * p3[0],
+                            u**3 * p0[1] + 3*u*u*t * p1[1] + 3*u*t*t * p2[1] + t**3 * p3[1]))
+            cur = p3
+    return pts
 
 
-def render(chrome, svg, tamanho, destino, final=None):
-    with tempfile.TemporaryDirectory() as tmp:
-        html = Path(tmp) / "marca.html"
-        png = Path(tmp) / "marca.png"
-        html.write_text(
-            "<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:transparent}"
-            "svg{display:block}</style>" + svg, encoding="utf-8")
-        subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-                        f"--screenshot={png}", f"--window-size={tamanho},{tamanho}",
-                        "--default-background-color=00000000", "--force-device-scale-factor=1",
-                        html.as_uri()], check=True, capture_output=True)
-        img = Image.open(png).convert("RGBA")
-        if img.size != (tamanho, tamanho):
-            img = img.crop((0, 0, tamanho, tamanho))
-        if final and final != tamanho:
-            img = img.resize((final, final), Image.LANCZOS)
-        img.save(destino, optimize=True)
-        print(f"{destino.relative_to(RAIZ)} {img.size[0]}x{img.size[1]}")
+def png(lado, largura_marca, raio=0, ss=8):
+    """Desenha o ícone quadrado com a marca centralizada (largura relativa ao lado)."""
+    S = lado * ss
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(img)
+    dr.rounded_rectangle((0, 0, S - 1, S - 1), radius=raio * ss, fill=FUNDO)
+    k = largura_marca * S / LARGURA
+    ox, oy = (S - LARGURA * k) / 2, (S - ALTURA * k) / 2
+    for d, cor in ((M, LETRAS), (N, LETRAS), (DOT, PONTO)):
+        dr.polygon([(ox + x * k, oy + y * k) for x, y in poligono(d)], fill=cor)
+    return img.resize((lado, lado), Image.LANCZOS)
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("fonte")
-    ap.add_argument("--chrome", default=CHROME_PADRAO)
-    a = ap.parse_args()
+    (SAIDA / "marca-mn.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LARGURA} {ALTURA}">'
+        f'<path fill="{LETRAS}" d="{M}{N}"/><path fill="{PONTO}" d="{DOT}"/></svg>\n', encoding="utf-8")
 
-    pecas, bbox, _ = contornos(a.fonte)
+    # favicon: marca ocupando 84% da largura para ler bem em 16–32 px
+    k = 64 * .84 / LARGURA
+    (SAIDA / "favicon.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">'
+        f'<rect width="64" height="64" rx="14.08" fill="{FUNDO}"/>'
+        + marca_svg((64 - LARGURA * k) / 2, (64 - ALTURA * k) / 2, k) + "</svg>\n", encoding="utf-8")
 
-    # favicon.svg: contornos, quadrado arredondado, sem sombra (lido a 16–32 px)
-    svg_fav = svg_marca(pecas, bbox, 64, .80, fundo="round", sombra=False)
-    (SAIDA / "favicon.svg").write_text(svg_fav + "\n", encoding="utf-8")
-    print("assets/img/favicon.svg")
-
-    render(a.chrome, svg_marca(pecas, bbox, 1024, .80, fundo="round", sombra=False), 1024,
-           SAIDA / "favicon-32.png", final=32)
-    render(a.chrome, svg_marca(pecas, bbox, 1024, .68), 1024, SAIDA / "apple-touch-icon.png", final=180)
-    render(a.chrome, svg_marca(pecas, bbox, 1024, .68), 1024, SAIDA / "icon-512.png", final=512)
-    render(a.chrome, svg_marca(pecas, bbox, 1080, .56, reticula=True), 1080, SAIDA / "mn-perfil.png")
+    png(32, .84, raio=7).save(SAIDA / "favicon-32.png", optimize=True)
+    png(180, .62).save(SAIDA / "apple-touch-icon.png", optimize=True)
+    png(512, .62).save(SAIDA / "icon-512.png", optimize=True)
+    # perfil: mesma proporção do PDF "com fundo" (marca = 55,14% do lado), cabe no recorte circular
+    png(1080, LARGURA / 141.7323, ss=4).save(SAIDA / "mn-perfil.png", optimize=True)
+    print("ok:", ", ".join(p.name for p in sorted(SAIDA.glob("*")) if p.suffix in (".svg", ".png")))
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
