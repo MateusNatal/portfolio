@@ -2312,3 +2312,9 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   html.resize-ready .service__body { transition: margin .5s var(--e-out), color var(--d-micro), transform .6s var(--e-out); }
 }
+
+/* ---------- Página de detalhes (portfolio-details.html) ---------- */
+.details-main { padding-top: var(--topbar-h); min-height: 70vh; }
+.details-footer { padding-top: 0; }
+.details-footer .footer__legal { border-top: 1px solid var(--line); margin-top: 32px; }
+.topbar a.pill { text-decoration: none; gap: 6px; }
