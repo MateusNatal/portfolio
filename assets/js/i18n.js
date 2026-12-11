@@ -59,7 +59,7 @@
     "Concluído": "Completed",
     "Disponível": "Available",
     "E-mail": "Email",
-    "Acredito que a <em class=\"kw\">tecnologia</em> deve servir à <em class=\"kw\">arte</em> e que o <em class=\"kw\">design</em> deve guiar a <span class=\"nw\"><em class=\"kw\">função</em>.</span> Meu objetivo é criar produtos digitais que sejam <span class=\"nw\"><em class=\"kw\">bonitos</em>,</span> <em class=\"kw\">funcionem bem</em> e ajudem o <em class=\"kw\">crescimento</em> dos projetos dos meus clientes.": "I believe <em class=\"kw\">technology</em> should serve <em class=\"kw\">art</em> and <em class=\"kw\">design</em> should guide <span class=\"nw\"><em class=\"kw\">function</em>.</span> My goal is to create digital products that are <span class=\"nw\"><em class=\"kw\">beautiful</em>,</span> <em class=\"kw\">work well</em> and help my clients' projects <span class=\"nw\"><em class=\"kw\">grow</em>.</span>",
+    "Acredito que a tecnologia deve servir à <em class=\"kw\">arte</em> e que o <em class=\"kw\">design</em> deve guiar a função. Meu objetivo é criar produtos digitais que sejam bonitos, funcionem bem e ajudem o <em class=\"kw\">crescimento</em> dos projetos dos meus clientes.": "I believe technology should serve <em class=\"kw\">art</em> and <em class=\"kw\">design</em> should guide function. My goal is to create digital products that are beautiful, work well and help my clients' projects <em class=\"kw\">grow</em>.",
 
     /* ----- Habilidades ----- */
     "Organizadas por especialidade, com as ferramentas que uso com mais frequência e onde cada grupo aparece nos meus projetos.": "Grouped by specialty, with the tools I use most often and where each group appears in my projects.",

@@ -52,7 +52,9 @@ export function createTextMotion({ gsap, ScrollTrigger, SplitText, reveals }) {
   // mantém as letras soltas, agora sem recorte, e ganha o parallax.
   function settle(t) {
     t.el.classList.add('is-revealed');
-    if (!t.keep) { if (t.split) t.split.revert(); t.split = null; t.el.classList.remove('is-split'); return; }
+    // As letras ficam como terminaram: desfazer o split devolveria o kerning do texto corrido e as letras
+    // "pulariam" alguns pixels no fim da entrada. Na troca de idioma o rebuild() desfaz e remonta.
+    if (!t.keep) return;
     if (!t.split) return;
     t.split.masks.forEach((m) => { m.style.overflow = 'visible'; });
     const chars = t.split.chars;
@@ -144,6 +146,9 @@ export function createTextMotion({ gsap, ScrollTrigger, SplitText, reveals }) {
     onResize: () => {
       for (const t of titles) {
         if (t.split && !t.playing && !t.revealed) { killTitle(t); unsplit(t, null); t.el.classList.remove('is-split'); makeTitle(t); }
+        // já revelado (letras mantidas do fim da entrada): com outra largura as linhas fixas não servem mais;
+        // volta ao texto corrido (durante o redimensionamento a troca não é percebida)
+        else if (t.split && !t.playing && t.revealed && !t.keep) { unsplit(t, null); t.el.classList.remove('is-split'); }
       }
     },
     destroy() {

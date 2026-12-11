@@ -852,32 +852,22 @@ html.intro-pending, html.intro-run { overflow: hidden; }
   text-wrap: balance;
 }
 .manifesto .nw { white-space: nowrap; }
-/* palavras-chave do manifesto: fonte de apoio (serifa itálica) desde o início, para o texto nunca refluir.
-   Ao chegar na leitura (.is-lit, motion-text.js) a palavra assenta, ganha cor e um traço ciano se desenha. */
+/* palavras-chave do manifesto (arte, design, crescimento): fonte de apoio desde o início, para o texto
+   nunca refluir. Ao chegar na leitura (.is-lit, motion-text.js) a palavra se revela da esquerda para a
+   direita, subindo de leve. */
 .manifesto .kw {
-  --kw-line: 100%;
   font-family: var(--f-serif);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -.02em;
-  padding-right: .06em;
-  color: var(--paper);
-  background: linear-gradient(90deg, var(--cyan), #FF2D96) 0 94% / var(--kw-line) .06em no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  padding-right: .04em;
 }
-.js-motion .manifesto .kw { --kw-line: 0%; transition: background-size 1.1s var(--e-out); }
 .js-motion .manifesto .kw .st-word {
-  transform: translateY(.14em) rotate(-4deg) skewX(-8deg);
-  transform-origin: 0 100%;
-  transition: transform 1.1s var(--e-out), color .9s var(--e-out), text-shadow .9s var(--e-out);
+  clip-path: inset(-.2em 100% -.3em -.15em);
+  transform: translateY(.18em);
+  transition: clip-path 1.1s var(--e-out), transform 1.1s var(--e-out);
 }
-.js-motion .manifesto .kw.is-lit { --kw-line: 100%; }
-.js-motion .manifesto .kw.is-lit .st-word {
-  transform: none;
-  color: #BFF2FF;
-  text-shadow: 0 0 28px rgba(0,200,255,.35);
-}
+.js-motion .manifesto .kw.is-lit .st-word { clip-path: inset(-.2em -.2em -.3em -.15em); transform: none; }
 .about-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -2337,15 +2327,8 @@ html.lenis, html.lenis body { height: auto; }
 .ts-vis { display: inline-block; vertical-align: top; max-width: 100%; }
 .ts-vis:not(.is-alt) { font-family: var(--f-sans); font-style: normal; font-weight: var(--ts-w, 700); letter-spacing: var(--ts-ls, -.03em); }
 .ts-vis.is-alt { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
-.ts.is-typing .ts-vis::after {
-  content: "";
-  display: inline-block;
-  width: 2px;
-  height: .78em;
-  margin-left: .06em;
-  vertical-align: -.04em;
-  background: var(--cyan);
-}
+/* o elemento em si nunca troca de fonte (só a camada visual): a altura da linha fica constante no hover */
+.ts.ts { font-family: var(--f-sans) !important; font-style: normal !important; font-weight: var(--ts-w, 700) !important; letter-spacing: var(--ts-ls, -.03em) !important; }
 .index-list .name { --ts-w: 700; --ts-ls: -.045em; }
 .skill__title, .service__title, .menu__text { --ts-w: 800; --ts-ls: -.05em; }
 .social__name { --ts-w: 700; --ts-ls: -.02em; }

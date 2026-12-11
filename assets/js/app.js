@@ -13,6 +13,7 @@ import { initMotion, initResize, motionAvailable, bindHeroOut } from './motion.j
 import { initCursor } from './cursor.js';
 import { initTypeSwap } from './type-swap.js';
 import { initClock } from './clock.js';
+import { initAccordion } from './accordion.js';
 import { initCaseDialog } from './case-study.js';
 import { initProjects } from './projects.js';
 
@@ -93,3 +94,4 @@ if (motion) {
 safe('cursor', initCursor);
 safe('type-swap', () => initTypeSwap(document));
 safe('clock', () => initClock(document));
+safe('accordion', () => initAccordion(document));
