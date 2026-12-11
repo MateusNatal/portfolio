@@ -57,9 +57,9 @@ test('buildCaseHtml: modo modal x página', () => {
 
 test('buildCaseHtml: projeto anterior / próximo dá a volta na ordem', () => {
   const first = buildCaseHtml('marca-mn', PROJECTS['marca-mn'], 'pt', s => s, 'page');
-  assert.match(first, /data-case-nav="prev" data-slug="villa-smart-farm" href="portfolio-details\.html\?p=villa-smart-farm"/);
+  assert.match(first, /data-case-nav="prev" data-slug="trifecta-campanha" href="portfolio-details\.html\?p=trifecta-campanha"/);
   assert.match(first, /data-case-nav="next" data-slug="gabriel-marques"/);
-  const en = buildCaseHtml('villa-smart-farm', PROJECTS['villa-smart-farm'], 'en', s => s, 'modal');
+  const en = buildCaseHtml('trifecta-campanha', PROJECTS['trifecta-campanha'], 'en', s => s, 'modal');
   assert.match(en, /data-case-nav="next" data-slug="marca-mn"[^]*Personal brand mn\./);
   // slug fora da ordem: sem navegação entre projetos
   assert.doesNotMatch(buildCaseHtml('x', PROJECTS.analytica, 'pt', s => s, 'page'), /data-case-nav/);

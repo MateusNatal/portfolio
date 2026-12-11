@@ -39,7 +39,7 @@ export function createTextMotion({ gsap, ScrollTrigger, SplitText, reveals }) {
       .to(el, { '--sweep-l': 1, duration: 0.55, ease: 'power3.inOut' }, 0.32)
       .to(el, { '--sweep-d': 0, duration: 0.4, ease: 'power2.in' }, 0.5)
       .to(t.split.chars, {
-        yPercent: 0, duration: 1.2, ease: 'expo.out',
+        yPercent: 0, duration: 1.2, ease: 'expo.out', force3D: false,
         stagger: { each: STAGGER[kind], from: FROMS[t.i % FROMS.length] },
       }, 0.28);
     t.st = ScrollTrigger.create({
@@ -81,10 +81,18 @@ export function createTextMotion({ gsap, ScrollTrigger, SplitText, reveals }) {
       opacity: 1, ease: 'none', stagger: 0.1,
       scrollTrigger: { trigger: w.el, start: 'top 80%', end: 'bottom 45%', scrub: 0.4 },
     });
+    // palavras-chave acendem quando a leitura chega nelas (e apagam ao voltar)
+    w.kws = Array.from(w.el.querySelectorAll('.kw')).map((kw) => ScrollTrigger.create({
+      trigger: kw, start: 'top 66%',
+      onEnter: () => kw.classList.add('is-lit'),
+      onLeaveBack: () => kw.classList.remove('is-lit'),
+    }));
   }
   function killWords(w) {
     if (w.tween) { w.tween.scrollTrigger?.kill(); w.tween.kill(); }
     w.tween = null;
+    (w.kws || []).forEach((st) => st.kill());
+    w.kws = [];
   }
 
   /** Reverte o split; se `html` vier (troca de idioma), regrava o HTML novo por cima do antigo. */

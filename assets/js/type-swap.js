@@ -87,11 +87,12 @@ function setup(el) {
   const stop = () => {
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
-    el.style.minHeight = '';
     el.classList.remove('is-typing');
   };
-  // Durante a troca a linha não pode encolher (texto quebrado em duas linhas viraria uma).
+  // A altura fica reservada para o maior dos dois estilos (texto quebrado em duas linhas pode virar uma):
+  // assim nada abaixo se move no hover. Medida ao montar e de novo quando a largura muda.
   const lockHeight = () => {
+    el.style.minHeight = '';
     const k = p;
     p = 0; render();
     const hBase = el.getBoundingClientRect().height;
@@ -115,7 +116,6 @@ function setup(el) {
     if (p === end && !raf) { render(); return; }
     if (reducedMotion() || n === 0) { stop(); p = end; render(); return; }
     if (!raf) {
-      lockHeight();
       el.classList.add('is-typing');
       last = performance.now();
       raf = requestAnimationFrame(tick);
@@ -140,12 +140,24 @@ function setup(el) {
   readText();
   p = wantAlt() ? 2 * n : 0;
   render();
+  lockHeight();
+  let lastW = el.getBoundingClientRect().width;
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => {
+    const w = el.getBoundingClientRect().width;
+    if (Math.abs(w - lastW) < 0.5) return;
+    lastW = w;
+    lockHeight();
+  }) : null;
+  if (ro) ro.observe(el);
+  // a fonte serifada pode chegar depois da montagem: mede de novo quando todas carregarem
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (el.isConnected) lockHeight(); });
 
   return {
     el,
-    refresh() { stop(); readText(); p = wantAlt() ? 2 * n : 0; render(); },
+    refresh() { stop(); readText(); p = wantAlt() ? 2 * n : 0; render(); lockHeight(); },
     destroy() {
       stop();
+      if (ro) ro.disconnect();
       host.removeEventListener('pointerenter', onEnter);
       host.removeEventListener('pointerleave', onLeave);
       host.removeEventListener('focusin', onFocusIn);

@@ -319,15 +319,15 @@ export const PROJECTS = {
 
 export const FEATURED = ["marca-mn", "gabriel-marques", "pixbot", "analytica", "copos"];
 
-export const ORDER = ["marca-mn","gabriel-marques","mix-economia","analytica","pixbot","haras-conceicao","drogaria-areal-placa","placa-obra-floramar","convite-casamento-lilian","cardapios","amendoka-embalagens","copos","trifecta-campanha","villa-smart-farm"];
+export const ORDER = ["marca-mn","gabriel-marques","analytica","mix-economia","haras-conceicao","convite-casamento-lilian","cardapios","villa-smart-farm","pixbot","drogaria-areal-placa","placa-obra-floramar","copos","amendoka-embalagens","trifecta-campanha"];
 
 export const CATEGORIES = [
   { key: "identidade", label: "Identidade" },
   { key: "impressos", label: "Impressos" },
+  { key: "web", label: "Web e apps" },
   { key: "placas", label: "Placas" },
   { key: "produtos", label: "Produtos" },
-  { key: "embalagens", label: "Embalagens" },
-  { key: "web", label: "Web e apps" }
+  { key: "embalagens", label: "Embalagens" }
 ];
 
 /** Campo do projeto no idioma pedido (usa o texto em inglês, quando existir). */

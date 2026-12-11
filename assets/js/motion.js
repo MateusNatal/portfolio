@@ -154,8 +154,9 @@ function revealBlocks(gsap, ScrollTrigger) {
     const now = performance.now();
     n = now - at < 120 ? Math.min(n + 1, 6) : 0;
     at = now;
+    // force3D: false — sem camada 3D durante a subida, o texto não é redesenhado (nem "pula") no fim
     gsap.to(el, {
-      y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', delay: n * 0.09,
+      y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', delay: n * 0.09, force3D: false,
       onComplete() { el.classList.add('is-revealed'); gsap.set(el, { clearProps: 'transform,opacity' }); },
     });
   };

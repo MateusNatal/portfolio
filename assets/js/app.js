@@ -12,6 +12,7 @@ import { runIntro, introSeen, playEntrance } from './intro.js';
 import { initMotion, initResize, motionAvailable, bindHeroOut } from './motion.js';
 import { initCursor } from './cursor.js';
 import { initTypeSwap } from './type-swap.js';
+import { initClock } from './clock.js';
 import { initCaseDialog } from './case-study.js';
 import { initProjects } from './projects.js';
 
@@ -91,3 +92,4 @@ if (motion) {
 
 safe('cursor', initCursor);
 safe('type-swap', () => initTypeSwap(document));
+safe('clock', () => initClock(document));
