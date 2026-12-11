@@ -19,12 +19,12 @@ export const PROJECTS = {
       "assets/img/portfolio/marca-mn-08.jpg",
       "assets/img/portfolio/marca-mn-09.jpg"
     ],
-    description: "Identidade visual da minha marca pessoal. A assinatura “mn.” usa as letras minúsculas com um pequeno bloco ciano: um desenho compacto, que funciona em avatar, favicon e espaços reduzidos. O manual reúne posicionamento, atributos (precisa, contemporânea, experimental e confiável), grade de construção, versões para fundo escuro e claro, a paleta Tinta, Papel e as cores de registro, a tipografia Geist, Geist Mono e Instrument Serif, a retícula e as marcas de registro como linguagem gráfica, regras de uso e mockups.",
+    description: "“mn.” são as minhas iniciais, Mateus Natal. Criei a marca para representar quem eu sou como profissional: alguém que une o rigor do design gráfico à experimentação digital, com clareza e proximidade. A assinatura usa as letras minúsculas com um pequeno bloco ciano, um desenho compacto e direto que funciona em avatar, favicon e espaços reduzidos. O manual reúne posicionamento, atributos (precisa, contemporânea, experimental e confiável), grade de construção, versões para fundo escuro e claro, a paleta Tinta, Papel e as cores de registro, a tipografia Geist, Geist Mono e Instrument Serif, a retícula e as marcas de registro como linguagem gráfica, regras de uso e mockups.",
     role: "Criação do conceito, da assinatura e do manual de identidade visual: grade de construção, paleta, tipografia, linguagem gráfica, regras de aplicação e mockups.",
     en: {
       title: "Personal brand mn.",
       category: "Visual identity · Personal brand",
-      description: "Visual identity for my personal brand. The “mn.” signature uses the lowercase letters with a small cyan block: a compact mark that works as an avatar, favicon and in small spaces. The manual covers positioning, attributes (precise, contemporary, experimental and reliable), the construction grid, versions for dark and light backgrounds, the Ink, Paper and registration-color palette, the Geist, Geist Mono and Instrument Serif typefaces, halftone and registration marks as graphic language, usage rules and mockups.",
+      description: "“mn.” are my initials, Mateus Natal. I created the brand to represent who I am as a professional: someone who combines the rigor of graphic design with digital experimentation, with clarity and approachability. The signature uses the lowercase letters with a small cyan block, a compact, direct mark that works as an avatar, favicon and in small spaces. The manual covers positioning, attributes (precise, contemporary, experimental and reliable), the construction grid, versions for dark and light backgrounds, the Ink, Paper and registration-color palette, the Geist, Geist Mono and Instrument Serif typefaces, halftone and registration marks as graphic language, usage rules and mockups.",
       role: "Concept, signature and visual identity manual: construction grid, palette, typography, graphic language, usage rules and mockups."
     }
   },
@@ -86,13 +86,9 @@ export const PROJECTS = {
       "assets/img/portfolio/analytica-site-04-graficos.jpg",
       "assets/img/portfolio/analytica-site-05-campanhas.jpg",
       "assets/img/portfolio/analytica-site-06-tema-claro.jpg",
-      "assets/img/portfolio/analytica-site-07-celular.jpg",
-      "assets/img/portfolio/analytica-identidade-visual.jpg",
-      "assets/img/portfolio/analytica-landing-page.jpg",
-      "assets/img/portfolio/analytica-painel-dashboard.jpg",
-      "assets/img/portfolio/analytica-painel-2.jpg"
+      "assets/img/portfolio/analytica-site-07-celular.jpg"
     ],
-    description: "Projeto acadêmico, de extensão e de portfólio que ajuda pequenos empreendedores a entender as campanhas de marketing digital. A pessoa importa o relatório CSV do Meta Ads, do Google Ads ou do TikTok Ads e recebe indicadores explicados em linguagem simples, gráficos, observações automáticas e, com login, uma análise feita por IA. O projeto reúne a identidade visual (logotipo, paleta de cores e tipografia), as telas de conceito e o produto publicado, com tema escuro e claro e layout para desktop, tablet e celular.",
+    description: "Projeto acadêmico, de extensão e de portfólio que ajuda pequenos empreendedores a entender as campanhas de marketing digital. A pessoa importa o relatório CSV do Meta Ads, do Google Ads ou do TikTok Ads e recebe indicadores explicados em linguagem simples, gráficos, observações automáticas e, com login, uma análise feita por IA. O projeto reúne a identidade visual (logotipo, paleta de cores e tipografia) e o produto publicado, com tema escuro e claro e layout para desktop, tablet e celular.",
     role: "Identidade visual, design da interface (UI/UX) e desenvolvimento do produto em React, TypeScript e Vite, com Supabase, Vercel Functions e a Gemini API.",
     tools: ["React", "TypeScript", "Vite", "Supabase", "Vercel", "Gemini API", "Recharts"],
     links: [
@@ -101,7 +97,7 @@ export const PROJECTS = {
     ],
     en: {
       category: "Visual identity · UI/UX · Web",
-      description: "An academic, community-extension and portfolio project that helps small business owners understand their digital marketing campaigns. They import the CSV report from Meta Ads, Google Ads or TikTok Ads and get indicators explained in plain language, charts, automatic observations and, when signed in, an AI analysis. The project brings together the visual identity (logo, color palette and typography), the concept screens and the published product, with dark and light themes and layouts for desktop, tablet and mobile.",
+      description: "An academic, community-extension and portfolio project that helps small business owners understand their digital marketing campaigns. They import the CSV report from Meta Ads, Google Ads or TikTok Ads and get indicators explained in plain language, charts, automatic observations and, when signed in, an AI analysis. The project brings together the visual identity (logo, color palette and typography) and the published product, with dark and light themes and layouts for desktop, tablet and mobile.",
       role: "Visual identity, interface design (UI/UX) and product development in React, TypeScript and Vite, with Supabase, Vercel Functions and the Gemini API."
     }
   },
@@ -273,12 +269,12 @@ export const PROJECTS = {
       "assets/img/portfolio/vigora-copo-mockup.jpg",
       "assets/img/portfolio/vigora-copo-arte.jpg"
     ],
-    description: "Copos e lanyards personalizados para marcas, eventos e campanhas: Biri Drink, Cruzeiro, Palmeiras, Atlético, Wesley Gonzaga, Uma noite de Fluor, 4Play, Tardezinha e Vigora Telecom. Cada peça aparece em mockup e na arte final.",
+    description: "Copos e lanyards personalizados para marcas, eventos e campanhas: Biri Drink, Cruzeiro, Palmeiras, Atlético, Wesley Gonzaga, Uma noite de Fluor, 4Play, Tardezinha e Vigora Telecom. Cada peça aparece em mockup e na arte final. Além do mockup padrão disponível, alguns clientes pediam uma arte rápida de mockup personalizado; nesses casos, usei inteligência artificial para entregar um resultado rápido e de baixo custo.",
     role: "Criação das artes e dos mockups dos copos e lanyards de cada marca, evento e campanha listados.",
     en: {
       title: "Custom cups",
       category: "Products",
-      description: "Custom cups and lanyards for brands, events and campaigns: Biri Drink, Cruzeiro, Palmeiras, Atlético, Wesley Gonzaga, Uma noite de Fluor, 4Play, Tardezinha and Vigora Telecom. Each piece appears as a mockup and as final art.",
+      description: "Custom cups and lanyards for brands, events and campaigns: Biri Drink, Cruzeiro, Palmeiras, Atlético, Wesley Gonzaga, Uma noite de Fluor, 4Play, Tardezinha and Vigora Telecom. Each piece appears as a mockup and as final art. Besides the standard mockup available, some clients asked for a quick custom mockup; in those cases I used artificial intelligence to deliver a fast, low-cost result.",
       role: "Creation of the artwork and mockups of the cups and lanyards for each listed brand, event and campaign."
     }
   },
@@ -293,12 +289,12 @@ export const PROJECTS = {
       "assets/img/portfolio/trifecta-variante-b.jpg",
       "assets/img/portfolio/trifecta-variante-c.jpg"
     ],
-    description: "Peça de campanha para refeições prontas, com embalagens em destaque, chamada principal em tipografia forte e cores laranja e azul. Cinco variações do mesmo layout.",
-    role: "Criação do layout da campanha e de suas cinco variações de formato e composição.",
+    description: "Teste profissional para uma vaga em que as peças são feitas somente com artes de inteligência artificial. O desafio foi chegar, com os prompts certos, a embalagens de refeições prontas com resultado satisfatório e consistente, numa campanha com chamada principal em tipografia forte e cores laranja e azul. Cinco variações do mesmo layout.",
+    role: "Escrita e refinamento dos prompts para gerar as embalagens com IA e criação do layout da campanha e de suas cinco variações de formato e composição.",
     en: {
       category: "Packaging",
-      description: "Campaign piece for ready-to-eat meals, with packaging in the spotlight, a headline in strong typography and orange and blue colors. Five variations of the same layout.",
-      role: "Creation of the campaign layout and its five format and composition variations."
+      description: "A professional test for a position where every piece is made only with artificial intelligence art. The challenge was to reach, with the right prompts, ready-to-eat meal packaging with a satisfying, consistent result, in a campaign with a headline in strong typography and orange and blue colors. Five variations of the same layout.",
+      role: "Writing and refining the prompts to generate the packaging with AI, and creating the campaign layout and its five format and composition variations."
     }
   },
   "villa-smart-farm": {
@@ -321,7 +317,7 @@ export const PROJECTS = {
   }
 };
 
-export const FEATURED = ["gabriel-marques", "analytica", "haras-conceicao", "placa-obra-floramar", "convite-casamento-lilian", "amendoka-embalagens"];
+export const FEATURED = ["marca-mn", "gabriel-marques", "pixbot", "analytica", "copos"];
 
 export const ORDER = ["marca-mn","gabriel-marques","mix-economia","analytica","pixbot","haras-conceicao","drogaria-areal-placa","placa-obra-floramar","convite-casamento-lilian","cardapios","amendoka-embalagens","copos","trifecta-campanha","villa-smart-farm"];
 

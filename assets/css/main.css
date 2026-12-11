@@ -957,12 +957,11 @@ html.intro-pending, html.intro-run { overflow: hidden; }
   row-gap: clamp(44px, 5vw, 88px);
   align-items: start;
 }
-.feature--1 { grid-column: 1 / 8; grid-row: 1; }
-.feature--2 { grid-column: 8 / -1; grid-row: 1; margin-top: var(--step); }
-.feature--3 { grid-column: 1 / 6; grid-row: 2; margin-top: var(--step); }
-.feature--4 { grid-column: 6 / -1; grid-row: 2; }
-.feature--5 { grid-column: 1 / 8; grid-row: 3; }
-.feature--6 { grid-column: 8 / -1; grid-row: 3; margin-top: var(--step); }
+.featured { row-gap: clamp(28px, 3vw, 48px); align-items: stretch; perspective: 1400px; }
+/* grade regular: dois destaques grandes em cima, três iguais embaixo */
+.feature { grid-column: span 4; display: flex; }
+.feature--1, .feature--2 { grid-column: span 6; }
+.feature .feature__link { flex: 1; }
 
 /* marcas de corte nos cantos dos blocos principais (destaques e painel do índice) */
 .crop-corner { position: absolute; z-index: 1; width: 22px; height: 22px; pointer-events: none; opacity: .5; }
@@ -1017,8 +1016,21 @@ html.intro-pending, html.intro-run { overflow: hidden; }
   background: var(--graphite);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
 }
-.feature--3 .feature__media, .feature--6 .feature__media { aspect-ratio: 1 / 1; }
-.feature--2 .feature__media { aspect-ratio: 5 / 4; }
+.feature:not(.feature--1):not(.feature--2) .feature__media { aspect-ratio: 4 / 3; }
+/* brilho que segue o cursor (featured.js define --gx/--gy) */
+.feature__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.12), rgba(0,200,255,.05) 38%, transparent 62%);
+  opacity: var(--glow, 0); /* brilho decorativo, não esconde conteúdo */
+  transition: opacity .5s var(--e-out);
+  pointer-events: none;
+}
+.feature__link:hover { --glow: 1; }
+.feature__link { transform-style: preserve-3d; will-change: transform; }
 /* a imagem sobra 6% acima e abaixo: espaço para o parallax da Task 8 */
 .feature__img { position: absolute; inset: -6% 0; display: block; }
 .feature__img img {
@@ -1397,11 +1409,9 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
 /* ≤ 1024: destaques em 2 colunas (largos ocupam as duas), índice com colunas mais estreitas */
 @media (max-width: 1024px) {
   .featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .feature--1, .feature--4 { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
-  .feature--2, .feature--3, .feature--5, .feature--6 { grid-column: auto; grid-row: auto; margin-top: 0; }
-  .feature--3, .feature--6 { margin-top: var(--step); }
-  .feature--5 .feature__media { aspect-ratio: 1 / 1; }
-  .feature--3 .feature__media { aspect-ratio: 1 / 1; }
+  .feature, .feature--1, .feature--2 { grid-column: auto; }
+  .feature--5 { grid-column: 1 / -1; }
+  .feature--5 .feature__media { aspect-ratio: 16 / 9 !important; }
 }
 @media (max-width: 1024px) and (hover: hover) and (pointer: fine) {
   .index-list a, .index-cols { grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 11rem) 1.5rem; }
@@ -1411,8 +1421,8 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
 @media (max-width: 600px) {
   .projects { --card-r: 18px; }
   .featured { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
-  .feature--1, .feature--2, .feature--3, .feature--4, .feature--5, .feature--6 { grid-column: 1; grid-row: auto; margin-top: 0; }
-  .feature .feature__media { aspect-ratio: 4 / 3; }
+  .feature, .feature--1, .feature--2, .feature--5 { grid-column: 1; }
+  .feature .feature__media, .feature--5 .feature__media { aspect-ratio: 4 / 3 !important; }
   .feature__link { padding: 6px; }
   .feature__meta { padding: 12px 10px; column-gap: 12px; margin-top: 6px; }
   .feature__num { min-width: 34px; height: 34px; }
@@ -1976,8 +1986,30 @@ html.case-open { overflow: hidden; }
   cursor: pointer;
 }
 .case-slide.is-current { opacity: 1; transform: none; cursor: default; }
+.case-slide { position: relative; isolation: isolate; }
 .case-slide picture, .case-slide img { width: 100%; height: 100%; }
+.case-slide picture { position: relative; z-index: 1; }
 .case-slide img { object-fit: contain; }
+/* fundo em vidro: a própria imagem cobrindo a moldura, desfocada e escurecida */
+.case-slide__bg {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  width: 124% !important;
+  height: 124% !important;
+  object-fit: cover !important;
+  filter: blur(38px) saturate(1.25) brightness(.62);
+  pointer-events: none;
+}
+.case-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,0) 55%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  pointer-events: none;
+}
 .case-gallery.is-single .case-track { padding-inline: 0; }
 .case-gallery.is-single .case-slide { flex-basis: 100%; }
 .case-gallery-bar {

@@ -55,7 +55,9 @@ function galleryHtml(project, lang, t) {
   const title = field(project, 'title', lang);
   const slides = project.images.map((src, i) => {
     const alt = title + (lang === 'en' ? ': image ' + (i + 1) + ' of ' + total : ': imagem ' + (i + 1) + ' de ' + total);
+    // fundo: a mesma imagem ampliada e desfocada (vidro), para não sobrar vazio quando a proporção não bate
     return '<figure class="case-slide" data-slide="' + i + '">' +
+      '<img class="case-slide__bg" src="' + escapeHtml(src.replace(/\.(jpe?g|png)$/i, '')) + '-800.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
       pictureHtml(src, alt, { sizes: '(max-width: 600px) 92vw, 78vw', eager: i === 0 }) +
       '</figure>';
   }).join('');

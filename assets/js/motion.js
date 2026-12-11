@@ -7,6 +7,7 @@
  * .js-motion quando window.gsap existe.
  */
 import { finePointer, reducedMotion, onReducedMotionChange } from './lib/env.js';
+import { featuredMotion } from './featured-motion.js';
 import { heroScrollOut } from './hero.js';
 import { createTextMotion } from './motion-text.js';
 
@@ -56,6 +57,7 @@ export function initMotion({ late = false } = {}) {
     }));
     if (reveals) off.push(revealBlocks(gsap, ScrollTrigger));
     halftones(gsap, reveals);
+    off.push(featuredMotion(gsap, ScrollTrigger, reveals));
     parallax(gsap);
     timeline(gsap);
     off.push(marquee(gsap, ScrollTrigger));
