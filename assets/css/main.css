@@ -2014,6 +2014,8 @@ html.case-open { overflow: hidden; }
   z-index: 0;
   width: 124% !important;
   height: 124% !important;
+  max-width: none;   /* a regra global img { max-width: 100% } cortava o lado direito */
+  max-height: none;
   object-fit: cover !important;
   filter: blur(38px) saturate(1.25) brightness(.62);
   pointer-events: none;
@@ -2327,6 +2329,16 @@ html.lenis, html.lenis body { height: auto; }
 .ts-vis { display: inline-block; vertical-align: top; max-width: 100%; }
 .ts-vis:not(.is-alt) { font-family: var(--f-sans); font-style: normal; font-weight: var(--ts-w, 700); letter-spacing: var(--ts-ls, -.03em); }
 .ts-vis.is-alt { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+/* cursor ciano da digitação: só depois do texto (nunca sozinho no começo da linha vazia) */
+.ts.is-typing .ts-vis:not(.is-empty)::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: .78em;
+  margin-left: .06em;
+  vertical-align: -.04em;
+  background: var(--cyan);
+}
 /* o elemento em si nunca troca de fonte (só a camada visual): a altura da linha fica constante no hover */
 .ts.ts { font-family: var(--f-sans) !important; font-style: normal !important; font-weight: var(--ts-w, 700) !important; letter-spacing: var(--ts-ls, -.03em) !important; }
 .index-list .name { --ts-w: 700; --ts-ls: -.045em; }

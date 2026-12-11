@@ -82,6 +82,7 @@ function setup(el) {
   const render = () => {
     const k = Math.round(p);
     vis.textContent = frames[k] || EMPTY;
+    vis.classList.toggle('is-empty', !frames[k]);
     vis.classList.toggle('is-alt', k > n || (n === 0 && p > 0));
   };
   const stop = () => {
