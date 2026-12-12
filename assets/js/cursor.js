@@ -22,6 +22,10 @@ export function initCursor() {
   dot.appendChild(document.createElement('i'));
   document.body.append(ring, dot);   // anel antes do ponto: o CSS usa .cur-ring.big + .cur-dot
   root.classList.add('has-cursor');
+  // <dialog> aberto (camada superior, por cima do nosso cursor): marca o <html> para o nativo voltar
+  const syncDialog = () => root.classList.toggle('dialog-open', !!document.querySelector('dialog[open]'));
+  new MutationObserver(syncDialog).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
+  syncDialog();
 
   let x = -100, y = -100, rx = x, ry = y, raf = 0, last = 0, seen = false, hot = null;
   const place = (el, px, py) => { el.style.transform = `translate3d(${px}px, ${py}px, 0)`; };
@@ -56,7 +60,7 @@ export function initCursor() {
     if (!seen) { seen = true; rx = x; ry = y; place(ring, rx, ry); }
     place(dot, x, y);
     if (reducedMotion()) { rx = x; ry = y; place(ring, rx, ry); }   // sem atraso com movimento reduzido
-    show(!document.querySelector('dialog[open]'));   // o <dialog> fica na camada superior, por cima do cursor
+    show(!root.classList.contains('dialog-open'));   // o <dialog> fica na camada superior, por cima do cursor
     if (!reducedMotion()) wake();
   }, { passive: true });
   document.addEventListener('pointerover', (e) => {

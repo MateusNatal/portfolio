@@ -106,6 +106,7 @@ export const PROJECTS = {
     title: "Pixbot",
     category: "Aplicativo desktop · UI/UX",
     images: [
+      "assets/img/portfolio/pixbot-00-capa.jpg",
       "assets/img/portfolio/pixbot-01-painel.jpg",
       "assets/img/portfolio/pixbot-02-rotas.jpg",
       "assets/img/portfolio/pixbot-03-ciclo-de-caca.jpg",
