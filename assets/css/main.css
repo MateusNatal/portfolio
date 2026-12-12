@@ -772,19 +772,29 @@ html.has-cursor:not(.dialog-open) * { cursor: none !important; }
   animation: sheen 7s linear infinite;
 }
 @keyframes sheen { to { background-position: -300% 0; } }
-/* com JS (hero-light.js): a luz flutua dentro da letra e vai atrás do cursor; --li (0–1) acende o núcleo */
-.hero-name em.is-light {
-  animation: none;
-  background:
-    radial-gradient(.4em .4em at var(--lx, 50%) var(--ly, 50%),
-      color-mix(in srgb, #fff calc(var(--li, .3) * 90%), var(--cyan)) 0%,
-      var(--cyan) 26%,
-      color-mix(in srgb, var(--magenta) 85%, var(--cyan)) 52%,
-      color-mix(in srgb, var(--magenta) 30%, var(--paper)) 74%,
-      var(--paper) 100%) no-repeat,
-    var(--paper);
-  -webkit-background-clip: text;
-  background-clip: text;
+/* com JS (hero-outline.js): o contorno do N se desenha em ciano, a letra se preenche e o ciclo recomeça */
+.hero-name em.is-drawn { position: relative; animation: none; background: none; color: transparent; }
+.hero-n { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hero-n text {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.02em;
+  fill: var(--paper);
+  fill-opacity: 0;
+  stroke: var(--cyan);
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+  stroke-dasharray: calc(var(--len, 700) * 1px);
+  stroke-dashoffset: calc(var(--len, 700) * 1px);
+  animation: n-draw 7s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+.hero-n__base { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+@keyframes n-draw {
+  0% { stroke-dashoffset: calc(var(--len, 700) * 1px); fill-opacity: 0; stroke-opacity: 1; }
+  40% { stroke-dashoffset: 0; fill-opacity: 0; stroke-opacity: 1; }
+  55%, 85% { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 0; stroke-opacity: 0; }
 }
 
 .scroll-hint {
