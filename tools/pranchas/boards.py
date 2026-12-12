@@ -105,10 +105,12 @@ P = {
         ("convite-casamento-lilian-cartao", "Cartão"), ("convite-casamento-giullia-mockup", "Giullia & Marco Túlio · mockup"),
         ("convite-casamento-giullia-arte", "Giullia & Marco Túlio · convite"), ("convite-casamento-giullia-cartao", "Giullia & Marco Túlio · cartão")]),
     "cardapios": ((220, 90, 40), "Cardápios · restaurantes", "Impressos", [
-        ("cardapio-01-delicias-mockup", "Delícias · mockup"), ("cardapio-02-delicias-arte-2", "Delícias · verso"),
-        ("cardapio-03-delicias-arte", "Delícias · frente"), ("cardapio-04-trinity-mockup", "Trinity · mockup"),
-        ("cardapio-05-trinity-arte-2", "Trinity · verso"), ("cardapio-06-trinity-arte", "Trinity · frente"),
-        ("cardapio-07-toro-mockup", "Toro · mockup"), ("cardapio-08-toro-arte", "Toro · frente"), ("cardapio-09-toro-arte-2", "Toro · verso")]),
+        ("cardapio-01-delicias-mockup", "Delícias · mockup"), ("cardapio-02-delicias-capa", "Delícias · capa"),
+        ("cardapio-03-delicias-arte", "Delícias · cardápio"), ("cardapio-04-trinity-mockup", "Trinity · mockup"),
+        ("cardapio-05-trinity-capa", "Trinity · capa"), ("cardapio-06-trinity-arte", "Trinity · cardápio"),
+        ("cardapio-07-toro-mockup", "Toro · mockup"), ("cardapio-08-toro-arte", "Toro · chopp e espetos"),
+        ("cardapio-09-toro-arte-2", "Toro · burguer artesanal"), ("cardapio-10-eva-mockup", "Lanches da Eva · mockup"),
+        ("cardapio-11-eva-arte", "Lanches da Eva · página 1"), ("cardapio-12-eva-arte-2", "Lanches da Eva · página 2")]),
     "villa-smart-farm": ((90, 170, 70), "Villa Smart Farm", "Impressos", [
         ("villa-farm-folheto-mockup", "Folheto · mockup"), ("villa-farm-folheto", "Folheto"),
         ("villa-farm-instrucoes", "Instruções"), ("villa-farm-logo", "Logotipo")]),

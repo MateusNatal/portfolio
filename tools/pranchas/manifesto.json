@@ -105,75 +105,99 @@
  },
  "cardapio-01-delicias-mockup": {
   "origem": [
-   1200,
-   800
+   1536,
+   1024
   ],
-  "escala2400": 1.325,
-  "escala1600": 0.8833
+  "escala2400": 1.0352,
+  "escala1600": 0.6901
  },
- "cardapio-02-delicias-arte-2": {
+ "cardapio-02-delicias-capa": {
   "origem": [
-   1200,
-   1622
+   1414,
+   2000
   ],
-  "escala2400": 0.6535,
-  "escala1600": 0.4357
+  "escala2400": 0.53,
+  "escala1600": 0.3533
  },
  "cardapio-03-delicias-arte": {
   "origem": [
-   1200,
-   1623
+   1414,
+   2000
   ],
-  "escala2400": 0.6531,
-  "escala1600": 0.4354
+  "escala2400": 0.53,
+  "escala1600": 0.3533
  },
  "cardapio-04-trinity-mockup": {
   "origem": [
-   1200,
-   800
+   1536,
+   1024
   ],
-  "escala2400": 1.325,
-  "escala1600": 0.8833
+  "escala2400": 1.0352,
+  "escala1600": 0.6901
  },
- "cardapio-05-trinity-arte-2": {
+ "cardapio-05-trinity-capa": {
   "origem": [
-   1200,
-   1627
+   1415,
+   2000
   ],
-  "escala2400": 0.6515,
-  "escala1600": 0.4343
+  "escala2400": 0.53,
+  "escala1600": 0.3533
  },
  "cardapio-06-trinity-arte": {
   "origem": [
-   1200,
-   1627
+   1414,
+   2000
   ],
-  "escala2400": 0.6515,
-  "escala1600": 0.4343
+  "escala2400": 0.53,
+  "escala1600": 0.3533
  },
  "cardapio-07-toro-mockup": {
   "origem": [
-   1200,
-   800
+   1536,
+   1024
   ],
-  "escala2400": 1.325,
-  "escala1600": 0.8833
+  "escala2400": 1.0352,
+  "escala1600": 0.6901
  },
  "cardapio-08-toro-arte": {
   "origem": [
-   1200,
-   1627
+   1414,
+   2000
   ],
-  "escala2400": 0.6515,
-  "escala1600": 0.4343
+  "escala2400": 0.53,
+  "escala1600": 0.3533
  },
  "cardapio-09-toro-arte-2": {
   "origem": [
-   1200,
-   1627
+   1414,
+   2000
   ],
-  "escala2400": 0.6515,
-  "escala1600": 0.4343
+  "escala2400": 0.53,
+  "escala1600": 0.3533
+ },
+ "cardapio-10-eva-mockup": {
+  "origem": [
+   1536,
+   1024
+  ],
+  "escala2400": 1.0352,
+  "escala1600": 0.6901
+ },
+ "cardapio-11-eva-arte": {
+  "origem": [
+   1415,
+   2000
+  ],
+  "escala2400": 0.53,
+  "escala1600": 0.3533
+ },
+ "cardapio-12-eva-arte-2": {
+  "origem": [
+   1414,
+   2000
+  ],
+  "escala2400": 0.53,
+  "escala1600": 0.3533
  },
  "convite-casamento-giullia-arte": {
   "origem": [

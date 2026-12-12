@@ -287,22 +287,25 @@ export const PROJECTS = {
     category: "Impressos",
     images: [
       "assets/img/portfolio/cardapio-01-delicias-mockup.jpg",
-      "assets/img/portfolio/cardapio-02-delicias-arte-2.jpg",
+      "assets/img/portfolio/cardapio-02-delicias-capa.jpg",
       "assets/img/portfolio/cardapio-03-delicias-arte.jpg",
       "assets/img/portfolio/cardapio-04-trinity-mockup.jpg",
-      "assets/img/portfolio/cardapio-05-trinity-arte-2.jpg",
+      "assets/img/portfolio/cardapio-05-trinity-capa.jpg",
       "assets/img/portfolio/cardapio-06-trinity-arte.jpg",
       "assets/img/portfolio/cardapio-07-toro-mockup.jpg",
       "assets/img/portfolio/cardapio-08-toro-arte.jpg",
-      "assets/img/portfolio/cardapio-09-toro-arte-2.jpg"
+      "assets/img/portfolio/cardapio-09-toro-arte-2.jpg",
+      "assets/img/portfolio/cardapio-10-eva-mockup.jpg",
+      "assets/img/portfolio/cardapio-11-eva-arte.jpg",
+      "assets/img/portfolio/cardapio-12-eva-arte-2.jpg"
     ],
-    description: "Cardápios para as marcas Delícias (açaí), Trinity Lounge e Toro, apresentados em mockup em bar e na arte final de cada página.",
-    role: "Arte final das páginas de cardápio das marcas Delícias, Trinity Lounge e Toro, com mockups em bar.",
+    description: "Cardápios para Delícias (açaí e burgueria), Trinity Lounge Club, Toro (chopp, espetos e burguer) e Lanches da Eva (salgados e doces), apresentados em mockup e na arte final de cada página.",
+    role: "Arte final das páginas de cardápio de Delícias, Trinity Lounge Club, Toro e Lanches da Eva, com mockups.",
     en: {
       title: "Menus",
       category: "Print",
-      description: "Menus for the brands Delícias (açaí), Trinity Lounge and Toro, shown as mockups in a bar and as the final art of each page.",
-      role: "Final art of the menu pages for the brands Delícias, Trinity Lounge and Toro, with mockups in a bar."
+      description: "Menus for Delícias (açaí and burgers), Trinity Lounge Club, Toro (draft beer, skewers and burgers) and Lanches da Eva (savory snacks and sweets), shown as mockups and as the final art of each page.",
+      role: "Final art of the menu pages for Delícias, Trinity Lounge Club, Toro and Lanches da Eva, with mockups."
     }
   },
   "amendoka-embalagens": {
