@@ -19,11 +19,11 @@ const ARROW_L = '<svg class="case-ico" viewBox="0 0 16 16" aria-hidden="true" fo
 const ARROW_R = '<svg class="case-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>';
 const ARROW_UR = '<svg class="case-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0v-6z"/></svg>';
 
-/** "x.jpg" → <picture> com WebP 800/1600 e o JPG como reserva (padrão da Task 2). */
+/** "x.jpg" → <picture> com WebP 800/1600/2400 (telas de alta densidade) e o JPG como reserva. */
 export function pictureHtml(src, alt, { sizes = '100vw', eager = false, cls = '' } = {}) {
   const base = src.replace(/\.(jpe?g|png)$/i, '');
   return '<picture' + (cls ? ' class="' + cls + '"' : '') + '>' +
-    '<source type="image/webp" srcset="' + escapeHtml(base) + '-800.webp 800w, ' + escapeHtml(base) + '-1600.webp 1200w" sizes="' + sizes + '">' +
+    '<source type="image/webp" srcset="' + escapeHtml(base) + '-800.webp 800w, ' + escapeHtml(base) + '-1600.webp 1600w, ' + escapeHtml(base) + '-2400.webp 2400w" sizes="' + sizes + '">' +
     '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async">' +
     '</picture>';
 }

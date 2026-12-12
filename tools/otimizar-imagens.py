@@ -1,4 +1,4 @@
-"""Gera X-800.webp e X-1600.webp (qualidade 80, sem ampliar) para cada X.jpg.
+"""Gera X-800.webp, X-1600.webp e X-2400.webp (qualidade 88, sem ampliar) para cada X.jpg.
 
 Uso: python tools/otimizar-imagens.py [pasta_ou_arquivo ...]
 Sem argumentos: assets/img/portfolio e assets/img/sobre-foto.jpg.
@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 RAIZ = Path(__file__).resolve().parent.parent
-LARGURAS = (800, 1600)
+LARGURAS = (800, 1600, 2400)
 PADRAO = [RAIZ / "assets/img/portfolio", RAIZ / "assets/img/sobre-foto.jpg"]
 
 
@@ -36,7 +36,7 @@ def processar(src):
                 out = im.resize((alvo, round(h * alvo / w)), Image.LANCZOS)
             else:
                 out = im
-            out.convert("RGB").save(dst, "WEBP", quality=80, method=6)
+            out.convert("RGB").save(dst, "WEBP", quality=88, method=6)
 
 
 def main():

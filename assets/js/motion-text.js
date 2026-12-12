@@ -7,6 +7,11 @@
  * em cada troca: guarda o HTML novo, reverte o split (que devolveria o idioma antigo) e regrava o HTML
  * novo, refazendo o split onde ele ainda é necessário.
  */
+import { typeFrames } from './type-swap.js';
+import { reducedMotion } from './lib/env.js';
+
+// palavras-chave do manifesto: bem mais lento que o hover do índice (24 ms), para ser lido
+const KW_MS_PER_CHAR = 75;
 const STAGGER = { chars: 0.04, words: 0.08, lines: 0.14 };
 // cada título entra num sentido diferente (variação por seção, mesma linguagem)
 const FROMS = ['start', 'center', 'end', 'start', 'edges', 'start'];
@@ -83,18 +88,84 @@ export function createTextMotion({ gsap, ScrollTrigger, SplitText, reveals }) {
       opacity: 1, ease: 'none', stagger: 0.1,
       scrollTrigger: { trigger: w.el, start: 'top 80%', end: 'bottom 45%', scrub: 0.4 },
     });
-    // palavras-chave acendem quando a leitura chega nelas (e apagam ao voltar)
-    w.kws = Array.from(w.el.querySelectorAll('.kw')).map((kw) => ScrollTrigger.create({
-      trigger: kw, start: 'top 66%',
-      onEnter: () => kw.classList.add('is-lit'),
-      onLeaveBack: () => kw.classList.remove('is-lit'),
-    }));
+    // palavras-chave: quando a leitura chega nelas, são apagadas e redigitadas na fonte de apoio
+    // (o mesmo efeito do hover das categorias do índice, mais lento); ao voltar, o inverso
+    w.kws = Array.from(w.el.querySelectorAll('.kw')).map((kw) => {
+      const typer = kwTyper(kw);
+      const st = ScrollTrigger.create({
+        trigger: kw, start: 'top 66%',
+        onEnter: () => typer?.to(true),
+        onLeaveBack: () => typer?.to(false),
+      });
+      if (st.progress > 0 || kw.getBoundingClientRect().top < window.innerHeight * 0.66) typer?.to(true, true);
+      return { st, typer };
+    });
   }
   function killWords(w) {
     if (w.tween) { w.tween.scrollTrigger?.kill(); w.tween.kill(); }
     w.tween = null;
-    (w.kws || []).forEach((st) => st.kill());
+    (w.kws || []).forEach((k) => { k.st.kill(); k.typer?.stop(); });
     w.kws = [];
+  }
+
+  /**
+   * Digitação de uma palavra-chave. Estrutura igual à do type-swap.js (o texto real em .ts-src, só a
+   * camada visual .ts-vis anima). A largura fica reservada para o maior dos dois estilos, assim o
+   * parágrafo nunca reflui durante ou depois da troca. Rolar para cima e para baixo no meio da
+   * digitação só muda o destino: ela continua do ponto em que está.
+   */
+  function kwTyper(kw) {
+    const word = kw.querySelector('.st-word') || kw;
+    const text = word.textContent.replace(/\s+/g, ' ').trim();
+    if (!text) return null;
+    const src = document.createElement('span');
+    src.className = 'sr-only ts-src';
+    src.textContent = text;
+    const vis = document.createElement('span');
+    vis.className = 'ts-vis';
+    vis.setAttribute('aria-hidden', 'true');
+    word.textContent = '';
+    word.append(src, vis);
+    word.classList.add('ts', 'kw-type');
+    const frames = typeFrames(text, text);
+    const n = frames.length >> 1;          // grafemas da palavra
+    let p = 0, target = 0, raf = 0, last = 0;
+    const render = () => {
+      const k = Math.round(p);
+      vis.textContent = frames[k] || '\u200b';
+      vis.classList.toggle('is-empty', !frames[k]);
+      vis.classList.toggle('is-alt', k > n);
+    };
+    // largura reservada: a maior entre a palavra normal e a digitada na fonte de apoio
+    p = 2 * n; render();
+    const wAlt = vis.getBoundingClientRect().width;
+    p = 0; render();
+    const wBase = vis.getBoundingClientRect().width;
+    // a serifa itálica é mais estreita: ganha escala (só visual, transform) até ocupar o espaço da palavra
+    // normal; assim não sobra vão depois dela e o parágrafo não se move
+    const scale = Math.min(1.5, Math.max(1, wBase / (wAlt || wBase)));
+    word.style.setProperty('--kw-s', scale.toFixed(3));
+    word.style.minWidth = Math.ceil(Math.max(wAlt * scale, wBase)) + 'px';
+    const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; word.classList.remove('is-typing'); };
+    const tick = (now) => {
+      const step = (now - last) / KW_MS_PER_CHAR;
+      last = now;
+      p = target > p ? Math.min(target, p + step) : Math.max(target, p - step);
+      render();
+      if (p === target) stop();
+      else raf = requestAnimationFrame(tick);
+    };
+    return {
+      to(on, instant = false) {
+        target = on ? 2 * n : 0;
+        if (instant || reducedMotion()) { stop(); p = target; render(); return; }
+        if (p === target || raf) return;
+        word.classList.add('is-typing');
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      },
+      stop,
+    };
   }
 
   /** Reverte o split; se `html` vier (troca de idioma), regrava o HTML novo por cima do antigo. */
@@ -149,6 +220,11 @@ export function createTextMotion({ gsap, ScrollTrigger, SplitText, reveals }) {
         // já revelado (letras mantidas do fim da entrada): com outra largura as linhas fixas não servem mais;
         // volta ao texto corrido (durante o redimensionamento a troca não é percebida)
         else if (t.split && !t.playing && t.revealed && !t.keep) { unsplit(t, null); t.el.classList.remove('is-split'); }
+      }
+      // manifesto: a largura reservada das palavras-chave depende do tamanho da fonte (vw): refaz
+      for (const w of words) {
+        killWords(w); unsplit(w, null);
+        try { makeWords(w); } catch (err) { console.warn('[motion] manifesto', err); }
       }
     },
     destroy() {

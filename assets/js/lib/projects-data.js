@@ -125,6 +125,81 @@ export const PROJECTS = {
       role: "Interface and user experience design (UI/UX) and development of the app in C# and WPF, with a native C++ module."
     }
   },
+  "roube-um-churrasco": {
+    "cats": [
+      "web"
+    ],
+    "title": "Roube um Churrasco",
+    "category": "Jogo Roblox · Game design · UI",
+    "images": [
+      "assets/img/portfolio/ruc-01-capa.jpg",
+      "assets/img/portfolio/ruc-02-arena.jpg",
+      "assets/img/portfolio/ruc-03-combate.jpg",
+      "assets/img/portfolio/ruc-04-base.jpg",
+      "assets/img/portfolio/ruc-05-menu.jpg",
+      "assets/img/portfolio/ruc-06-loja-armas.jpg",
+      "assets/img/portfolio/ruc-07-upgrades.jpg",
+      "assets/img/portfolio/ruc-08-inventario.jpg",
+      "assets/img/portfolio/ruc-09-album.jpg",
+      "assets/img/portfolio/ruc-10-rebirth.jpg",
+      "assets/img/portfolio/ruc-11-login.jpg",
+      "assets/img/portfolio/ruc-12-guia.jpg",
+      "assets/img/portfolio/ruc-13-monstros.jpg",
+      "assets/img/portfolio/ruc-14-armas.jpg",
+      "assets/img/portfolio/ruc-15-carnes.jpg",
+      "assets/img/portfolio/ruc-16-film-studio.jpg",
+      "assets/img/portfolio/ruc-17-video.jpg"
+    ],
+    "description": "Jogo multiplayer publicado no Roblox, com tema de churrasco e visual cartoon. O jogador enfrenta monstros na arena central, que derrubam carnes; leva as carnes para a própria base, onde elas vão para a churrasqueira e rendem moedas por segundo, e precisa protegê-las, porque os outros jogadores podem invadir a base e roubar. Com as moedas ele compra armas e melhorias, e o Rebirth recomeça a partida em troca de pontos de talento.",
+    "role": "Criação do jogo do conceito à publicação: game design, economia e progressão, direção de arte e da interface, criação e curadoria das imagens e dos modelos 3D, testes e divulgação nas redes. A programação em Luau foi feita com assistência de IA (Claude) a partir das minhas definições.",
+    "solution": "Oito bases ficam em volta da arena, uma para cada jogador. São mais de 20 monstros, cada um com a própria carne, e as carnes têm raridade de 1 a 7 estrelas: três iguais se fundem no caldeirão em uma de raridade maior, e o freezer guarda as que sobram. Há armas com habilidades que evoluem por nível, loja de melhorias, inventário de poções e caixas, álbum de monstros, login diário, missões e uma árvore de talentos do Rebirth. O servidor valida moedas, compras e roubos, e o progresso fica salvo.",
+    "process": [
+      "Definição do conceito, do ciclo de jogo e da economia, registrados num documento de decisões numeradas.",
+      "Criação das miniaturas de monstros, armas e carnes e dos modelos 3D, preparados e animados para o Roblox.",
+      "Interface com padrão visual próprio: painéis, ícones, efeitos de raridade e textos em português, inglês e espanhol.",
+      "Film Studio: um plugin próprio do Roblox Studio que copia os monstros do jogo para um estúdio separado, monta as cenas com personagens e reproduz a ação com tela limpa e câmera livre, para gravar as esquetes.",
+      "Vídeos curtos e esquetes publicados no YouTube, no TikTok e no Instagram para divulgar o jogo."
+    ],
+    "results": "O jogo está publicado no Roblox, com jogadores de verdade, e segue recebendo atualizações. As telas deste estudo foram capturadas da versão atual em desenvolvimento.",
+    "tools": [
+      "Roblox Studio",
+      "Luau",
+      "Film Studio (plugin)"
+    ],
+    "links": [
+      {
+        "label": "Jogar no Roblox",
+        "url": "https://www.roblox.com/pt/games/140449642964572/Roube-um-Churrasco"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@roubeumchurrasco"
+      },
+      {
+        "label": "TikTok",
+        "url": "https://www.tiktok.com/@roubeumchurrasco"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/roubeumchurrasco.blox/"
+      }
+    ],
+    "en": {
+      "title": "Steal a Barbecue (Roube um Churrasco)",
+      "category": "Roblox game · Game design · UI",
+      "description": "A multiplayer game published on Roblox, with a barbecue theme and a cartoon look. Players fight monsters in the central arena, which drop meat; they carry the meat to their own base, where it goes on the grill and earns coins per second, and they have to protect it, because other players can raid the base and steal it. Coins buy weapons and upgrades, and Rebirth restarts the run in exchange for talent points.",
+      "role": "Creating the game from concept to launch: game design, economy and progression, art and interface direction, creating and curating the images and 3D models, testing and promotion on social media. The Luau code was written with AI assistance (Claude) based on my specifications.",
+      "solution": "Eight bases surround the arena, one per player. There are more than 20 monsters, each with its own meat, and meats have a rarity of 1 to 7 stars: three identical ones fuse in the cauldron into a higher rarity, and the freezer stores the rest. There are weapons with abilities that level up, an upgrade shop, an inventory of potions and crates, a monster album, daily login, missions and a Rebirth talent tree. The server validates coins, purchases and steals, and progress is saved.",
+      "process": [
+        "Defining the concept, the game loop and the economy, recorded in a document of numbered decisions.",
+        "Creating the monster, weapon and meat thumbnails and the 3D models, prepared and animated for Roblox.",
+        "An interface with its own visual style: panels, icons, rarity effects and text in Portuguese, English and Spanish.",
+        "Film Studio: my own Roblox Studio plugin that copies the game's monsters into a separate studio, builds scenes with characters and plays the action back with a clean screen and a free camera, to record the sketches.",
+        "Short videos and sketches published on YouTube, TikTok and Instagram to promote the game."
+      ],
+      "results": "The game is published on Roblox, with real players, and keeps getting updates. The screens in this case study were captured from the current version in development."
+    }
+  },
   "haras-conceicao": {
     cats: ["identidade","produtos"],
     title: "Haras Conceição",
@@ -318,14 +393,14 @@ export const PROJECTS = {
   }
 };
 
-export const FEATURED = ["marca-mn", "gabriel-marques", "pixbot", "analytica", "copos"];
+export const FEATURED = ["marca-mn", "roube-um-churrasco", "gabriel-marques", "pixbot", "analytica", "copos"];
 
-export const ORDER = ["marca-mn","gabriel-marques","analytica","mix-economia","haras-conceicao","convite-casamento-lilian","cardapios","villa-smart-farm","pixbot","drogaria-areal-placa","placa-obra-floramar","copos","amendoka-embalagens","trifecta-campanha"];
+export const ORDER = ["marca-mn","gabriel-marques","analytica","mix-economia","haras-conceicao","pixbot","roube-um-churrasco","convite-casamento-lilian","cardapios","villa-smart-farm","drogaria-areal-placa","placa-obra-floramar","copos","amendoka-embalagens","trifecta-campanha"];
 
 export const CATEGORIES = [
   { key: "identidade", label: "Identidade" },
-  { key: "impressos", label: "Impressos" },
   { key: "web", label: "Web e apps" },
+  { key: "impressos", label: "Impressos" },
   { key: "placas", label: "Placas" },
   { key: "produtos", label: "Produtos" },
   { key: "embalagens", label: "Embalagens" }

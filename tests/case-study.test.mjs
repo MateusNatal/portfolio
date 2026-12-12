@@ -37,7 +37,7 @@ test('buildCaseHtml: galeria com <picture>, contador e t() nos rótulos', () => 
   const html = buildCaseHtml('analytica', PROJECTS.analytica, 'pt', s => '«' + s + '»', 'modal');
   const slides = html.match(/<figure class="case-slide"/g) || [];
   assert.equal(slides.length, PROJECTS.analytica.images.length);
-  assert.match(html, /<picture><source type="image\/webp" srcset="assets\/img\/portfolio\/analytica-logo-principal-800\.webp 800w, assets\/img\/portfolio\/analytica-logo-principal-1600\.webp 1200w"/);
+  assert.match(html, /<picture><source type="image\/webp" srcset="assets\/img\/portfolio\/analytica-logo-principal-800\.webp 800w, assets\/img\/portfolio\/analytica-logo-principal-1600\.webp 1600w, assets\/img\/portfolio\/analytica-logo-principal-2400\.webp 2400w"/);
   assert.match(html, /<img src="assets\/img\/portfolio\/analytica-logo-principal\.jpg"/);
   assert.match(html, /<span data-gallery-current>01<\/span> \/ 08/);
   assert.match(html, /«Contexto e objetivo»/);
