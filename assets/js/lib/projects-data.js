@@ -262,20 +262,23 @@ export const PROJECTS = {
   },
   "convite-casamento-lilian": {
     cats: ["impressos"],
-    title: "Convite de casamento",
+    title: "Convites de casamento",
     category: "Impressos",
     images: [
       "assets/img/portfolio/convite-casamento-lilian-mockup.jpg",
       "assets/img/portfolio/convite-casamento-lilian-arte.jpg",
-      "assets/img/portfolio/convite-casamento-lilian-cartao.jpg"
+      "assets/img/portfolio/convite-casamento-lilian-cartao.jpg",
+      "assets/img/portfolio/convite-casamento-giullia-mockup.jpg",
+      "assets/img/portfolio/convite-casamento-giullia-arte.jpg",
+      "assets/img/portfolio/convite-casamento-giullia-cartao.jpg"
     ],
-    description: "Convite de casamento com monograma e tipografia em serifa, impresso em papel de tom neutro e acompanhado de cartão complementar.",
-    role: "Arte final do convite, com monograma e tipografia em serifa, e do cartão complementar.",
+    description: "Dois convites de casamento: um com monograma e tipografia em serifa, impresso em papel de tom neutro, e outro com moldura floral e nomes em caligrafia. Cada um acompanha um cartão de convite individual.",
+    role: "Arte final dos convites e dos cartões de convite individual.",
     en: {
-      title: "Wedding invitation",
+      title: "Wedding invitations",
       category: "Print",
-      description: "Wedding invitation with a monogram and serif typography, printed on neutral-toned paper and accompanied by a complementary card.",
-      role: "Final art of the invitation, with a monogram and serif typography, and of the complementary card."
+      description: "Two wedding invitations: one with a monogram and serif typography, printed on neutral-toned paper, and one with a floral frame and the names in calligraphy. Each comes with an individual invitation card.",
+      role: "Final art of the invitations and of the individual invitation cards."
     }
   },
   "cardapios": {

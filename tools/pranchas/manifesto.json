@@ -175,6 +175,30 @@
   "escala2400": 0.6515,
   "escala1600": 0.4343
  },
+ "convite-casamento-giullia-arte": {
+  "origem": [
+   1414,
+   2000
+  ],
+  "escala2400": 0.53,
+  "escala1600": 0.3533
+ },
+ "convite-casamento-giullia-cartao": {
+  "origem": [
+   592,
+   355
+  ],
+  "escala2400": 1.8,
+  "escala1600": 1.2
+ },
+ "convite-casamento-giullia-mockup": {
+  "origem": [
+   1536,
+   1024
+  ],
+  "escala2400": 1.0352,
+  "escala1600": 0.6901
+ },
  "convite-casamento-lilian-arte": {
   "origem": [
    1200,

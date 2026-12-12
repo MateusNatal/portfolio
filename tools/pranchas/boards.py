@@ -100,9 +100,10 @@ P = {
         ("drogamaxi-placa-mockup", "Drogamaxi · aplicação"), ("drogamaxi-placa-arte", "Drogamaxi · arte")]),
     "placa-obra-floramar": ((60, 130, 220), "Placa de obra · Floramar", "Placas", [
         ("placa-obra-floramar-mockup", "Aplicação"), ("placa-obra-floramar-arte", "Arte final")]),
-    "convite-casamento-lilian": ((200, 150, 120), "Convite de casamento", "Impressos", [
+    "convite-casamento-lilian": ((200, 150, 120), "Convites de casamento", "Impressos", [
         ("convite-casamento-lilian-mockup", "Mockup"), ("convite-casamento-lilian-arte", "Arte do convite"),
-        ("convite-casamento-lilian-cartao", "Cartão")]),
+        ("convite-casamento-lilian-cartao", "Cartão"), ("convite-casamento-giullia-mockup", "Giullia & Marco Túlio · mockup"),
+        ("convite-casamento-giullia-arte", "Giullia & Marco Túlio · convite"), ("convite-casamento-giullia-cartao", "Giullia & Marco Túlio · cartão")]),
     "cardapios": ((220, 90, 40), "Cardápios · restaurantes", "Impressos", [
         ("cardapio-01-delicias-mockup", "Delícias · mockup"), ("cardapio-02-delicias-arte-2", "Delícias · verso"),
         ("cardapio-03-delicias-arte", "Delícias · frente"), ("cardapio-04-trinity-mockup", "Trinity · mockup"),

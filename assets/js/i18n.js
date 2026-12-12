@@ -164,7 +164,7 @@
     "Identidade visual · Produtos": "Visual identity · Products",
     "Gabriel Marques Escola de Inglês": "Gabriel Marques English School",
     "Placa de obra": "Construction site sign",
-    "Convite de casamento": "Wedding invitation",
+    "Convites de casamento": "Wedding invitations",
     "Placas de rua personalizadas": "Custom street signs",
     "Cardápios": "Menus",
     "Copos personalizados": "Custom cups",

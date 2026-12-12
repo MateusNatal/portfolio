@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 export const AMPLIACAO_ACEITA = new Set([
   'convite-casamento-lilian-cartao', // original 592 px
+  'convite-casamento-giullia-cartao', // original 592 px
   'placa-obra-floramar-arte',        // original 1200 px; o CDR ainda não exporta por automação
 ]);
 
