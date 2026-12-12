@@ -8,6 +8,7 @@ import { onReducedMotionChange, reducedMotion } from './lib/env.js';
 import { shouldPlayIntro } from './lib/util.js';
 import { initNav } from './nav.js';
 import { initHero, bindHeroScroll } from './hero.js';
+import { initHeroLight } from './hero-light.js';
 import { runIntro, introSeen, playEntrance } from './intro.js';
 import { initMotion, initResize, motionAvailable, bindHeroOut } from './motion.js';
 import { initCursor } from './cursor.js';
@@ -91,6 +92,7 @@ if (motion) {
   safe('hero-out', () => bindHeroOut(heroEl, field));
 }
 
+safe('hero-light', () => initHeroLight(heroEl?.querySelector('.hero-name em')));
 safe('cursor', initCursor);
 safe('type-swap', () => initTypeSwap(document));
 safe('clock', () => initClock(document));

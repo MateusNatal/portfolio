@@ -760,39 +760,32 @@ html.has-cursor:not(.dialog-open) * { cursor: none !important; }
 .hero-name .line > span { display: inline-block; }
 .hero-name .line--2 { padding-left: calc(18% + .1em); }
 .hero-name em {
-  position: relative;
   display: inline-block;
   padding: 0 .1em 0 .04em;
   margin: 0 -.06em 0 -.04em;
   letter-spacing: -.02em;
-  /* a letra em Papel some no centro da faixa (onde ficam só os pontos) */
-  background: linear-gradient(100deg, var(--paper) 39%, transparent 47%, transparent 53%, var(--paper) 61%) 150% 0 / 300% 100%;
+  background: linear-gradient(100deg, var(--paper) 20%, var(--cyan) 40%, var(--magenta) 60%, var(--paper) 80%);   /* só cores da paleta */
+  background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   animation: sheen 7s linear infinite;
 }
-/* retícula de verdade, só em ciano: pontos suaves (claro no centro) multiplicados por uma faixa clara que
-   atravessa a letra; o filtro #ht-n (index.html) transforma o resultado em pontos nítidos, grandes no
-   meio da faixa e cada vez menores até sumirem nas bordas. A faixa anda junto com o "buraco" do Papel. */
-.hero-name em::after {
-  content: attr(data-ht);
-  position: absolute;
-  inset: 0;
-  padding: inherit;
-  pointer-events: none;
-  color: transparent;
+@keyframes sheen { to { background-position: -300% 0; } }
+/* com JS (hero-light.js): a luz flutua dentro da letra e vai atrás do cursor; --li (0–1) acende o núcleo */
+.hero-name em.is-light {
+  animation: none;
   background:
-    radial-gradient(circle, #fff 0, #000 72%) 0 0 / .055em .055em,
-    linear-gradient(100deg, #000 33%, #fff 50%, #000 67%) 150% 0 / 300% 100%;
-  background-blend-mode: multiply;
+    radial-gradient(.4em .4em at var(--lx, 50%) var(--ly, 50%),
+      color-mix(in srgb, #fff calc(var(--li, .3) * 90%), var(--cyan)) 0%,
+      var(--cyan) 26%,
+      color-mix(in srgb, var(--magenta) 85%, var(--cyan)) 52%,
+      color-mix(in srgb, var(--magenta) 30%, var(--paper)) 74%,
+      var(--paper) 100%) no-repeat,
+    var(--paper);
   -webkit-background-clip: text;
   background-clip: text;
-  filter: url(#ht-n);
-  animation: sheen-dots 7s linear infinite;
 }
-@keyframes sheen { from { background-position: 150% 0; } to { background-position: -50% 0; } }
-@keyframes sheen-dots { from { background-position: 0 0, 150% 0; } to { background-position: 0 0, -50% 0; } }
 
 .scroll-hint {
   grid-column: 9 / -1;
@@ -2295,8 +2288,7 @@ ol.case-list { list-style: decimal-leading-zero; }
 
 /* movimento reduzido: hero estática, sem faixa rolando */
 @media (prefers-reduced-motion: reduce) {
-  .hero-name em, .hero-name em::after, .scroll-hint i, .marquee__track { animation: none; }
-  .hero-name em::after { display: none; }
+  .hero-name em, .scroll-hint i, .marquee__track { animation: none; }
 }
 
 /* ==========================================================================
