@@ -760,18 +760,41 @@ html.has-cursor:not(.dialog-open) * { cursor: none !important; }
 .hero-name .line > span { display: inline-block; }
 .hero-name .line--2 { padding-left: calc(18% + .1em); }
 .hero-name em {
+  position: relative;
   display: inline-block;
   padding: 0 .1em 0 .04em;
   margin: 0 -.06em 0 -.04em;
   letter-spacing: -.02em;
-  background: linear-gradient(100deg, var(--paper) 20%, var(--cyan) 40%, var(--magenta) 60%, var(--paper) 80%);   /* só cores da paleta */
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--paper);
+}
+/* faixa de retícula que atravessa o N: por baixo, a letra em Tinta tapa o Papel; por cima, pontos ciano
+   e magenta deslocados meio passo (como duas chapas de impressão). As duas camadas usam a mesma
+   máscara em movimento, com bordas suaves para os pontos aparecerem e sumirem aos poucos. */
+.hero-name em::before,
+.hero-name em::after {
+  content: attr(data-ht);
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(100deg, transparent 34%, #000 44%, #000 56%, transparent 66%);
+  mask-image: linear-gradient(100deg, transparent 34%, #000 44%, #000 56%, transparent 66%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: 150% 0;
+  mask-position: 150% 0;
   animation: sheen 7s linear infinite;
 }
-@keyframes sheen { to { background-position: -300% 0; } }
+.hero-name em::before { color: var(--ink); }
+.hero-name em::after {
+  color: transparent;
+  background:
+    radial-gradient(circle, var(--cyan) 0 34%, transparent 38%) 0 0 / .06em .06em,
+    radial-gradient(circle, var(--magenta) 0 30%, transparent 34%) .03em .03em / .06em .06em;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+@keyframes sheen { from { -webkit-mask-position: 150% 0; mask-position: 150% 0; } to { -webkit-mask-position: -50% 0; mask-position: -50% 0; } }
 
 .scroll-hint {
   grid-column: 9 / -1;
@@ -974,12 +997,12 @@ html.intro-pending, html.intro-run { overflow: hidden; }
   align-items: start;
 }
 .featured { row-gap: clamp(28px, 3vw, 48px); align-items: stretch; perspective: 1400px; }
-/* seis destaques em três linhas de dois, alternando larguras (7/5, 5/7, 6/6) */
-.feature { grid-column: span 6; display: flex; }
-.feature--1, .feature--4 { grid-column: span 7; }
-.feature--2, .feature--3 { grid-column: span 5; }
-/* card estreito com a imagem mais alta: a mídia dos dois cards da linha fica com a mesma altura (7/5 × 16:10) */
-@media (min-width: 1025px) { .feature--2 .feature__media, .feature--3 .feature__media { aspect-ratio: 9 / 8; } }
+/* cinco destaques: dois em cima (7/5, o estreito com a imagem mais alta para as duas terem a mesma
+   altura) e três iguais embaixo */
+.feature { grid-column: span 4; display: flex; }
+.feature--1 { grid-column: span 7; }
+.feature--2 { grid-column: span 5; }
+@media (min-width: 1025px) { .feature--2 .feature__media { aspect-ratio: 9 / 8; } }
 .feature .feature__link { flex: 1; }
 
 /* marcas de corte nos cantos dos blocos principais (destaques e painel do índice) */
@@ -1427,7 +1450,9 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
 /* ≤ 1024: destaques em 2 colunas (largos ocupam as duas), índice com colunas mais estreitas */
 @media (max-width: 1024px) {
   .featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .feature, .feature--1, .feature--2, .feature--3, .feature--4 { grid-column: auto; }
+  .feature, .feature--1, .feature--2 { grid-column: auto; }
+  .feature--5 { grid-column: 1 / -1; }
+  .feature--5 .feature__media { aspect-ratio: 16 / 9 !important; }
 }
 @media (max-width: 1024px) and (hover: hover) and (pointer: fine) {
   .index-list a, .index-cols { grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 11rem) 1.5rem; }
@@ -1437,8 +1462,8 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
 @media (max-width: 600px) {
   .projects { --card-r: 18px; }
   .featured { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
-  .feature, .feature--1, .feature--2, .feature--3, .feature--4 { grid-column: 1; }
-  .feature .feature__media { aspect-ratio: 4 / 3 !important; }
+  .feature, .feature--1, .feature--2, .feature--5 { grid-column: 1; }
+  .feature .feature__media, .feature--5 .feature__media { aspect-ratio: 4 / 3 !important; }
   .feature__link { padding: 6px; }
   .feature__meta { padding: 12px 10px; column-gap: 12px; margin-top: 6px; }
   .feature__num { min-width: 34px; height: 34px; }
@@ -2272,7 +2297,8 @@ ol.case-list { list-style: decimal-leading-zero; }
 
 /* movimento reduzido: hero estática, sem faixa rolando */
 @media (prefers-reduced-motion: reduce) {
-  .hero-name em, .scroll-hint i, .marquee__track { animation: none; }
+  .hero-name em, .hero-name em::before, .hero-name em::after, .scroll-hint i, .marquee__track { animation: none; }
+  .hero-name em::before, .hero-name em::after { display: none; }
 }
 
 /* ==========================================================================
