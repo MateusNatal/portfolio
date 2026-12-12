@@ -1,0 +1,642 @@
+{
+ "4play-copo-arte": {
+  "origem": [
+   1200,
+   848
+  ],
+  "escala2400": 1.25,
+  "escala1600": 0.8333
+ },
+ "amendoka-01-capa": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "amendoka-02-rotulo": {
+  "origem": [
+   936,
+   936
+  ],
+  "escala2400": 1.1325,
+  "escala1600": 0.755
+ },
+ "amendoka-03-rotulo": {
+  "origem": [
+   937,
+   937
+  ],
+  "escala2400": 1.1313,
+  "escala1600": 0.7542
+ },
+ "amendoka-04-rotulo": {
+  "origem": [
+   937,
+   937
+  ],
+  "escala2400": 1.1313,
+  "escala1600": 0.7542
+ },
+ "atletico-arte-copo": {
+  "origem": [
+   2000,
+   1414
+  ],
+  "escala2400": 0.7496,
+  "escala1600": 0.4998
+ },
+ "atletico-copo-mockup": {
+  "origem": [
+   1200,
+   848
+  ],
+  "escala2400": 1.25,
+  "escala1600": 0.8333
+ },
+ "biri-drink-arte-expo-cordeiro": {
+  "origem": [
+   1600,
+   1035
+  ],
+  "escala2400": 1.0242,
+  "escala1600": 0.6828
+ },
+ "biri-drink-arte-provinha": {
+  "origem": [
+   1600,
+   1035
+  ],
+  "escala2400": 1.0242,
+  "escala1600": 0.6828
+ },
+ "biri-drink-copo-expo": {
+  "origem": [
+   1200,
+   848
+  ],
+  "escala2400": 1.25,
+  "escala1600": 0.8333
+ },
+ "biri-drink-copos-campanha": {
+  "origem": [
+   1200,
+   848
+  ],
+  "escala2400": 1.25,
+  "escala1600": 0.8333
+ },
+ "biri-drink-good-vibes-arte": {
+  "origem": [
+   1200,
+   848
+  ],
+  "escala2400": 1.25,
+  "escala1600": 0.8333
+ },
+ "biri-drink-good-vibes-mockup": {
+  "origem": [
+   1200,
+   848
+  ],
+  "escala2400": 1.25,
+  "escala1600": 0.8333
+ },
+ "cardapio-01-delicias-mockup": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "cardapio-02-delicias-arte-2": {
+  "origem": [
+   1200,
+   1622
+  ],
+  "escala2400": 0.6535,
+  "escala1600": 0.4357
+ },
+ "cardapio-03-delicias-arte": {
+  "origem": [
+   1200,
+   1623
+  ],
+  "escala2400": 0.6531,
+  "escala1600": 0.4354
+ },
+ "cardapio-04-trinity-mockup": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "cardapio-05-trinity-arte-2": {
+  "origem": [
+   1200,
+   1627
+  ],
+  "escala2400": 0.6515,
+  "escala1600": 0.4343
+ },
+ "cardapio-06-trinity-arte": {
+  "origem": [
+   1200,
+   1627
+  ],
+  "escala2400": 0.6515,
+  "escala1600": 0.4343
+ },
+ "cardapio-07-toro-mockup": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "cardapio-08-toro-arte": {
+  "origem": [
+   1200,
+   1627
+  ],
+  "escala2400": 0.6515,
+  "escala1600": 0.4343
+ },
+ "cardapio-09-toro-arte-2": {
+  "origem": [
+   1200,
+   1627
+  ],
+  "escala2400": 0.6515,
+  "escala1600": 0.4343
+ },
+ "convite-casamento-lilian-arte": {
+  "origem": [
+   1200,
+   1600
+  ],
+  "escala2400": 0.6625,
+  "escala1600": 0.4417
+ },
+ "convite-casamento-lilian-cartao": {
+  "origem": [
+   592,
+   356
+  ],
+  "escala2400": 1.8,
+  "escala1600": 1.2
+ },
+ "convite-casamento-lilian-mockup": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "copo-mockup-cruzeiro": {
+  "origem": [
+   1200,
+   848
+  ],
+  "escala2400": 1.25,
+  "escala1600": 0.8333
+ },
+ "copos-capa": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "cruzeiro-arte-copo": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "drogamaxi-placa-arte": {
+  "origem": [
+   1200,
+   849
+  ],
+  "escala2400": 1.2485,
+  "escala1600": 0.8324
+ },
+ "drogamaxi-placa-mockup": {
+  "origem": [
+   1200,
+   848
+  ],
+  "escala2400": 1.25,
+  "escala1600": 0.8333
+ },
+ "drogaria-areal-placa-arte": {
+  "origem": [
+   1200,
+   849
+  ],
+  "escala2400": 1.2485,
+  "escala1600": 0.8324
+ },
+ "drogaria-areal-placa-mockup": {
+  "origem": [
+   1200,
+   849
+  ],
+  "escala2400": 1.2485,
+  "escala1600": 0.8324
+ },
+ "fluor-arte-copo": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "fluor-copo-mockup": {
+  "origem": [
+   1200,
+   849
+  ],
+  "escala2400": 1.2485,
+  "escala1600": 0.8324
+ },
+ "gm-capa": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "gm-manual-02": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "gm-manual-03": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "gm-manual-04": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "gm-manual-05": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "gm-manual-06": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "gm-manual-07": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "gm-manual-08": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "gm-manual-09": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "gm-manual-10": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "gm-sala-de-aula": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "gm-site-inicial": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "haras-bolsa-viagem": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "haras-conceicao-camisa": {
+  "origem": [
+   1200,
+   1097
+  ],
+  "escala2400": 0.9663,
+  "escala1600": 0.6442
+ },
+ "haras-conceicao-caneca": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "haras-conceicao-placa": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "haras-identidade-logo": {
+  "origem": [
+   1536,
+   1024
+  ],
+  "escala2400": 1.0352,
+  "escala1600": 0.6901
+ },
+ "haras-logo-horizontal": {
+  "origem": [
+   2000,
+   1415
+  ],
+  "escala2400": 0.7491,
+  "escala1600": 0.4994
+ },
+ "haras-logo-variacoes": {
+  "origem": [
+   2000,
+   1415
+  ],
+  "escala2400": 0.7491,
+  "escala1600": 0.4994
+ },
+ "mix-economia-atendente": {
+  "origem": [
+   1540,
+   1021
+  ],
+  "escala2400": 1.0382,
+  "escala1600": 0.6921
+ },
+ "mix-economia-capa": {
+  "origem": [
+   2000,
+   1414
+  ],
+  "escala2400": 0.7496,
+  "escala1600": 0.4998
+ },
+ "mix-economia-carrinho": {
+  "origem": [
+   1536,
+   1024
+  ],
+  "escala2400": 1.0352,
+  "escala1600": 0.6901
+ },
+ "mix-economia-fachada": {
+  "origem": [
+   1542,
+   1020
+  ],
+  "escala2400": 1.0392,
+  "escala1600": 0.6928
+ },
+ "mix-economia-logo-horizontal": {
+  "origem": [
+   2000,
+   2000
+  ],
+  "escala2400": 0.53,
+  "escala1600": 0.3533
+ },
+ "mix-economia-loja": {
+  "origem": [
+   1536,
+   1024
+  ],
+  "escala2400": 1.0352,
+  "escala1600": 0.6901
+ },
+ "mix-economia-sacolas": {
+  "origem": [
+   1536,
+   1024
+  ],
+  "escala2400": 1.0352,
+  "escala1600": 0.6901
+ },
+ "mix-economia-variacoes": {
+  "origem": [
+   2000,
+   1335
+  ],
+  "escala2400": 0.794,
+  "escala1600": 0.5293
+ },
+ "palmeiras-arte-copo": {
+  "origem": [
+   1600,
+   1131
+  ],
+  "escala2400": 0.9372,
+  "escala1600": 0.6248
+ },
+ "palmeiras-copo-mockup": {
+  "origem": [
+   1200,
+   848
+  ],
+  "escala2400": 1.25,
+  "escala1600": 0.8333
+ },
+ "placa-obra-floramar-arte": {
+  "origem": [
+   1200,
+   635
+  ],
+  "escala2400": 1.6693,
+  "escala1600": 1.1129
+ },
+ "placa-obra-floramar-mockup": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "tardezinha-copo-arte": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "tardezinha-copo-mockup": {
+  "origem": [
+   1200,
+   848
+  ],
+  "escala2400": 1.25,
+  "escala1600": 0.8333
+ },
+ "trifecta-variante-1x1": {
+  "origem": [
+   1200,
+   1200
+  ],
+  "escala2400": 0.8833,
+  "escala1600": 0.5889
+ },
+ "trifecta-variante-3x4": {
+  "origem": [
+   1086,
+   1448
+  ],
+  "escala2400": 0.732,
+  "escala1600": 0.488
+ },
+ "trifecta-variante-a": {
+  "origem": [
+   941,
+   1672
+  ],
+  "escala2400": 0.634,
+  "escala1600": 0.4226
+ },
+ "trifecta-variante-b": {
+  "origem": [
+   941,
+   1672
+  ],
+  "escala2400": 0.634,
+  "escala1600": 0.4226
+ },
+ "trifecta-variante-c": {
+  "origem": [
+   941,
+   1672
+  ],
+  "escala2400": 0.634,
+  "escala1600": 0.4226
+ },
+ "vigora-copo-arte": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "vigora-copo-mockup": {
+  "origem": [
+   1200,
+   848
+  ],
+  "escala2400": 1.25,
+  "escala1600": 0.8333
+ },
+ "villa-farm-folheto": {
+  "origem": [
+   1200,
+   883
+  ],
+  "escala2400": 1.2005,
+  "escala1600": 0.8003
+ },
+ "villa-farm-folheto-mockup": {
+  "origem": [
+   1200,
+   800
+  ],
+  "escala2400": 1.325,
+  "escala1600": 0.8833
+ },
+ "villa-farm-instrucoes": {
+  "origem": [
+   1200,
+   883
+  ],
+  "escala2400": 1.2005,
+  "escala1600": 0.8003
+ },
+ "villa-farm-logo": {
+  "origem": [
+   1200,
+   1200
+  ],
+  "escala2400": 0.8833,
+  "escala1600": 0.5889
+ },
+ "wesley-gonzaga-arte-copo": {
+  "origem": [
+   3508,
+   2480
+  ],
+  "escala2400": 0.4274,
+  "escala1600": 0.2849
+ },
+ "wesley-gonzaga-copo-mockup": {
+  "origem": [
+   1200,
+   849
+  ],
+  "escala2400": 1.2485,
+  "escala1600": 0.8324
+ }
+}

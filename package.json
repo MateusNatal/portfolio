@@ -3,7 +3,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",
-    "check": "node tools/check-paths.mjs && node tools/check-i18n.mjs && html-validate index.html portfolio-details.html"
+    "check": "node tools/check-paths.mjs && node tools/check-i18n.mjs && node tools/check-images.mjs && html-validate index.html portfolio-details.html"
   },
   "devDependencies": {
     "html-validate": "^11.27.0",

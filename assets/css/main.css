@@ -1820,7 +1820,9 @@ html:not(.js) .contact-copy { display: none; }   /* copiar e-mail precisa de JS;
 }
 .marquee__item { padding-inline: .3em; }
 .marquee__item em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
-.marquee__sep { font-size: .4em; color: var(--mist); }
+/* asterisco em SVG (o caractere ✳ virava emoji verde no iPhone) */
+.marquee__sep { display: inline-flex; color: var(--mist); }
+.marquee__sep svg { width: .32em; height: .32em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 .footer__grid {
