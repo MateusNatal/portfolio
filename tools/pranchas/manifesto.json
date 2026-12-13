@@ -471,6 +471,78 @@
   "escala2400": 0.7491,
   "escala1600": 0.4994
  },
+ "marca-mn-01": {
+  "origem": [
+   2400,
+   1697
+  ],
+  "escala2400": 0.6246,
+  "escala1600": 0.4164
+ },
+ "marca-mn-02": {
+  "origem": [
+   2400,
+   1697
+  ],
+  "escala2400": 0.6246,
+  "escala1600": 0.4164
+ },
+ "marca-mn-03": {
+  "origem": [
+   2400,
+   1697
+  ],
+  "escala2400": 0.6246,
+  "escala1600": 0.4164
+ },
+ "marca-mn-04": {
+  "origem": [
+   2400,
+   1697
+  ],
+  "escala2400": 0.6246,
+  "escala1600": 0.4164
+ },
+ "marca-mn-05": {
+  "origem": [
+   2400,
+   1697
+  ],
+  "escala2400": 0.6246,
+  "escala1600": 0.4164
+ },
+ "marca-mn-06": {
+  "origem": [
+   2400,
+   1697
+  ],
+  "escala2400": 0.6246,
+  "escala1600": 0.4164
+ },
+ "marca-mn-07": {
+  "origem": [
+   2400,
+   1697
+  ],
+  "escala2400": 0.6246,
+  "escala1600": 0.4164
+ },
+ "marca-mn-08": {
+  "origem": [
+   2400,
+   1697
+  ],
+  "escala2400": 0.6246,
+  "escala1600": 0.4164
+ },
+ "marca-mn-09": {
+  "origem": [
+   2400,
+   1697
+  ],
+  "escala2400": 0.6246,
+  "escala1600": 0.4164
+ },
  "mix-economia-atendente": {
   "origem": [
    1540,

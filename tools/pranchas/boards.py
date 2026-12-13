@@ -83,6 +83,10 @@ def board(src, accent, tag, n, caption, foot=None):
 
 # projeto: (cor, rótulo, rodapé da 1ª prancha, [(arquivo, legenda)])
 P = {
+    "marca-mn": ((0, 221, 255), "Marca pessoal mn.", "Identidade visual · Marca pessoal", [
+        ("marca-mn-01", "Capa do manual"), ("marca-mn-02", "Essência"), ("marca-mn-03", "Assinatura"),
+        ("marca-mn-04", "Construção"), ("marca-mn-05", "Paleta"), ("marca-mn-06", "Tipografia"),
+        ("marca-mn-07", "Linguagem gráfica"), ("marca-mn-08", "Aplicações e consistência"), ("marca-mn-09", "Mockups")]),
     "gabriel-marques": ((52, 92, 210), "Gabriel Marques · identidade visual", "Identidade visual · Web · Produtos", [
         ("gm-capa", "Manual da marca"), ("gm-manual-02", "Apresentação"), ("gm-manual-03", "Símbolo"), ("gm-manual-04", "Paleta de cores"),
         ("gm-manual-05", "Tipografia"), ("gm-manual-06", "Variações e fundos"), ("gm-manual-07", "Área de proteção"), ("gm-manual-08", "Ícones"),
