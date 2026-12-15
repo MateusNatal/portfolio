@@ -179,6 +179,30 @@ export const PROJECTS = {
       role: "Visual identity (logo, color palette and mascot), mobile interface design and development of the app in React and Vite, with tests for the scoring and game logic."
     }
   },
+  "mediapp": {
+    cats: ["web"],
+    title: "MediApp",
+    category: "Web · Full stack",
+    images: [
+      "assets/img/portfolio/mediapp-00-capa.jpg",
+      "assets/img/portfolio/mediapp-01-inicio.jpg",
+      "assets/img/portfolio/mediapp-02-consultas.jpg",
+      "assets/img/portfolio/mediapp-03-pacientes.jpg",
+      "assets/img/portfolio/mediapp-04-receitas.jpg",
+      "assets/img/portfolio/mediapp-05-medicos.jpg"
+    ],
+    description: "Sistema para consultório médico, feito como projeto da disciplina de Programação II. O médico entra com login e senha e cadastra médicos, pacientes e consultas. Cada consulta pode ter receitas, que o sistema gera em PDF ou que recebem um arquivo enviado por upload. A API é organizada em rotas, serviços e repositórios, guarda as senhas com hash e protege as rotas com token JWT. As telas mostram dados fictícios.",
+    role: "Desenvolvimento full stack: front-end em Next.js, React e TypeScript, API REST em Node.js e Express com MongoDB, geração de PDF com PDFKit e testes dos repositórios com Jest em um MongoDB em memória.",
+    tools: ["Next.js", "React", "TypeScript", "Node.js", "Express", "MongoDB", "JWT", "Jest"],
+    links: [
+      { label: "GitHub", url: "https://github.com/MateusNatal/projeto-consultorio-medico" }
+    ],
+    en: {
+      category: "Web · Full stack",
+      description: "A system for a medical office, built as a project for the Programming II course. Doctors sign in with a login and password and register doctors, patients and appointments. Each appointment can have prescriptions, which the system generates as a PDF or which receive an uploaded file. The API is organized into routes, services and repositories, stores passwords as hashes and protects its routes with a JWT token. The screens show fictional data.",
+      role: "Full stack development: Next.js, React and TypeScript front end, REST API in Node.js and Express with MongoDB, PDF generation with PDFKit and repository tests with Jest on an in-memory MongoDB."
+    }
+  },
   "roube-um-churrasco": {
     "cats": [
       "web"
@@ -455,7 +479,7 @@ export const PROJECTS = {
 
 export const FEATURED = ["marca-mn", "roube-um-churrasco", "gabriel-marques", "pixbot", "analytica"];
 
-export const ORDER = ["marca-mn","gabriel-marques","analytica","mix-economia","haras-conceicao","pixbot","sintonia","ecotech","roube-um-churrasco","convite-casamento-lilian","cardapios","villa-smart-farm","drogaria-areal-placa","placa-obra-floramar","copos","amendoka-embalagens","trifecta-campanha"];
+export const ORDER = ["marca-mn","gabriel-marques","analytica","mix-economia","haras-conceicao","pixbot","sintonia","ecotech","mediapp","roube-um-churrasco","convite-casamento-lilian","cardapios","villa-smart-farm","drogaria-areal-placa","placa-obra-floramar","copos","amendoka-embalagens","trifecta-campanha"];
 
 export const CATEGORIES = [
   { key: "identidade", label: "Identidade" },
