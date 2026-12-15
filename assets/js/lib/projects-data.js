@@ -163,10 +163,11 @@ export const PROJECTS = {
       "assets/img/portfolio/ecotech-01-inicio.jpg",
       "assets/img/portfolio/ecotech-02-jogos.jpg",
       "assets/img/portfolio/ecotech-03-jogos.jpg",
-      "assets/img/portfolio/ecotech-04-aprender.jpg"
+      "assets/img/portfolio/ecotech-04-jogos.jpg",
+      "assets/img/portfolio/ecotech-05-aprender.jpg"
     ],
-    description: "App educativo gamificado para crianças e adolescentes aprenderem a descartar o lixo eletrônico e a reciclar. Nasceu como projeto de extensão do curso de Análise e Desenvolvimento de Sistemas, alinhado aos ODS 4 e 13, e virou um app que roda no navegador do celular. Tem cinco minigames (descarte correto, quiz, caça-palavras, quebra-cabeça e separação de resíduos com arrastar e soltar), pontos com bônus por sequência de acertos, medalhas, ranking de alunos, turmas e escolas e a seção Você Sabia?, com textos curtos e fontes. Cada erro mostra uma explicação, sem tirar pontos, e o progresso fica salvo no aparelho.",
-    role: "Identidade visual e mascote do projeto, design da interface mobile e desenvolvimento do app em React e Vite, com testes da lógica de pontuação e dos jogos.",
+    description: "App educativo gamificado para crianças e adolescentes aprenderem a descartar o lixo eletrônico e a reciclar. Nasceu como projeto de extensão do curso de Análise e Desenvolvimento de Sistemas, alinhado aos ODS 4 e 13, e virou um app que roda no navegador do celular. Tem oito minigames (descarte correto, quiz, caça-palavras, quebra-cabeça, separação de resíduos com arrastar e soltar, jogo da memória, mito ou verdade e caminho da reciclagem), pontos com bônus por sequência de acertos, medalhas, ranking de alunos, turmas e escolas e a seção Você Sabia?, com textos curtos e fontes. Cada erro mostra uma explicação, sem tirar pontos, e o progresso fica salvo no aparelho.",
+    role: "Identidade visual (logomarca, paleta e mascote), design da interface mobile e desenvolvimento do app em React e Vite, com testes da lógica de pontuação e dos jogos.",
     tools: ["React", "Vite", "Vitest", "GitHub Pages"],
     links: [
       { label: "mateusnatal.github.io/projeto-ecotech", url: "https://mateusnatal.github.io/projeto-ecotech/" },
@@ -174,8 +175,8 @@ export const PROJECTS = {
     ],
     en: {
       category: "Web · Educational app",
-      description: "A gamified educational app that teaches children and teenagers how to dispose of e-waste and recycle. It started as a university extension project for the Systems Analysis and Development course, aligned with UN SDGs 4 and 13, and became an app that runs in the phone's browser. It has five mini-games (correct disposal, quiz, word search, jigsaw puzzle and drag-and-drop waste sorting), points with streak bonuses, medals, rankings of students, classes and schools, and a Did You Know? section with short, sourced texts. Every wrong answer shows an explanation without taking points away, and progress is saved on the device.",
-      role: "Project visual identity and mascot, mobile interface design and development of the app in React and Vite, with tests for the scoring and game logic."
+      description: "A gamified educational app that teaches children and teenagers how to dispose of e-waste and recycle. It started as a university extension project for the Systems Analysis and Development course, aligned with UN SDGs 4 and 13, and became an app that runs in the phone's browser. It has eight mini-games (correct disposal, quiz, word search, jigsaw puzzle, drag-and-drop waste sorting, memory, myth or truth and the recycling path), points with streak bonuses, medals, rankings of students, classes and schools, and a Did You Know? section with short, sourced texts. Every wrong answer shows an explanation without taking points away, and progress is saved on the device.",
+      role: "Visual identity (logo, color palette and mascot), mobile interface design and development of the app in React and Vite, with tests for the scoring and game logic."
     }
   },
   "roube-um-churrasco": {
