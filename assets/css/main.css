@@ -1733,6 +1733,9 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
   letter-spacing: -.065em;
 }
 .contact-title em { display: block; padding-left: 14%; padding-bottom: .06em; }
+/* Letras soltas do título (parallax): cada uma vira uma camada própria e o Safari do iPhone recorta o
+   desenho na caixa da letra. A folga (compensada pela margem negativa) cobre a ponta do itálico. */
+.contact-title .st-char { padding: .12em .18em; margin: -.12em -.18em; }
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

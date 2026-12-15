@@ -128,6 +128,32 @@ export const PROJECTS = {
       role: "Interface and user experience design (UI/UX) and development of the app in C# and WPF, with a native C++ module."
     }
   },
+  "sintonia": {
+    cats: ["web"],
+    title: "Sintonia",
+    category: "Web · Full stack",
+    images: [
+      "assets/img/portfolio/sintonia-00-capa.jpg",
+      "assets/img/portfolio/sintonia-01-inicio.jpg",
+      "assets/img/portfolio/sintonia-02-artista.jpg",
+      "assets/img/portfolio/sintonia-03-busca.jpg",
+      "assets/img/portfolio/sintonia-04-musica.jpg",
+      "assets/img/portfolio/sintonia-05-curtidas.jpg",
+      "assets/img/portfolio/sintonia-06-celular.jpg"
+    ],
+    description: "Player de música full stack, com fila de reprodução, busca e biblioteca. Começou como exercício da Jornada Full Stack, um clone do Spotify, e foi reescrito do zero com identidade visual própria. A música continua tocando enquanto a pessoa navega, a fila segue a ordem da lista tocada e a busca encontra artistas e músicas sem diferenciar acentos ou maiúsculas. As músicas curtidas ficam salvas no navegador, e as teclas de mídia e a tela de bloqueio do celular controlam o player. O layout se adapta ao computador, ao tablet e ao celular. Projeto de estudo, sem fins comerciais e sem ligação com o Spotify.",
+    role: "Identidade visual, design da interface e desenvolvimento full stack: front-end em React e Vite, API em Node.js e Express com MongoDB, testes e integração contínua no GitHub Actions.",
+    tools: ["React", "Vite", "Node.js", "Express", "MongoDB", "GitHub Actions"],
+    links: [
+      { label: "mateusnatal.github.io/projeto-spotify-jornada-full-stack", url: "https://mateusnatal.github.io/projeto-spotify-jornada-full-stack/" },
+      { label: "GitHub", url: "https://github.com/MateusNatal/projeto-spotify-jornada-full-stack" }
+    ],
+    en: {
+      category: "Web · Full stack",
+      description: "A full stack music player with a play queue, search and a library. It started as an exercise from the Jornada Full Stack course, a Spotify clone, and was rewritten from scratch with its own visual identity. Music keeps playing while you browse, the queue follows the order of the list being played, and search finds artists and songs regardless of accents or capitalization. Liked songs are saved in the browser, and the media keys and the phone's lock screen control the player. The layout adapts to desktop, tablet and mobile. A study project, non-commercial and not affiliated with Spotify.",
+      role: "Visual identity, interface design and full stack development: React and Vite front end, Node.js and Express API with MongoDB, tests and continuous integration on GitHub Actions."
+    }
+  },
   "roube-um-churrasco": {
     "cats": [
       "web"
@@ -404,7 +430,7 @@ export const PROJECTS = {
 
 export const FEATURED = ["marca-mn", "roube-um-churrasco", "gabriel-marques", "pixbot", "analytica"];
 
-export const ORDER = ["marca-mn","gabriel-marques","analytica","mix-economia","haras-conceicao","pixbot","roube-um-churrasco","convite-casamento-lilian","cardapios","villa-smart-farm","drogaria-areal-placa","placa-obra-floramar","copos","amendoka-embalagens","trifecta-campanha"];
+export const ORDER = ["marca-mn","gabriel-marques","analytica","mix-economia","haras-conceicao","pixbot","sintonia","roube-um-churrasco","convite-casamento-lilian","cardapios","villa-smart-farm","drogaria-areal-placa","placa-obra-floramar","copos","amendoka-embalagens","trifecta-campanha"];
 
 export const CATEGORIES = [
   { key: "identidade", label: "Identidade" },
