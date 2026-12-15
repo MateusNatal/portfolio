@@ -17,7 +17,7 @@ GSAP, ScrollTrigger, SplitText e Lenis são arquivos locais em `assets/vendor/`,
 ## Global Constraints
 
 - Sem conteúdo inventado: textos, projetos, números e links vêm só do `index.html`, `site.js` e `portfolio-details.html` atuais. Nenhum campo `tools`/`links` novo.
-- Caminhos sempre relativos (o site vive em `/portifolio/`). Nenhum `/` absoluto em `src`/`href`.
+- Caminhos sempre relativos (o site vive em `/portfolio/`). Nenhum `/` absoluto em `src`/`href`.
 - IDs de seção mantidos: `#hero`, `#about`, `#portfolio`, `#skills`, `#resume`, `#services`, `#contact`. Também ficam `#main` e o `skip-link`.
 - Todo texto visível ou atributo (`alt`, `aria-label`, `title`) novo ou reescrito tem entrada no dicionário `EN` de `assets/js/i18n.js`.
 - Tokens: `--ink #06070A`, `--graphite #101216`, `--paper #EEEBE4`, `--mist #8C909B`, `--line rgba(238,235,228,.12)`, `--cyan #00C8FF`, `--magenta #FF2D96`, `--ok #9BFF8A`. Ciano e magenta nunca como cor de bloco.
@@ -442,7 +442,7 @@ GSAP, ScrollTrigger, SplitText e Lenis são arquivos locais em `assets/vendor/`,
   - `[data-clock]` → `formatClock(new Date())` + " BRT", atualizado a cada 30 s;
   - `[data-year]` → ano atual.
 - [ ] **Step 2:** Nas duas páginas:
-  - metas Open Graph e Twitter (`og:title`, `og:description` com o texto atual da apresentação, `og:image` = URL absoluta `https://mateusnatal.github.io/portifolio/assets/img/profile-img.jpg`, `og:url`, `twitter:card=summary_large_image`);
+  - metas Open Graph e Twitter (`og:title`, `og:description` com o texto atual da apresentação, `og:image` = URL absoluta `https://mateusnatal.github.io/portfolio/assets/img/profile-img.jpg`, `og:url`, `twitter:card=summary_large_image`);
   - `theme-color #06070A`;
   - o favicon atual;
   - o script inline do idioma no `<head>`, como já existe hoje.
@@ -491,6 +491,6 @@ GSAP, ScrollTrigger, SplitText e Lenis são arquivos locais em `assets/vendor/`,
 - [ ] **Step 3:** `git switch main && git merge --no-ff redesign`. Rodar `npm test && npm run check` em `main`.
 - [ ] **Step 4:** **Pedir confirmação explícita ao Mateus antes do push.** Depois: `git push origin main`, e também `git push origin redesign` para preservar o histórico do trabalho.
 - [ ] **Step 5:** Conferir a publicação:
-  - `gh api repos/MateusNatal/portifolio/pages/builds/latest --jq .status` até `built`;
-  - abrir https://mateusnatal.github.io/portifolio/ e `…/portfolio-details.html?p=analytica` no navegador e checar que as páginas carregam, que os assets não dão 404 e que o console está limpo.
+  - `gh api repos/MateusNatal/portfolio/pages/builds/latest --jq .status` até `built`;
+  - abrir https://mateusnatal.github.io/portfolio/ e `…/portfolio-details.html?p=analytica` no navegador e checar que as páginas carregam, que os assets não dão 404 e que o console está limpo.
 - [ ] **Step 6:** Relatório final: resumo das alterações, tecnologias, funcionalidades, testes e resultados (com os números do Lighthouse), confirmação do push (hash do commit) e o link do site.

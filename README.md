@@ -117,7 +117,7 @@ npm test && npm run check
 git push origin main
 ```
 
-Após o `push`, aguarde alguns minutos e confira em https://mateusnatal.github.io/portifolio/.
+Após o `push`, aguarde alguns minutos e confira em https://mateusnatal.github.io/portfolio/.
 
 Os caminhos usados no site são relativos (por exemplo, `assets/css/main.css`), então o site funciona tanto na raiz de um domínio quanto em um subcaminho do GitHub Pages.
 

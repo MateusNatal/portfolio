@@ -1,6 +1,6 @@
 # Redesign do portfólio — documento de design
 
-Data: 09/12/2026 · Repositório: `MateusNatal/portifolio` (GitHub Pages, branch `main`, raiz) · Site: https://mateusnatal.github.io/portifolio/
+Data: 09/12/2026 · Repositório: `MateusNatal/portfolio` (GitHub Pages, branch `main`, raiz) · Site: https://mateusnatal.github.io/portfolio/
 
 Marcações: **[decidido]** = escolhido pelo Mateus na conversa. **[decisão do Claude]** = proposta minha, que o Mateus pode corrigir.
 
@@ -32,7 +32,7 @@ O público é duplo **[decidido]**: clientes de design gráfico, que precisam ve
 
 ## 3. Restrições
 
-- **Hospedagem:** GitHub Pages, publicado a partir de `main` / raiz, sem build. Todos os caminhos são relativos (o site fica em `/portifolio/`).
+- **Hospedagem:** GitHub Pages, publicado a partir de `main` / raiz, sem build. Todos os caminhos são relativos (o site fica em `/portfolio/`).
 - **Fluxo Git:** a pasta local foi ligada ao repositório (`git init` + `origin` + reset para `origin/main`, sem alterar arquivos). Os commits saem com a identidade Git já configurada (Mateus Natal), push para o mesmo repositório, sem criar repositório novo e sem colaborador novo.
 - **Idiomas:** PT/EN continuam. O `i18n.js` troca texto por dicionário (texto PT exato → EN), então todo texto novo ou reescrito precisa de entrada nova no dicionário `EN`. Conteúdo montado por JS usa `I18N.t()` e os campos `en` de `PROJECTS`.
 - **Acessibilidade:** respeitar `prefers-reduced-motion`; contraste AA; navegação completa por teclado; foco visível; `dialog` acessível no estudo de caso.
