@@ -129,6 +129,7 @@
     "Identidade visual": "Visual identity",
     "Web": "Web",
     "Web e apps": "Web & apps",
+    "Web · App educativo": "Web · Educational app",
     "Logotipo do Pixbot: o detetive no ícone e o nome em Montserrat Black": "Pixbot logo: the detective icon and the name in Montserrat Black",
     "Social media e vídeo": "Social media and video",
     "CapCut · Imagens · Stories": "CapCut · Images · Stories",

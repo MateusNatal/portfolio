@@ -154,6 +154,30 @@ export const PROJECTS = {
       role: "Visual identity, interface design and full stack development: React and Vite front end, Node.js and Express API with MongoDB, tests and continuous integration on GitHub Actions."
     }
   },
+  "ecotech": {
+    cats: ["web"],
+    title: "EcoTech",
+    category: "Web · App educativo",
+    images: [
+      "assets/img/portfolio/ecotech-00-capa.jpg",
+      "assets/img/portfolio/ecotech-01-inicio.jpg",
+      "assets/img/portfolio/ecotech-02-jogos.jpg",
+      "assets/img/portfolio/ecotech-03-jogos.jpg",
+      "assets/img/portfolio/ecotech-04-aprender.jpg"
+    ],
+    description: "App educativo gamificado para crianças e adolescentes aprenderem a descartar o lixo eletrônico e a reciclar. Nasceu como projeto de extensão do curso de Análise e Desenvolvimento de Sistemas, alinhado aos ODS 4 e 13, e virou um app que roda no navegador do celular. Tem cinco minigames (descarte correto, quiz, caça-palavras, quebra-cabeça e separação de resíduos com arrastar e soltar), pontos com bônus por sequência de acertos, medalhas, ranking de alunos, turmas e escolas e a seção Você Sabia?, com textos curtos e fontes. Cada erro mostra uma explicação, sem tirar pontos, e o progresso fica salvo no aparelho.",
+    role: "Identidade visual e mascote do projeto, design da interface mobile e desenvolvimento do app em React e Vite, com testes da lógica de pontuação e dos jogos.",
+    tools: ["React", "Vite", "Vitest", "GitHub Pages"],
+    links: [
+      { label: "mateusnatal.github.io/projeto-ecotech", url: "https://mateusnatal.github.io/projeto-ecotech/" },
+      { label: "GitHub", url: "https://github.com/MateusNatal/projeto-ecotech" }
+    ],
+    en: {
+      category: "Web · Educational app",
+      description: "A gamified educational app that teaches children and teenagers how to dispose of e-waste and recycle. It started as a university extension project for the Systems Analysis and Development course, aligned with UN SDGs 4 and 13, and became an app that runs in the phone's browser. It has five mini-games (correct disposal, quiz, word search, jigsaw puzzle and drag-and-drop waste sorting), points with streak bonuses, medals, rankings of students, classes and schools, and a Did You Know? section with short, sourced texts. Every wrong answer shows an explanation without taking points away, and progress is saved on the device.",
+      role: "Project visual identity and mascot, mobile interface design and development of the app in React and Vite, with tests for the scoring and game logic."
+    }
+  },
   "roube-um-churrasco": {
     "cats": [
       "web"
@@ -430,7 +454,7 @@ export const PROJECTS = {
 
 export const FEATURED = ["marca-mn", "roube-um-churrasco", "gabriel-marques", "pixbot", "analytica"];
 
-export const ORDER = ["marca-mn","gabriel-marques","analytica","mix-economia","haras-conceicao","pixbot","sintonia","roube-um-churrasco","convite-casamento-lilian","cardapios","villa-smart-farm","drogaria-areal-placa","placa-obra-floramar","copos","amendoka-embalagens","trifecta-campanha"];
+export const ORDER = ["marca-mn","gabriel-marques","analytica","mix-economia","haras-conceicao","pixbot","sintonia","ecotech","roube-um-churrasco","convite-casamento-lilian","cardapios","villa-smart-farm","drogaria-areal-placa","placa-obra-floramar","copos","amendoka-embalagens","trifecta-campanha"];
 
 export const CATEGORIES = [
   { key: "identidade", label: "Identidade" },
