@@ -189,18 +189,19 @@ export const PROJECTS = {
       "assets/img/portfolio/mediapp-02-consultas.jpg",
       "assets/img/portfolio/mediapp-03-pacientes.jpg",
       "assets/img/portfolio/mediapp-04-receitas.jpg",
-      "assets/img/portfolio/mediapp-05-medicos.jpg"
+      "assets/img/portfolio/mediapp-05-medicos.jpg",
+      "assets/img/portfolio/mediapp-06-celular.jpg"
     ],
-    description: "Sistema para consultório médico, feito como projeto da disciplina de Programação II. O médico entra com login e senha e cadastra médicos, pacientes e consultas. Cada consulta pode ter receitas, que o sistema gera em PDF ou que recebem um arquivo enviado por upload. A API é organizada em rotas, serviços e repositórios, guarda as senhas com hash e protege as rotas com token JWT. As telas mostram dados fictícios.",
-    role: "Desenvolvimento full stack: front-end em Next.js, React e TypeScript, API REST em Node.js e Express com MongoDB, geração de PDF com PDFKit e testes dos repositórios com Jest em um MongoDB em memória.",
+    description: "Sistema para consultório médico, feito como projeto da disciplina de Programação II. O médico entra com login e senha e cadastra médicos, pacientes e consultas. Cada consulta pode ter receitas, que o sistema gera em PDF ou que recebem um arquivo enviado por upload. A API é organizada em rotas, serviços e repositórios, guarda as senhas com hash e protege as rotas com token JWT. A interface foi redesenhada com a identidade visual do MediApp: paleta em azul-marinho, teal e verde, painéis em vidro fosco, fundos com textura e layout que se adapta ao celular. As telas mostram dados fictícios.",
+    role: "Design de interface e desenvolvimento full stack: front-end em Next.js, React e TypeScript, API REST em Node.js e Express com MongoDB, geração de PDF com PDFKit e testes dos repositórios com Jest em um MongoDB em memória.",
     tools: ["Next.js", "React", "TypeScript", "Node.js", "Express", "MongoDB", "JWT", "Jest"],
     links: [
       { label: "GitHub", url: "https://github.com/MateusNatal/projeto-consultorio-medico" }
     ],
     en: {
       category: "Web · Full stack",
-      description: "A system for a medical office, built as a project for the Programming II course. Doctors sign in with a login and password and register doctors, patients and appointments. Each appointment can have prescriptions, which the system generates as a PDF or which receive an uploaded file. The API is organized into routes, services and repositories, stores passwords as hashes and protects its routes with a JWT token. The screens show fictional data.",
-      role: "Full stack development: Next.js, React and TypeScript front end, REST API in Node.js and Express with MongoDB, PDF generation with PDFKit and repository tests with Jest on an in-memory MongoDB."
+      description: "A system for a medical office, built as a project for the Programming II course. Doctors sign in with a login and password and register doctors, patients and appointments. Each appointment can have prescriptions, which the system generates as a PDF or which receive an uploaded file. The API is organized into routes, services and repositories, stores passwords as hashes and protects its routes with a JWT token. The interface was redesigned with the MediApp visual identity: a navy, teal and green palette, frosted glass panels, textured backgrounds and a layout that adapts to phones. The screens show fictional data.",
+      role: "Interface design and full stack development: Next.js, React and TypeScript front end, REST API in Node.js and Express with MongoDB, PDF generation with PDFKit and repository tests with Jest on an in-memory MongoDB."
     }
   },
   "roube-um-churrasco": {
