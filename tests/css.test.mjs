@@ -61,7 +61,7 @@ const EXACT_OK = ['[hidden]', '.menu:not(.is-open)', '.sr-only', 'dialog:not([op
 
 // Ruling B: peças decorativas / de interface (não conteúdo) que nascem ocultas por padrão.
 // Um seletor que COMEÇA por uma destas classes pode esconder sem .js-motion.
-const UI_CHROME_ALLOWLIST = ['.intro', '.index-preview', '.toast', '.cur-dot', '.cur-ring', '.menu', '.skip-link'];
+const UI_CHROME_ALLOWLIST = ['.intro', '.index-preview', '.toast', '.cur-dot', '.cur-ring', '.menu', '.skip-link', '.case-zoom', '.zoom', '.zoom__loading'];
 
 function selectorAllowed(sel) {
   if (sel.startsWith('.js-motion ') || sel.startsWith('html.js-motion ')) return true;

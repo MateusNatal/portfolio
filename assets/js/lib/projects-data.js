@@ -104,6 +104,71 @@ export const PROJECTS = {
       role: "Visual identity, interface design (UI/UX) and product development in React, TypeScript and Vite, with Supabase, Vercel Functions and the Gemini API."
     }
   },
+  "mora": {
+    cats: ["identidade", "embalagens"],
+    title: "MORA Skincare Vegano",
+    category: "Identidade visual · Embalagens · IA",
+    images: [
+      "assets/img/portfolio/mora-01-logo.jpg",
+      "assets/img/portfolio/mora-02-logo-cetim.jpg",
+      "assets/img/portfolio/mora-03-conceito.jpg",
+      "assets/img/portfolio/mora-04-conceito-infografico.jpg",
+      "assets/img/portfolio/mora-05-paleta.jpg",
+      "assets/img/portfolio/mora-06-tipografia.jpg",
+      "assets/img/portfolio/mora-07-padrao-floral.jpg",
+      "assets/img/portfolio/mora-08-padrao-ondas.jpg",
+      "assets/img/portfolio/mora-09-moodboard-marca.jpg",
+      "assets/img/portfolio/mora-10-kit-caixa.jpg",
+      "assets/img/portfolio/mora-11-caixa-fita.jpg",
+      "assets/img/portfolio/mora-12-caixa-aberta-selo.jpg",
+      "assets/img/portfolio/mora-13-sacola-caixa-presente.jpg",
+      "assets/img/portfolio/mora-14-sacola-e-caixa.jpg",
+      "assets/img/portfolio/mora-15-sacola.jpg",
+      "assets/img/portfolio/mora-16-toalha-spa.jpg",
+      "assets/img/portfolio/mora-17-anuncio-serum.jpg",
+      "assets/img/portfolio/mora-18-serum-rosto.jpg",
+      "assets/img/portfolio/mora-19-serum-cascata.jpg",
+      "assets/img/portfolio/mora-20-serum-por-do-sol.jpg",
+      "assets/img/portfolio/mora-21-trio-pedra.jpg",
+      "assets/img/portfolio/mora-22-ritual.jpg",
+      "assets/img/portfolio/mora-23-linha-luz-dourada.jpg",
+      "assets/img/portfolio/mora-24-mascara-pedra.jpg",
+      "assets/img/portfolio/mora-25-fragrancia.jpg",
+      "assets/img/portfolio/mora-26-piscina.jpg"
+    ],
+    // cada imagem X também existe como X-full.webp (o original, para a visualização ampliada)
+    zoom: true,
+    description: "MORA é uma marca fictícia de skincare vegano criada no curso Design com IA, da EBAC: uma imersão de 4 horas, em dois dias, sobre como usar inteligências artificiais no processo de branding. A proposta era construir uma marca inteira só com prompts, do nome à campanha de lançamento, tratando a IA como parceira criativa e não como atalho. O nome junta Moderno e Raro, e a marca promete revelar o que há de mais valioso em cada pessoa, com sofisticação, cuidado e autoestima.",
+    role: "Direção criativa do projeto com IA: escrita e refinamento dos prompts, curadoria do moodboard, escolha do conceito, do logotipo, da paleta e da tipografia, seleção das imagens geradas e montagem da apresentação final.",
+    problem: "O briefing pedia uma marca brasileira de skincare vegano para pessoas de 25 a 40 anos, urbanas e interessadas em bem-estar e consumo consciente, com lançamento de um sérum hidratante facial de 30 ml. Os entregáveis eram nome, conceito, moodboard, logotipo, paleta, tipografia, embalagem e fotografia publicitária, fugindo dos clichês do setor.",
+    solution: "Um território quente e noturno, em vez do branco e verde comuns às marcas veganas: vinho profundo (#5B1F2A) com dourado suave (#C9A24A), creme natural (#F8E6D0) e verde botânico (#2E4D26). O logotipo une duas folhas em forma de coroa a uma serifa clássica; a Cormorant Garamond assina os títulos e a Montserrat os textos. A linguagem se completa com um padrão floral geométrico, embalagens em vinho e dourado e uma fotografia de luz âmbar, com pedra, água e folhagem.",
+    process: [
+      "Um master prompt colocou a IA no papel de diretor criativo, com etapas de imersão, pesquisa, plataforma de marca, rotas criativas, identidade, aplicações e crítica, e com a regra de não inventar dados nem soluções genéricas.",
+      "Análise do briefing: desafio estratégico, desejos do público, oportunidades de diferenciação e clichês a evitar, separando fatos de hipóteses.",
+      "Moodboard com referências de fotografia de cosméticos para definir luz, composição, materiais e paleta.",
+      "Conceito, naming, logotipo, paleta e tipografia, refinados em várias rodadas de prompt.",
+      "Aplicações geradas por IA: kit, caixas, sacola, anúncio e fotos de produto, com curadoria para manter a mesma linguagem em todas as peças.",
+      "Apresentação final da marca montada no Photoshop."
+    ],
+    learnings: "A IA acelera muito a exploração, mas o resultado depende de quem dirige: prompts com papel, etapas e restrições claras rendem peças coerentes, e a curadoria é o que transforma imagens soltas em sistema. Olhando com distância crítica, a direção ficou mais próxima do luxo do que do premium acessível pedido no briefing, e o verde da paleta ainda aparece pouco nas peças; são os primeiros ajustes numa próxima versão.",
+    en: {
+      title: "MORA Vegan Skincare",
+      category: "Visual identity · Packaging · AI",
+      description: "MORA is a fictional vegan skincare brand created in the Design com IA course at EBAC: a 4-hour, two-day immersion in using artificial intelligence in the branding process. The goal was to build an entire brand with prompts alone, from the name to the launch campaign, treating AI as a creative partner rather than a shortcut. The name combines the Portuguese words Moderno (modern) and Raro (rare), and the brand promises to reveal what is most valuable in each person, with sophistication, care and self-esteem.",
+      role: "Creative direction of an AI-driven project: writing and refining the prompts, curating the moodboard, choosing the concept, logo, palette and typography, selecting the generated images and putting together the final presentation.",
+      problem: "The brief asked for a Brazilian vegan skincare brand for urban 25 to 40 year olds interested in well-being and conscious consumption, launching with a 30 ml hydrating facial serum. The deliverables were name, concept, moodboard, logo, palette, typography, packaging and advertising photography, steering clear of the category's clichés.",
+      solution: "A warm, nocturnal territory instead of the white and green common to vegan brands: deep wine (#5B1F2A) with soft gold (#C9A24A), natural cream (#F8E6D0) and botanical green (#2E4D26). The logo pairs two leaves shaped like a crown with a classic serif; Cormorant Garamond sets the headlines and Montserrat the text. The language is completed by a geometric floral pattern, wine and gold packaging and amber-lit photography with stone, water and foliage.",
+      process: [
+        "A master prompt cast the AI as creative director, with stages for immersion, research, brand platform, creative routes, identity, applications and critique, and a rule against inventing data or settling for generic solutions.",
+        "Brief analysis: strategic challenge, audience desires, opportunities to stand out and clichés to avoid, separating facts from hypotheses.",
+        "A moodboard of cosmetics photography references to define light, composition, materials and palette.",
+        "Concept, naming, logo, palette and typography, refined over several rounds of prompting.",
+        "AI-generated applications: kit, boxes, shopping bag, ad and product shots, curated to keep the same language across every piece.",
+        "Final brand presentation assembled in Photoshop."
+      ],
+      learnings: "AI speeds up exploration enormously, but the result depends on who is directing: prompts with a clear role, stages and constraints produce coherent pieces, and curation is what turns loose images into a system. Looking back critically, the direction ended up closer to luxury than to the accessible premium the brief asked for, and the palette's green still shows up little in the pieces; those are the first adjustments for a next version."
+    }
+  },
   "pixbot": {
     cats: ["web"],
     title: "Pixbot",
@@ -480,7 +545,7 @@ export const PROJECTS = {
 
 export const FEATURED = ["marca-mn", "roube-um-churrasco", "gabriel-marques", "pixbot", "analytica"];
 
-export const ORDER = ["marca-mn","gabriel-marques","analytica","mix-economia","haras-conceicao","pixbot","sintonia","ecotech","mediapp","roube-um-churrasco","convite-casamento-lilian","cardapios","villa-smart-farm","drogaria-areal-placa","placa-obra-floramar","copos","amendoka-embalagens","trifecta-campanha"];
+export const ORDER = ["marca-mn","gabriel-marques","analytica","mix-economia","haras-conceicao","mora","pixbot","sintonia","ecotech","mediapp","roube-um-churrasco","convite-casamento-lilian","cardapios","villa-smart-farm","drogaria-areal-placa","placa-obra-floramar","copos","amendoka-embalagens","trifecta-campanha"];
 
 export const CATEGORIES = [
   { key: "identidade", label: "Identidade" },

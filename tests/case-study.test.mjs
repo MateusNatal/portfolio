@@ -82,3 +82,12 @@ test('buildCaseHtml: links só com esquema seguro (http, https, mailto ou relati
   // nenhum link seguro: sem bloco de links
   assert.doesNotMatch(buildCaseHtml('analytica', { ...PROJECTS.analytica, links: links.slice(0, 4) }, 'pt', s => s, 'page'), /case-links/);
 });
+
+test('buildCaseHtml: cada imagem aponta para a versão ampliada (original com zoom: true, senão a de 2400)', () => {
+  const mora = buildCaseHtml('mora', PROJECTS.mora, 'pt', s => s, 'page');
+  assert.match(mora, /data-zoom="assets\/img\/portfolio\/mora-01-logo-full\.webp"/);
+  assert.equal((mora.match(/data-zoom="/g) || []).length, PROJECTS.mora.images.length);
+  const outro = buildCaseHtml('analytica', PROJECTS.analytica, 'pt', s => s, 'page');
+  assert.match(outro, /data-zoom="assets\/img\/portfolio\/analytica-logo-principal-2400\.webp"/);
+  assert.match(outro, /data-zoom-open[^>]*title="Ampliar imagem"/);
+});

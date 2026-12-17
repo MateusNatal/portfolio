@@ -8,6 +8,7 @@
 import { PROJECTS, ORDER, field } from './lib/projects-data.js';
 import { wrapIndex } from './lib/util.js';
 import { reducedMotion } from './lib/env.js';
+import { openZoom } from './zoom.js';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export function escapeHtml(text) {
@@ -27,6 +28,16 @@ export function pictureHtml(src, alt, { sizes = '100vw', eager = false, cls = ''
     '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async">' +
     '</picture>';
 }
+
+/**
+ * Imagem da visualização ampliada: o original (X-full.webp) nos projetos com zoom: true,
+ * senão a prancha de 2400 px.
+ */
+export function zoomSrc(src, project) {
+  return src.replace(/\.(jpe?g|png)$/i, '') + (project && project.zoom ? '-full.webp' : '-2400.webp');
+}
+
+const I_ZOOM = '<svg class="case-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM13 6.5a6.47 6.47 0 0 1-1.42 4.06l3.28 3.29a.5.5 0 0 1-.71.7l-3.28-3.28A6.5 6.5 0 1 1 13 6.5zM6.5 3.5a.5.5 0 0 1 .5.5v2h2a.5.5 0 0 1 0 1H7v2a.5.5 0 0 1-1 0V7H4a.5.5 0 0 1 0-1h2V4a.5.5 0 0 1 .5-.5z"/></svg>';
 
 /** Capa pequena (WebP 800) de um projeto, para prévias e miniaturas. */
 export function coverThumb(project) {
@@ -56,14 +67,15 @@ function galleryHtml(project, lang, t) {
   const slides = project.images.map((src, i) => {
     const alt = title + (lang === 'en' ? ': image ' + (i + 1) + ' of ' + total : ': imagem ' + (i + 1) + ' de ' + total);
     // fundo: a mesma imagem ampliada e desfocada (vidro), para não sobrar vazio quando a proporção não bate
-    return '<figure class="case-slide" data-slide="' + i + '">' +
+    return '<figure class="case-slide" data-slide="' + i + '" data-zoom="' + escapeHtml(zoomSrc(src, project)) + '" data-cursor="Ampliar">' +
       '<img class="case-slide__bg" src="' + escapeHtml(src.replace(/\.(jpe?g|png)$/i, '')) + '-800.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
       pictureHtml(src, alt, { sizes: '(max-width: 600px) 92vw, 78vw', eager: i === 0 }) +
+      '<button type="button" class="case-zoom" data-zoom-open tabindex="-1" aria-hidden="true" title="' + escapeHtml(t('Ampliar imagem')) + '">' + I_ZOOM + '</button>' +
       '</figure>';
   }).join('');
   const single = total < 2;
   return '<div class="case-gallery' + (single ? ' is-single' : '') + '" data-gallery>' +
-    '<div class="case-track" data-gallery-track data-lenis-prevent tabindex="0" role="group" aria-label="' + escapeHtml(t('Imagens do projeto. Use as setas para navegar.')) + '">' + slides + '</div>' +
+    '<div class="case-track" data-gallery-track data-lenis-prevent tabindex="0" role="group" aria-label="' + escapeHtml(t('Imagens do projeto. Use as setas para navegar e Enter para ampliar.')) + '">' + slides + '</div>' +
     '<div class="case-gallery-bar">' +
       '<span class="case-count" aria-live="polite"><span data-gallery-current>01</span> / ' + pad2(total) + '</span>' +
       '<span class="case-progress" aria-hidden="true"><i data-gallery-progress style="--p:' + (1 / total).toFixed(4) + '"></i></span>' +
@@ -366,10 +378,20 @@ export function initGallery(el) {
   track.addEventListener('scrollend', () => { lockUntil = 0; paint(nearest()); });
   prev?.addEventListener('click', onPrev);
   next?.addEventListener('click', onNext);
-  // clique numa imagem vizinha (que aparece pela borda) leva até ela
+  // clique numa imagem vizinha (que aparece pela borda) leva até ela; na imagem atual, abre ampliada
+  const zoomItems = slides.map((s) => ({ src: s.dataset.zoom, alt: s.querySelector('picture img')?.alt || '' }));
+  const zoom = (k) => openZoom(zoomItems, k, { trigger: track, onIndex: (j) => go(j, true) });
   track.addEventListener('click', (e) => {
     const s = e.target.closest('.case-slide');
-    if (s && !s.classList.contains('is-current')) go(slides.indexOf(s));
+    if (!s) return;
+    if (!s.classList.contains('is-current')) go(slides.indexOf(s));
+    else if (s.dataset.zoom) zoom(slides.indexOf(s));
+  });
+  // Enter na galeria abre a imagem atual ampliada
+  track.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.target !== track) return;
+    e.preventDefault();
+    zoom(api.index);
   });
   cur.textContent = '';
   paint(0);

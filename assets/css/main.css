@@ -2404,3 +2404,155 @@ html.lenis, html.lenis body { height: auto; }
 .details-footer { padding-top: 0; }
 .details-footer .footer__legal { border-top: 1px solid var(--line); margin-top: 32px; }
 .topbar a.pill { text-decoration: none; gap: 6px; }
+
+/* ======================================================================
+   Imagem ampliada com zoom (assets/js/zoom.js)
+   ====================================================================== */
+.case-slide.is-current { cursor: zoom-in; }
+.case-zoom {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: rgba(6,7,10,.55);
+  color: var(--paper);
+  backdrop-filter: var(--glass-blur);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--d-micro) var(--e-out), transform var(--d-micro) var(--e-out), background var(--d-micro);
+  pointer-events: none;
+}
+.case-zoom .case-ico { width: 18px; height: 18px; fill: currentColor; }
+.case-slide.is-current .case-zoom { opacity: 1; transform: none; pointer-events: auto; }
+.case-slide.is-current:hover .case-zoom { background: var(--paper); color: var(--ink); }
+
+.zoom {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+}
+.zoom::backdrop { background: var(--ink); }
+.zoom__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: zoom-in;
+  user-select: none;
+}
+.zoom.is-zoomed .zoom__stage { cursor: grab; }
+.zoom.is-grabbing .zoom__stage { cursor: grabbing; }
+.zoom__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  max-height: none;
+  transform-origin: 0 0;
+  will-change: transform;
+  image-rendering: auto;
+  -webkit-user-drag: none;
+}
+.zoom.is-loading .zoom__img { opacity: 0; }
+.zoom__loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 2px solid rgba(238,235,228,.18);
+  border-top-color: var(--paper);
+  border-radius: 50%;
+  opacity: 0;
+  animation: zoom-spin .8s linear infinite;
+  pointer-events: none;
+}
+.zoom.is-loading .zoom__loading { opacity: 1; }
+@keyframes zoom-spin { to { transform: rotate(360deg); } }
+.zoom__bar {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.zoom__bar > * { pointer-events: auto; }
+.zoom__bar--top {
+  top: 0;
+  left: 0;
+  right: 0;
+  justify-content: space-between;
+  padding: 16px var(--gutter);
+  transform: none;
+  background: linear-gradient(rgba(6,7,10,.7), rgba(6,7,10,0));
+}
+.zoom__bar--bottom {
+  bottom: 18px;
+  padding: 6px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: rgba(16,18,22,.72);
+  backdrop-filter: var(--glass-blur);
+}
+.zoom__count, .zoom__pct, .zoom__hint {
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.zoom__hint { color: var(--mist); }
+.zoom__pct { min-width: 52px; text-align: center; color: var(--paper-soft); }
+.zoom__btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background var(--d-micro), color var(--d-micro), border-color var(--d-micro);
+}
+.zoom__btn svg { width: 16px; height: 16px; fill: currentColor; }
+.zoom__btn:hover, .zoom__btn:focus-visible { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.zoom__btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.zoom__nav {
+  position: absolute;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  background: rgba(16,18,22,.6);
+  backdrop-filter: var(--glass-blur);
+}
+.zoom__nav--prev { left: var(--gutter); }
+.zoom__nav--next { right: var(--gutter); }
+@media (max-width: 600px) {
+  .zoom__hint { display: none; }
+  .zoom__nav { top: auto; bottom: 18px; margin-top: 0; width: 46px; height: 46px; }
+  .zoom__bar--bottom { bottom: 18px; }
+  .case-zoom { opacity: 1; transform: none; width: 36px; height: 36px; right: 10px; bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zoom__loading { animation-duration: 2.4s; }
+}

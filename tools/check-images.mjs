@@ -5,9 +5,11 @@
 //    largura direto do original numa reamostragem só. Escala da arte: no máximo 1,8x em 2400 e
 //    sem ampliar em 1600, a não ser nas imagens de AMPLIACAO_ACEITA (originais pequenos que ainda
 //    esperam uma versão maior).
+// 3. Projetos com zoom: true precisam de X-full.webp (o original) para cada imagem.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PROJECTS } from '../assets/js/lib/projects-data.js';
 
 export const AMPLIACAO_ACEITA = new Set([
   'convite-casamento-lilian-cartao', // original 592 px
@@ -43,6 +45,15 @@ export function checkImages(root) {
       const size = webpSize(readFileSync(f));
       if (!size) errors.push(`${n}-${w}.webp não é um webp válido`);
       else if (size.w !== w) errors.push(`${n}-${w}.webp tem ${size.w} px de largura`);
+    }
+  }
+
+  // 3. Projetos com zoom: true têm o original de cada imagem como X-full.webp (visualização ampliada).
+  for (const [slug, p] of Object.entries(PROJECTS)) {
+    if (!p.zoom) continue;
+    for (const src of p.images) {
+      const n = src.replace(/^.*\//, '').replace(/\.(jpe?g|png)$/i, '');
+      if (!existsSync(resolve(dir, `${n}-full.webp`))) errors.push(`${slug}: ${n}-full.webp não existe (zoom: true)`);
     }
   }
 

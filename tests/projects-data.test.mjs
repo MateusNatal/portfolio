@@ -8,8 +8,8 @@ import { countByCategory } from '../assets/js/lib/util.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('18 projetos e ORDER consistente', () => {
-  assert.equal(Object.keys(PROJECTS).length, 18);
+test('19 projetos e ORDER consistente', () => {
+  assert.equal(Object.keys(PROJECTS).length, 19);
   assert.deepEqual([...ORDER].sort(), Object.keys(PROJECTS).sort());
   FEATURED.forEach((s) => assert.ok(PROJECTS[s], s));
 });
@@ -34,5 +34,5 @@ test('field respeita idioma e não falha sem p.en', () => {
 
 test('contagem por categoria', () => {
   assert.deepEqual(countByCategory(Object.values(PROJECTS)),
-    { '*': 18, identidade: 5, impressos: 3, placas: 2, produtos: 2, embalagens: 2, web: 7 });
+    { '*': 19, identidade: 6, impressos: 3, placas: 2, produtos: 2, embalagens: 3, web: 7 });
 });
