@@ -607,7 +607,7 @@
   "escala2400": 0.794,
   "escala1600": 0.5293
  },
- "mora-01-logo": {
+ "mora-01-capa": {
   "origem": [
    1672,
    941
@@ -615,7 +615,7 @@
   "escala2400": 1.1265,
   "escala1600": 0.751
  },
- "mora-02-logo-cetim": {
+ "mora-02-conceito": {
   "origem": [
    1672,
    941
@@ -623,7 +623,7 @@
   "escala2400": 1.1265,
   "escala1600": 0.751
  },
- "mora-03-conceito": {
+ "mora-03-atributos": {
   "origem": [
    1672,
    941
@@ -631,7 +631,7 @@
   "escala2400": 1.1265,
   "escala1600": 0.751
  },
- "mora-04-conceito-infografico": {
+ "mora-04-paleta": {
   "origem": [
    1672,
    941
@@ -639,7 +639,7 @@
   "escala2400": 1.1265,
   "escala1600": 0.751
  },
- "mora-05-paleta": {
+ "mora-05-tipografia": {
   "origem": [
    1672,
    941
@@ -647,7 +647,7 @@
   "escala2400": 1.1265,
   "escala1600": 0.751
  },
- "mora-06-tipografia": {
+ "mora-06-moodboard": {
   "origem": [
    1672,
    941
@@ -655,119 +655,7 @@
   "escala2400": 1.1265,
   "escala1600": 0.751
  },
- "mora-07-padrao-floral": {
-  "origem": [
-   1024,
-   1536
-  ],
-  "escala2400": 0.6901,
-  "escala1600": 0.4601
- },
- "mora-08-padrao-ondas": {
-  "origem": [
-   1024,
-   1536
-  ],
-  "escala2400": 0.6901,
-  "escala1600": 0.4601
- },
- "mora-09-moodboard-marca": {
-  "origem": [
-   1672,
-   941
-  ],
-  "escala2400": 1.1265,
-  "escala1600": 0.751
- },
- "mora-10-kit-caixa": {
-  "origem": [
-   1312,
-   1199
-  ],
-  "escala2400": 0.8841,
-  "escala1600": 0.5894
- },
- "mora-11-caixa-fita": {
-  "origem": [
-   1535,
-   1024
-  ],
-  "escala2400": 1.0352,
-  "escala1600": 0.6901
- },
- "mora-12-caixa-aberta-selo": {
-  "origem": [
-   1024,
-   1536
-  ],
-  "escala2400": 0.6901,
-  "escala1600": 0.4601
- },
- "mora-13-sacola-caixa-presente": {
-  "origem": [
-   1024,
-   1536
-  ],
-  "escala2400": 0.6901,
-  "escala1600": 0.4601
- },
- "mora-14-sacola-e-caixa": {
-  "origem": [
-   1087,
-   1446
-  ],
-  "escala2400": 0.7331,
-  "escala1600": 0.4887
- },
- "mora-15-sacola": {
-  "origem": [
-   1086,
-   1448
-  ],
-  "escala2400": 0.732,
-  "escala1600": 0.488
- },
- "mora-16-toalha-spa": {
-  "origem": [
-   1086,
-   1448
-  ],
-  "escala2400": 0.732,
-  "escala1600": 0.488
- },
- "mora-17-anuncio-serum": {
-  "origem": [
-   1122,
-   1402
-  ],
-  "escala2400": 0.7561,
-  "escala1600": 0.504
- },
- "mora-18-serum-rosto": {
-  "origem": [
-   1122,
-   1402
-  ],
-  "escala2400": 0.7561,
-  "escala1600": 0.504
- },
- "mora-19-serum-cascata": {
-  "origem": [
-   1095,
-   1437
-  ],
-  "escala2400": 0.7376,
-  "escala1600": 0.4918
- },
- "mora-20-serum-por-do-sol": {
-  "origem": [
-   1086,
-   1448
-  ],
-  "escala2400": 0.732,
-  "escala1600": 0.488
- },
- "mora-21-trio-pedra": {
+ "mora-09-linha": {
   "origem": [
    1199,
    1312
@@ -775,45 +663,21 @@
   "escala2400": 0.8079,
   "escala1600": 0.5386
  },
- "mora-22-ritual": {
+ "mora-12-padroes": {
   "origem": [
-   1086,
-   1448
+   3840,
+   1920
   ],
-  "escala2400": 0.732,
-  "escala1600": 0.488
+  "escala2400": 0.5521,
+  "escala1600": 0.3681
  },
- "mora-23-linha-luz-dourada": {
+ "mora-13-certificado": {
   "origem": [
-   1086,
-   1448
+   3708,
+   2680
   ],
-  "escala2400": 0.732,
-  "escala1600": 0.488
- },
- "mora-24-mascara-pedra": {
-  "origem": [
-   1086,
-   1448
-  ],
-  "escala2400": 0.732,
-  "escala1600": 0.488
- },
- "mora-25-fragrancia": {
-  "origem": [
-   941,
-   1671
-  ],
-  "escala2400": 0.6344,
-  "escala1600": 0.4229
- },
- "mora-26-piscina": {
-  "origem": [
-   1086,
-   1448
-  ],
-  "escala2400": 0.732,
-  "escala1600": 0.488
+  "escala2400": 0.3955,
+  "escala1600": 0.2637
  },
  "palmeiras-arte-copo": {
   "origem": [

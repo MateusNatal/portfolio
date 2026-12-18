@@ -16,10 +16,7 @@ MANIFESTO = Path(__file__).resolve().parent / "manifesto.json"
 
 W, H = C.W, C.H
 Q = 88
-# projetos com pranchas em qualidade maior e com o original exportado como X-full.webp (zoom do estudo de caso)
-QUALIDADE = {"mora": 94}
-ORIGINAL_ZOOM = {"mora"}
-Q_FULL = 95
+Q_FULL = 95   # X-full.webp, o original para o zoom do estudo de caso (usado em mora.py)
 
 
 def export(img, out_dir, name):
@@ -127,19 +124,6 @@ P = {
     "villa-smart-farm": ((90, 170, 70), "Villa Smart Farm", "Impressos", [
         ("villa-farm-folheto-mockup", "Folheto · mockup"), ("villa-farm-folheto", "Folheto"),
         ("villa-farm-instrucoes", "Instruções"), ("villa-farm-logo", "Logotipo")]),
-    "mora": ((201, 162, 74), "MORA · skincare vegano", "Identidade visual · Embalagens · IA", [
-        ("mora-01-logo", "Logotipo"), ("mora-02-logo-cetim", "Logotipo em cetim"), ("mora-03-conceito", "Conceito MO | RA"),
-        ("mora-04-conceito-infografico", "Conceito e atributos"), ("mora-05-paleta", "Paleta de cores"),
-        ("mora-06-tipografia", "Tipografia"), ("mora-07-padrao-floral", "Padrão floral geométrico"),
-        ("mora-08-padrao-ondas", "Padrão de ondas"), ("mora-09-moodboard-marca", "Moodboard da marca"),
-        ("mora-10-kit-caixa", "Kit da linha"), ("mora-11-caixa-fita", "Caixa presente"),
-        ("mora-12-caixa-aberta-selo", "Caixa aberta e selo"), ("mora-13-sacola-caixa-presente", "Sacola e caixa com laço"),
-        ("mora-14-sacola-e-caixa", "Sacola e caixa"), ("mora-15-sacola", "Sacola"), ("mora-16-toalha-spa", "Toalha"),
-        ("mora-17-anuncio-serum", "Anúncio do sérum"), ("mora-18-serum-rosto", "Fotografia com modelo"),
-        ("mora-19-serum-cascata", "Sérum facial"), ("mora-20-serum-por-do-sol", "Sérum e caixa"),
-        ("mora-21-trio-pedra", "Linha completa"), ("mora-22-ritual", "Ritual de skincare"),
-        ("mora-23-linha-luz-dourada", "Hidratante e creme"), ("mora-24-mascara-pedra", "Máscara facial"),
-        ("mora-25-fragrancia", "Fotografia de mão"), ("mora-26-piscina", "Fotografia de verão")]),
     "amendoka-embalagens": ((210, 150, 40), "Amendo’Ká · embalagens", "Embalagens", [
         ("amendoka-01-capa", "Linha de rótulos"), ("amendoka-02-rotulo", "Rótulo"), ("amendoka-03-rotulo", "Rótulo"),
         ("amendoka-04-rotulo", "Rótulo")]),
@@ -210,9 +194,7 @@ def run(orig, out, which, data_js=None):
         for i, (f, cap) in enumerate(items, 1):
             src = fonte(orig, f)
             v = board_variants(src, acc, tag, i, cap, foot if i == 1 else None)
-            export_variants(v, out, f, QUALIDADE.get(slug, Q))
-            if slug in ORIGINAL_ZOOM:
-                export_full(src, out, f)
+            export_variants(v, out, f)
 
 
 if __name__ == "__main__":

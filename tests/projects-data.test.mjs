@@ -16,8 +16,8 @@ test('19 projetos e ORDER consistente', () => {
 
 test('cada projeto tem cats válidas, imagens existentes e nenhum campo inventado', () => {
   // ferramentas e links só onde a fonte é documentada (README / documentos dos próprios projetos;
-  // no Roube um Churrasco, os links das redes foram passados pelo autor)
-  const COM_FONTE = ['analytica', 'pixbot', 'roube-um-churrasco', 'sintonia', 'ecotech', 'mediapp'];
+  // no Roube um Churrasco, os links das redes foram passados pelo autor; na MORA, a declaração de participação da EBAC)
+  const COM_FONTE = ['analytica', 'pixbot', 'roube-um-churrasco', 'sintonia', 'ecotech', 'mediapp', 'mora'];
   for (const [slug, p] of Object.entries(PROJECTS)) {
     assert.ok(p.cats.length && p.cats.every((c) => CATEGORIES.some((k) => k.key === c)));
     p.images.forEach((src) => assert.ok(existsSync(resolve(root, src)), src));

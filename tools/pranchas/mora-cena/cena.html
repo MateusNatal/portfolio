@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>MORA: padrões aplicados (render)</title>
+<style>body{margin:0;background:#111;color:#ccc;font:14px monospace}canvas{width:100%;display:block}</style></head>
+<body><canvas id="c"></canvas><p id="s">carregando</p>
+<script>
+// Traçador de caminhos em WebGL 2: caixa, lata, papel de presente e cartões com os padrões da MORA.
+const FS = `#version 300 es
+precision highp float; precision highp int;
+uniform vec2 R; uniform uint seed;
+uniform sampler2D tF, tM, tO, tL, tS;
+out vec4 outc;
+uint st;
+float rnd(){ st = st*747796405u+2891336453u; uint w=((st>>((st>>28u)+4u))^st)*277803737u; w=(w>>22u)^w; return float(w)/4294967296.0; }
+const float PI=3.14159265;
+mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }
+float rbox(vec3 p, vec3 b, float r){ vec3 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r; }
+float rcyl(vec3 p, float ra, float h, float r){ vec2 d=abs(vec2(length(p.xz),p.y))-vec2(ra,h)+r; return min(max(d.x,d.y),0.)+length(max(d,0.))-r; }
+// espaço local de cada peça
+vec3 lBox(vec3 p){ p-=vec3(.98,1.262,-.5); p.xz=rot(-.42)*p.xz; return p; }
+vec3 lTube(vec3 p){ p-=vec3(-.5,.3,-.2); p.xz=rot(.3)*p.xz; return p; }
+vec3 lRoll(vec3 p){ p-=vec3(-2.72,.0,.12); p.xz=rot(-.22)*p.xz; return p; }
+vec3 lC1(vec3 p){ p-=vec3(2.2,.018,1.3); p.xz=rot(.32)*p.xz; return p; }
+vec3 lC2(vec3 p){ p-=vec3(.55,.018,1.5); p.xz=rot(-.2)*p.xz; return p; }
+const vec3 BB=vec3(.64,.96,.4);
+float sheetY(float z){ return .004+.06*smoothstep(1.25,1.75,z)*smoothstep(1.25,1.75,z); }
+vec2 map(vec3 p){
+  // chão e fundo com curva contínua
+  float a=p.y, b=p.z+3.4; vec2 q=max(vec2(1.2-a,1.2-b),0.);
+  float d=(a<1.2&&b<1.2)? 1.2-length(q) : min(a,b);
+  vec2 r=vec2(d,1.);
+  d=rbox(p-vec3(.42,.15,-.42),vec3(1.85,.15,.92),.025); if(d<r.x) r=vec2(d,2.);
+  d=rbox(lBox(p),BB,.012); if(d<r.x) r=vec2(d,3.);
+  vec3 t=lTube(p);
+  d=rcyl(t-vec3(0,.56,0),.43,.56,.012); if(d<r.x) r=vec2(d,4.);
+  d=rcyl(t-vec3(0,1.2,0),.44,.1,.022); if(d<r.x) r=vec2(d,5.);
+  d=rcyl(t-vec3(0,.03,0),.437,.03,.01); if(d<r.x) r=vec2(d,5.);
+  vec3 l=lRoll(p); vec3 c=vec3(l.y-.2,l.x,l.z);
+  d=rcyl(c,.2,1.02,.004); d=max(d,-(length(c.xz)-.13)); if(d<r.x) r=vec2(d,6.);
+  d=rbox(vec3(l.x,l.y-sheetY(l.z),l.z-.9),vec3(1.02,.004,.9),.002)*.9; if(d<r.x) r=vec2(d,7.);
+  d=rbox(lC1(p),vec3(.72,.014,.46),.006); if(d<r.x) r=vec2(d,8.);
+  d=rbox(lC2(p),vec3(.66,.014,.42),.006); if(d<r.x) r=vec2(d,9.);
+  return r;
+}
+vec3 nrm(vec3 p){ const vec2 e=vec2(.0006,-.0006); return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x); }
+bool march(vec3 o, vec3 d, float tm, out float t, out float id){
+  t=0.; id=0.;
+  for(int i=0;i<150;i++){ vec2 h=map(o+d*t); if(h.x<.0004*(1.+t*.3)){ id=h.y; return true; } t+=h.x; if(t>tm) return false; }
+  return false;
+}
+vec3 lin(vec3 c){ return pow(c,vec3(2.2)); }
+// sombra de folhas: ramos com folhas em amêndoa, no plano perpendicular à luz
+const vec3 L0=normalize(vec3(.78,.74,.62));
+float leaf(vec2 p, float l, float w){ p.x-=l*.5; float k=p.x/(l*.5); return abs(p.y)-w*(1.-k*k); }
+float ramo(vec2 p, float a, float s){
+  p=rot(a)*p/s; float d=abs(p.y-.06*sin(p.x*1.4))-.012; if(p.x<0.||p.x>3.) d=1.;
+  for(int i=0;i<9;i++){ float x=.25+float(i)*.31; float sg=(i%2==0)?1.:-1.; vec2 q=p-vec2(x,.06*sin(x*1.4)); q=rot(sg*.8)*q; d=min(d,leaf(q,.78,.13)); }
+  return d*s;
+}
+float gobo(vec3 p, vec3 l){
+  vec3 u=normalize(cross(L0,vec3(0,1,0))), v=cross(u,L0);
+  float t=(5.-dot(p,L0))/dot(l,L0); vec3 q=p+l*t; vec2 g=vec2(dot(q,u),dot(q,v));
+  float d=ramo(g-vec2(-3.5,1.9),.35,1.05);
+  d=min(d,ramo(g-vec2(-3.3,.1),-.15,.9));
+  d=min(d,ramo(g-vec2(3.9,2.5),2.75,1.1));
+  return d<0.?.12:1.;
+}
+vec3 env(vec3 d){
+  vec3 c=mix(vec3(.05,.022,.02),vec3(.16,.08,.06),smoothstep(-.2,1.,d.y));
+  // rebatedores: faixa quente à esquerda, painel grande no alto, filete à direita
+  c+=vec3(2.6,1.55,1.0)*smoothstep(.12,.0,abs(d.x+.78)-.1)*smoothstep(-.1,.1,d.y)*smoothstep(.95,.7,d.y);
+  c+=vec3(2.6,1.9,1.45)*smoothstep(.1,0.,abs(d.x-.1)-.4)*smoothstep(.1,0.,abs(d.y-.72)-.14)*step(0.,d.z);
+  c+=vec3(3.2,2.0,1.2)*smoothstep(.06,0.,abs(d.x-.9)-.05)*smoothstep(0.,.2,d.y);
+  return c;
+}
+struct M{ vec3 alb; float metal; float rough; float spec; vec3 n; };
+const vec3 OURO=vec3(.98,.66,.30);
+float fm(vec2 uv){ return texture(tM,uv).r; }
+void floral(inout M m, vec2 uv, vec3 T, vec3 B, float k){
+  // uv em unidades do mundo * k repetições
+  uv=uv*k; uv.y*=1024./1690.; uv*=1.;
+  vec3 c=lin(texture(tF,uv).rgb);
+  float g=fm(uv), e=.0016; vec2 gr=vec2(fm(uv+vec2(e,0))-g,fm(uv+vec2(0,e))-g);
+  m.n=normalize(m.n-(T*gr.x+B*gr.y)*.55);
+  m.alb=mix(c*vec3(1.25,1.5,2.1),OURO*.85,g); m.metal=g*.92; m.rough=mix(.42,.27,g); m.spec=.045;
+}
+void foil(inout M m, float g){ m.alb=mix(m.alb,OURO,g); m.metal=mix(m.metal,.5,g); m.rough=mix(m.rough,.28,g); }
+M mat(float id, vec3 p, vec3 n){
+  M m; m.n=n; m.metal=0.; m.rough=.5; m.spec=.04; m.alb=vec3(.1);
+  if(id<1.5){ m.alb=vec3(.046,.0085,.0155); m.rough=.75; m.spec=.02; }
+  else if(id<2.5){ m.alb=vec3(.066,.012,.021); m.rough=.55; m.spec=.03; }
+  else if(id<3.5){
+    vec3 q=lBox(p); mat2 r=rot(.42); vec3 ln=n; ln.xz=rot(-.42)*ln.xz; vec3 a=abs(ln);
+    vec3 X=vec3(1,0,0); X.xz=r*X.xz; vec3 Z=vec3(0,0,1); Z.xz=r*Z.xz; vec3 Y=vec3(0,1,0);
+    if(a.z>a.x&&a.z>a.y){
+      vec2 uv=q.xy/BB.xy*.5+.5; m.alb=lin(texture(tO,uv).rgb)*vec3(.72,.8,1.1); m.rough=.36; m.spec=.045;
+      float gl=smoothstep(.55,.8,texture(tO,uv).r)*smoothstep(.36,.55,texture(tO,uv).g); foil(m,gl*.75);
+      vec2 l=(q.xy-vec2(0,.12))/.84+.5; if(all(greaterThan(l,vec2(0)))&&all(lessThan(l,vec2(1)))) foil(m,texture(tL,l).r);
+    } else if(a.x>a.y) floral(m,vec2(q.z*sign(ln.x)*-1.,q.y),Z*-sign(ln.x),Y,.92);
+    else floral(m,q.xz,X,Z,.92);
+  }
+  else if(id<4.5){ vec3 q=lTube(p); vec3 ln=n; ln.xz=rot(.3)*ln.xz;
+    if(abs(n.y)>.7) m.alb=vec3(.1,.015,.02);
+    else { float an=atan(q.x,q.z); vec3 T=normalize(vec3(n.z,0,-n.x)); floral(m,vec2(an/(2.*PI)*3./1.0*.889,q.y*.99),T,vec3(0,1,0),1.1249); }
+  }
+  else if(id<5.5){ m.alb=OURO; m.metal=.72; m.rough=.24; }
+  else if(id<6.5){ vec3 l=lRoll(p); vec3 ln=n; ln.xz=rot(-.22)*ln.xz; vec3 X=vec3(1,0,0); X.xz=rot(.22)*X.xz;
+    if(abs(ln.x)>.7){ float rr=length(vec2(l.y-.2,l.z)); float an=atan(l.y-.2,l.z); m.alb=mix(vec3(.3,.07,.07),vec3(.07,.01,.015),step(.5,fract(rr*110.+an/(2.*PI)))); m.rough=.8; }
+    else if(length(vec2(l.y-.2,l.z))<.16){ m.alb=vec3(.35,.2,.12); m.rough=.8; }
+    else { float an=atan(l.z,-(l.y-.2)); floral(m,vec2(l.x,-an*.2),X,normalize(cross(n,X)),.82); m.rough=min(m.rough,.36); }
+  }
+  else if(id<7.5){ vec3 l=lRoll(p); vec3 X=vec3(1,0,0),Z=vec3(0,0,1); X.xz=rot(.22)*X.xz; Z.xz=rot(.22)*Z.xz; floral(m,vec2(l.x,-l.z),X,-Z,.82); m.rough=min(m.rough,.36); }
+  else { bool um=id<8.5; vec3 q=um?lC1(p):lC2(p); vec2 h=um?vec2(.72,.46):vec2(.66,.42);
+    if(n.y<.7) { m.alb=OURO; m.metal=1.; m.rough=.3; }
+    else if(um){ vec2 uv=vec2(q.z/h.y*.5+.5, q.x/h.x*.5+.5); uv.x=1.-uv.x; m.alb=lin(texture(tO,uv).rgb)*vec3(.72,.8,1.1); m.rough=.34; m.spec=.045;
+      float gl=smoothstep(.55,.8,texture(tO,uv).r)*smoothstep(.36,.55,texture(tO,uv).g); foil(m,gl*.75);
+      vec2 l=vec2(q.x,-q.z)/.52+.5; if(all(greaterThan(l,vec2(0)))&&all(lessThan(l,vec2(1)))) foil(m,texture(tS,l).r); }
+    else { vec3 X=vec3(1,0,0),Z=vec3(0,0,1); X.xz=rot(.2)*X.xz; Z.xz=rot(.2)*Z.xz; floral(m,vec2(q.x,-q.z),X,-Z,1.25);
+      // medalhão liso com o símbolo
+      float r=length(q.xz); if(r<.235){ m.alb=vec3(.07,.008,.014); m.metal=0.; m.rough=.45; m.n=n; foil(m,smoothstep(.006,.003,abs(r-.222)));
+        vec2 l=vec2(q.x,-q.z)/.34+.5; if(all(greaterThan(l,vec2(0)))&&all(lessThan(l,vec2(1)))) foil(m,texture(tS,l).r); } }
+  }
+  return m;
+}
+void basis(vec3 n, out vec3 t, out vec3 b){ float s=n.z>=0.?1.:-1.; float a=-1./(s+n.z), c=n.x*n.y*a; t=vec3(1.+s*n.x*n.x*a,s*c,-s*n.x); b=vec3(c,s+n.y*n.y*a,-n.y); }
+vec3 ggxH(vec3 n, float r){ float a=r*r; float u=rnd(), f=2.*PI*rnd(); float c=sqrt((1.-u)/(1.+(a*a-1.)*u)), s=sqrt(1.-c*c); vec3 t,b; basis(n,t,b); return normalize(t*cos(f)*s+b*sin(f)*s+n*c); }
+float D(float nh, float r){ float a=r*r, a2=a*a, k=nh*nh*(a2-1.)+1.; return a2/(PI*k*k); }
+void main(){
+  uvec2 px=uvec2(gl_FragCoord.xy); st=px.x*1973u+px.y*9277u*4099u+seed*26699u; rnd(); st^=seed*1013904223u; rnd();
+  vec3 sum=vec3(0);
+  vec3 ro=vec3(.0,3.3,7.6), ta=vec3(.0,.80,.1);
+  vec3 w=normalize(ta-ro), u=normalize(cross(w,vec3(0,1,0))), v=cross(u,w);
+  vec2 uv=(gl_FragCoord.xy+vec2(rnd()+rnd()-1.,rnd()+rnd()-1.)*.55-.5+.5-R*.5)/R.y;
+  vec3 rd=normalize(w*2.2+u*uv.x+v*uv.y);
+  float fd=7.75/dot(rd,w); vec3 fp=ro+rd*fd; float la=sqrt(rnd())*.028, lf=2.*PI*rnd();
+  vec3 o=ro+(u*cos(lf)+v*sin(lf))*la; rd=normalize(fp-o);
+  vec3 th=vec3(1);
+  for(int b=0;b<5;b++){
+    float t,id; if(!march(o,rd,30.,t,id)){ sum+=th*min(env(rd),vec3(b==0?9.:4.)); break; }
+    vec3 p=o+rd*t, n=nrm(p); M m=mat(id,p,n); if(dot(m.n,rd)>-.02) m.n=n;
+    vec3 N=m.n, V=-rd; float nv=max(dot(N,V),.04);
+    vec3 F0=mix(vec3(m.spec),m.alb,m.metal); vec3 df=m.alb*(1.-m.metal);
+    // luz principal (amostra do disco) com a sombra das folhas
+    vec3 t1,b1; basis(L0,t1,b1); float a=sqrt(rnd())*.035, f=2.*PI*rnd(); vec3 l=normalize(L0+t1*cos(f)*a+b1*sin(f)*a);
+    float nl=dot(N,l); vec3 po=p+n*.003;
+    if(nl>0.&&dot(n,l)>0.){ float g=gobo(p,l); float ts,is; if(!march(po,l,12.,ts,is)){
+      vec3 h=normalize(l+V); float nh=max(dot(N,h),0.); vec3 F=F0+(1.-F0)*pow(1.-max(dot(h,V),0.),5.);
+      float k=m.rough*m.rough*.5; float G=1./((nl*(1.-k)+k)*(nv*(1.-k)+k)*4.);
+      vec3 s=(df/PI+F*min(D(nh,max(m.rough,.22))*G,12.))*nl*g*vec3(13.5,8.6,5.4); sum+=min(th*s,vec3(12.)); } }
+    vec3 Fv=F0+(1.-F0)*pow(1.-nv,5.)*(1.-m.rough); float ps=clamp(max(Fv.x,max(Fv.y,Fv.z)),.06,1.); if(m.metal>.95) ps=1.;
+    if(rnd()<ps){ vec3 h=ggxH(N,m.rough); rd=reflect(rd,h); if(dot(rd,n)<=0.) break; th*=Fv/ps; }
+    else { th*=df/(1.-ps); float r1=rnd(), r2=2.*PI*rnd(); vec3 t2,b2; basis(N,t2,b2); rd=normalize(t2*cos(r2)*sqrt(r1)+b2*sin(r2)*sqrt(r1)+N*sqrt(1.-r1)); if(dot(rd,n)<=0.) break; }
+    o=po; float q=max(th.x,max(th.y,th.z)); if(q<.004) break; if(b>1){ float k=min(1.,q+.1); if(rnd()>k) break; th/=k; }
+  }
+  if(any(isnan(sum))||any(isinf(sum))) sum=vec3(0);
+  outc=vec4(sum,1);
+}`;
+const TONE = `#version 300 es
+precision highp float; uniform sampler2D A; uniform float E; out vec4 o;
+vec3 aces(vec3 x){ return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.); }
+void main(){ vec4 a=texelFetch(A,ivec2(gl_FragCoord.xy),0); vec3 c=aces(a.rgb/max(a.a,1.)*E); o=vec4(pow(c,vec3(1./2.2)),1); }`;
+const Q = new URLSearchParams(location.search), W = +(Q.get('w') || 3200), H = W / 2, SPP = +(Q.get('spp') || 400), E = +(Q.get('e') || .62);
+const cv = document.getElementById('c'), out = document.getElementById('s'); cv.width = W; cv.height = H;
+const gl = cv.getContext('webgl2', { preserveDrawingBuffer: true, powerPreference: 'high-performance', antialias: false });
+function prog(fs) {
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2.-1.,0,1); }'], [gl.FRAGMENT_SHADER, fs]]) {
+    const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h);
+    if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h);
+  }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p;
+}
+async function tex(name, unit, rep) {
+  const i = new Image(); i.src = name; await i.decode();
+  const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, rep ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+}
+(async () => {
+  if (!gl.getExtension('EXT_color_buffer_float') || !gl.getExtension('EXT_float_blend')) throw new Error('sem render em float');
+  const P = prog(FS), T = prog(TONE); gl.bindVertexArray(gl.createVertexArray());
+  await tex('floral.png', 0, true); await tex('floral-m.png', 1, true); await tex('ondas.png', 2); await tex('logo.png', 3); await tex('simbolo.png', 4);
+  gl.activeTexture(gl.TEXTURE5); const at = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, at); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, W, H);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, at, 0);
+  gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.useProgram(P); ['tF', 'tM', 'tO', 'tL', 'tS'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(P, n), i)); gl.uniform2f(gl.getUniformLocation(P, 'R'), W, H);
+  const us = gl.getUniformLocation(P, 'seed'), S = 400, ch = new MessageChannel(), px = new Float32Array(4);
+  const yieldUI = () => new Promise((r) => { ch.port1.onmessage = r; ch.port2.postMessage(0); });
+  const t0 = performance.now(); gl.blendFunc(gl.ONE, gl.ONE);
+  const tone = () => { gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(T); gl.uniform1i(gl.getUniformLocation(T, 'A'), 5); gl.uniform1f(gl.getUniformLocation(T, 'E'), E); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  for (let s = 0; s < SPP; s++) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.useProgram(P); gl.enable(gl.BLEND); gl.enable(gl.SCISSOR_TEST); gl.uniform1ui(us, s + 1);
+    for (let y = 0; y < H; y += S) for (let x = 0; x < W; x += S) { gl.scissor(x, y, S, S); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.flush(); }
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, px);   // espera a GPU terminar a passada
+    out.textContent = `${s + 1}/${SPP} · ${((performance.now() - t0) / 1000).toFixed(0)} s`; window.progresso = out.textContent;
+    if (s % 10 === 9) tone();
+    await yieldUI();
+  }
+  tone(); const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+  await fetch('/salvar', { method: 'POST', body: blob }); out.textContent += ' · salvo'; window.progresso = out.textContent;
+})().catch((e) => { out.textContent = window.progresso = 'erro: ' + e.message; });
+</script></body></html>
