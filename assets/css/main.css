@@ -1669,6 +1669,7 @@ html:not(.js) .filters { display: none; }   /* sem JS os filtros não funcionam:
 .tag { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; }
 .tag--ok { border-color: rgba(155, 255, 138, .35); color: var(--ok); }
 .event__text, .event__list { margin-top: 14px; color: var(--paper-soft); font-size: .9688rem; }
+.event__text a { color: var(--paper); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .event__list { display: grid; gap: 10px; }
 .event__list li { position: relative; padding-left: 18px; }
 .event__list li::before { content: ""; position: absolute; left: 0; top: .78em; width: 8px; height: 1px; background: var(--mist); }
