@@ -176,12 +176,12 @@ export const PROJECTS = {
       "assets/img/portfolio/pixbot-07-monitoramento.jpg",
       "assets/img/portfolio/pixbot-08-temas.jpg"
     ],
-    description: "Aplicativo desktop de automação para uso pessoal em servidores de PokéTibia, um gênero de jogo online. A interface organiza o que o bot faz em páginas por tarefa: um painel com o estado geral e a lista “O que fazer agora” com o que ainda falta configurar, rotas e waypoints, ciclo de caça, combo e revive, automações do personagem, criaturas, monitoramento e alertas, conexão com o jogo e overlay. Cada recurso tem um ícone de ajuda com a explicação completa, e a aparência pode ser trocada na hora entre vários temas.",
+    description: "Projeto pessoal e experimental: um aplicativo desktop de automação que funciona integrado ao client de um jogo online do gênero PokéTibia. Foi criado para estudar interface, automação e a comunicação entre C# e C++, sem fins comerciais. A interface organiza o que o aplicativo faz em páginas por tarefa: um painel com o estado geral e a lista “O que fazer agora” com o que ainda falta configurar, rotas e waypoints, ciclo de caça, combo e revive, automações do personagem, criaturas, monitoramento e alertas, conexão com o jogo e overlay. Cada recurso tem um ícone de ajuda com a explicação completa, e a aparência pode ser trocada na hora entre vários temas.",
     role: "Design da interface e da experiência de uso (UI/UX) e desenvolvimento do aplicativo em C# e WPF, com um módulo nativo em C++.",
     tools: ["C#", "WPF", ".NET 8", "C++"],
     en: {
       category: "Desktop app · UI/UX",
-      description: "A desktop automation app for personal use on PokéTibia servers, a genre of online game. The interface organizes what the bot does into task pages: a dashboard with the overall status and a “What to do now” list of what is still missing, routes and waypoints, the hunting cycle, combo and revive, character automations, creatures, monitoring and alerts, game connection and overlay. Every feature has a help icon with the full explanation, and the look can be switched on the fly between several themes.",
+      description: "A personal, experimental project: a desktop automation app that works integrated with the client of an online game in the PokéTibia genre. It was created to study interface design, automation and the communication between C# and C++, with no commercial purpose. The interface organizes what the app does into task pages: a dashboard with the overall status and a “What to do now” list of what is still missing, routes and waypoints, the hunting cycle, combo and revive, character automations, creatures, monitoring and alerts, game connection and overlay. Every feature has a help icon with the full explanation, and the look can be switched on the fly between several themes.",
       role: "Interface and user experience design (UI/UX) and development of the app in C# and WPF, with a native C++ module."
     }
   },

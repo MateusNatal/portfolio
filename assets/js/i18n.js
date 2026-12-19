@@ -146,7 +146,7 @@
     "Apresentações, documentos e relatórios": "Presentations, documents and reports",
     "Marca pessoal “mn.”: capa do manual de identidade visual": "Personal brand “mn.”: cover of the visual identity manual",
     "Minhas iniciais transformadas em marca, com manual completo de identidade visual.": "My initials turned into a brand, with a complete visual identity manual.",
-    "Interface de um aplicativo desktop organizada por tarefas, com ajuda em cada recurso e vários temas.": "A desktop app interface organized by task, with help on every feature and several themes.",
+    "Projeto experimental: interface de um aplicativo desktop organizada por tarefas, com ajuda em cada recurso e vários temas.": "Experimental project: a desktop app interface organized by task, with help on every feature and several themes.",
     "Identidade visual e produto publicado para entender campanhas de marketing digital.": "Visual identity and a published product for understanding digital marketing campaigns.",
     "Copos e lanyards para marcas, eventos e campanhas, em mockup e arte final.": "Cups and lanyards for brands, events and campaigns, as mockups and final art.",
     "Identidade visual · Marca pessoal": "Visual identity · Personal brand",
